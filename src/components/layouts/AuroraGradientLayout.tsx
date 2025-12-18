@@ -30,13 +30,17 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
         {/* Header */}
         <div className="flex items-center gap-3 mb-2">
           <div 
-            className="w-12 h-12 rounded-xl text-2xl backdrop-blur-md"
+            className="w-12 h-12 rounded-xl text-2xl backdrop-blur-md relative"
             style={{ 
-              backgroundColor: `${palette.background}90`,
-              display: 'table'
+              backgroundColor: `${palette.background}90`
             }}
           >
-            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+            <span style={{ 
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)'
+            }}>
               {topic.icon}
             </span>
           </div>
@@ -66,14 +70,18 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
               style={{ backgroundColor: `${palette.background}70` }}
             >
               <div 
-                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0"
+                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0 relative"
                 style={{ 
                   background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary})`,
-                  color: palette.background,
-                  display: 'table'
+                  color: palette.background
                 }}
               >
-                <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+                <span style={{ 
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)'
+                }}>
                   {index + 1}
                 </span>
               </div>
@@ -89,13 +97,17 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
         >
           <div className="flex items-center gap-2">
             <div 
-              className="w-9 h-9 rounded-lg text-lg"
+              className="w-9 h-9 rounded-lg text-lg relative"
               style={{ 
-                background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary})`,
-                display: 'table'
+                background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary})`
               }}
             >
-              <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+              <span style={{ 
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)'
+              }}>
                 💊
               </span>
             </div>

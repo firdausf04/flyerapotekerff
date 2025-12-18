@@ -20,14 +20,18 @@ export const ComicPopLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
       {/* Comic header */}
       <div className="flex items-start gap-3 mb-2">
         <div 
-          className="w-14 h-14 rounded-full text-3xl border-3 flex-shrink-0"
+          className="w-14 h-14 rounded-full text-3xl border-3 flex-shrink-0 relative"
           style={{ 
             backgroundColor: palette.accent,
-            borderColor: palette.text,
-            display: 'table'
+            borderColor: palette.text
           }}
         >
-          <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+          <span style={{ 
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)'
+          }}>
             {topic.icon}
           </span>
         </div>

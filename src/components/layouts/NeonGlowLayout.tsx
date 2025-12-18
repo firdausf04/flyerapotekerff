@@ -68,15 +68,19 @@ export const NeonGlowLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
               }}
             >
               <div 
-                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0"
+                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0 relative"
                 style={{ 
                   backgroundColor: palette.primary,
                   color: '#0A0A0F',
-                  boxShadow: `0 0 10px ${palette.primary}80`,
-                  display: 'table'
+                  boxShadow: `0 0 10px ${palette.primary}80`
                 }}
               >
-                <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+                <span style={{ 
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)'
+                }}>
                   {index + 1}
                 </span>
               </div>

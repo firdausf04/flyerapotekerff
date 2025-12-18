@@ -41,14 +41,18 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
             style={{ backgroundColor: palette.accent }}
           >
             <div 
-              className="w-6 h-6 rounded-full text-sm font-bold flex-shrink-0"
+              className="w-6 h-6 rounded-full text-sm font-bold flex-shrink-0 relative"
               style={{ 
                 backgroundColor: palette.primary, 
-                color: palette.background,
-                display: 'table'
+                color: palette.background
               }}
             >
-              <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+              <span style={{ 
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)'
+              }}>
                 {index + 1}
               </span>
             </div>
@@ -64,14 +68,18 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-8 h-8 rounded-full text-sm"
+            className="w-8 h-8 rounded-full text-sm relative"
             style={{ 
               backgroundColor: palette.secondary, 
-              color: palette.background,
-              display: 'table'
+              color: palette.background
             }}
           >
-            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+            <span style={{ 
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)'
+            }}>
               👨‍⚕️
             </span>
           </div>
