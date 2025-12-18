@@ -24,13 +24,17 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName }: LayoutProp
 
         <div>
           <div 
-            className="w-11 h-11 rounded-full text-2xl mb-2"
+            className="w-11 h-11 rounded-full text-2xl mb-2 relative"
             style={{ 
-              backgroundColor: `${palette.background}20`,
-              display: 'table'
+              backgroundColor: `${palette.background}20`
             }}
           >
-            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+            <span style={{ 
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)'
+            }}>
               💊
             </span>
           </div>
@@ -55,14 +59,18 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName }: LayoutProp
           {topic.tips.map((tip, index) => (
             <div key={index} className="flex-1 flex gap-3">
               <div 
-                className="w-6 h-6 rounded-full text-sm font-bold flex-shrink-0"
+                className="w-6 h-6 rounded-full text-sm font-bold flex-shrink-0 relative"
                 style={{ 
                   backgroundColor: palette.accent, 
-                  color: palette.primary,
-                  display: 'table'
+                  color: palette.primary
                 }}
               >
-                <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+                <span style={{ 
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)'
+                }}>
                   {index + 1}
                 </span>
               </div>

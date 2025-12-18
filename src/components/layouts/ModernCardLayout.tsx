@@ -20,13 +20,17 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
         {/* Icon & Title */}
         <div className="flex items-center gap-3 mb-2">
           <div 
-            className="w-12 h-12 rounded-xl text-2xl"
+            className="w-12 h-12 rounded-xl text-2xl relative"
             style={{ 
-              backgroundColor: palette.accent,
-              display: 'table'
+              backgroundColor: palette.accent
             }}
           >
-            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+            <span style={{ 
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)'
+            }}>
               {topic.icon}
             </span>
           </div>
@@ -50,14 +54,18 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
               style={{ backgroundColor: palette.accent + '40' }}
             >
               <span 
-                className="w-5 h-5 rounded-full text-xs font-bold flex-shrink-0 mt-0.5"
+                className="w-5 h-5 rounded-full text-xs font-bold flex-shrink-0 mt-0.5 relative"
                 style={{ 
                   backgroundColor: palette.primary, 
-                  color: palette.background,
-                  display: 'table'
+                  color: palette.background
                 }}
               >
-                <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+                <span style={{ 
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)'
+                }}>
                   ✓
                 </span>
               </span>
@@ -71,14 +79,18 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
       <div className="mt-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div 
-            className="w-9 h-9 rounded-full text-lg"
+            className="w-9 h-9 rounded-full text-lg relative"
             style={{ 
               backgroundColor: palette.primary, 
-              color: palette.background,
-              display: 'table'
+              color: palette.background
             }}
           >
-            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+            <span style={{ 
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)'
+            }}>
               💊
             </span>
           </div>
