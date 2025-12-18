@@ -1,8 +1,9 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { LayoutSelector } from '@/components/LayoutSelector';
 import { TopicSelector } from '@/components/TopicSelector';
 import { PaletteSelector } from '@/components/PaletteSelector';
 import { FlyerPreview } from '@/components/FlyerPreview';
+import { ContentEditor } from '@/components/ContentEditor';
 import { 
   LayoutType, 
   TopicType, 
@@ -10,7 +11,8 @@ import {
   layouts, 
   topics, 
   palettes,
-  getRandomTopic 
+  getRandomTopic,
+  Topic
 } from '@/data/flyerData';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -26,10 +28,37 @@ const Index = () => {
   const [pharmacistName, setPharmacistName] = useState('Apt. Nama Anda');
   const previewRef = useRef<HTMLDivElement>(null);
 
-  const currentTopic = selectedTopic === 'random' 
+  const originalTopic = selectedTopic === 'random' 
     ? getRandomTopic() 
     : topics.find(t => t.id === selectedTopic)!;
+
+  // Custom content state
+  const [customTitle, setCustomTitle] = useState(originalTopic.title);
+  const [customSubtitle, setCustomSubtitle] = useState(originalTopic.subtitle);
+  const [customTips, setCustomTips] = useState<string[]>(originalTopic.tips);
+
+  // Update custom content when topic changes
+  useEffect(() => {
+    setCustomTitle(originalTopic.title);
+    setCustomSubtitle(originalTopic.subtitle);
+    setCustomTips([...originalTopic.tips]);
+  }, [selectedTopic]);
+
+  // Create modified topic with custom content
+  const currentTopic: Topic = {
+    ...originalTopic,
+    title: customTitle,
+    subtitle: customSubtitle,
+    tips: customTips,
+  };
+
   const currentPalette = palettes.find(p => p.id === selectedPalette)!;
+
+  const handleResetContent = () => {
+    setCustomTitle(originalTopic.title);
+    setCustomSubtitle(originalTopic.subtitle);
+    setCustomTips([...originalTopic.tips]);
+  };
 
   const handleRandomize = () => {
     const randomLayout = layouts[Math.floor(Math.random() * layouts.length)];
@@ -52,10 +81,18 @@ const Index = () => {
     try {
       toast.loading('Mengunduh flyer...');
       
+      // Detect if mobile device
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
+      
+      // Scale factor: 4x for desktop (2400x2400), 2x for mobile (1200x1200)
+      const scaleFactor = isMobile ? 2 : 4;
+      
       const canvas = await html2canvas(element, {
-        scale: 2,
+        scale: scaleFactor,
         useCORS: true,
         backgroundColor: null,
+        width: 600,
+        height: 600,
       });
       
       const link = document.createElement('a');
@@ -64,7 +101,8 @@ const Index = () => {
       link.click();
       
       toast.dismiss();
-      toast.success('Flyer berhasil diunduh!');
+      const resolution = isMobile ? '1200x1200' : '2400x2400';
+      toast.success(`Flyer berhasil diunduh! (${resolution}px)`);
     } catch (error) {
       toast.dismiss();
       toast.error('Gagal mengunduh flyer');
@@ -144,6 +182,20 @@ const Index = () => {
               />
             </div>
 
+            {/* Content Editor */}
+            <div className="p-4 rounded-xl border border-border bg-card shadow-card">
+              <ContentEditor
+                customTitle={customTitle}
+                customSubtitle={customSubtitle}
+                customTips={customTips}
+                originalTopic={originalTopic}
+                onTitleChange={setCustomTitle}
+                onSubtitleChange={setCustomSubtitle}
+                onTipsChange={setCustomTips}
+                onReset={handleResetContent}
+              />
+            </div>
+
             {/* Palette Selector */}
             <div className="p-4 rounded-xl border border-border bg-card shadow-card">
               <PaletteSelector 
@@ -158,7 +210,7 @@ const Index = () => {
             <div className="sticky top-24">
               <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
                 <Sparkles className="w-4 h-4 text-primary" />
-                <span>Preview Flyer Instagram (1:1)</span>
+                <span>Preview Flyer Instagram 600×600px (1:1)</span>
               </div>
               <div ref={previewRef}>
                 <FlyerPreview
