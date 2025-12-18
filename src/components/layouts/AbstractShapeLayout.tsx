@@ -23,14 +23,16 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName }: LayoutPr
         {/* Header */}
         <div className="flex items-start justify-between mb-2">
           <div 
-            className="w-12 h-12 rounded-full text-2xl shadow-lg text-center"
+            className="w-12 h-12 rounded-full text-2xl shadow-lg"
             style={{ 
               backgroundColor: palette.background, 
               border: `2px solid ${palette.primary}`,
-              lineHeight: '44px'
+              display: 'table'
             }}
           >
-            {topic.icon}
+            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+              {topic.icon}
+            </span>
           </div>
           <div 
             className="px-3 py-1 rounded-full text-xs font-semibold"
@@ -58,14 +60,16 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName }: LayoutPr
               style={{ backgroundColor: palette.accent + '80' }}
             >
               <div 
-                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0 text-center"
+                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0"
                 style={{ 
                   backgroundColor: palette.primary, 
                   color: palette.background,
-                  lineHeight: '24px'
+                  display: 'table'
                 }}
               >
-                {index + 1}
+                <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+                  {index + 1}
+                </span>
               </div>
               <p className="text-base leading-snug">{tip}</p>
             </div>
