@@ -87,13 +87,35 @@ const Index = () => {
       // Scale factor: 4x for desktop (2400x2400), 2x for mobile (1200x1200)
       const scaleFactor = isMobile ? 2 : 4;
       
+      // Store original styles
+      const originalStyle = element.style.cssText;
+      
+      // Force exact dimensions for rendering
+      element.style.width = '600px';
+      element.style.height = '600px';
+      element.style.minWidth = '600px';
+      element.style.minHeight = '600px';
+      element.style.maxWidth = '600px';
+      element.style.maxHeight = '600px';
+      element.style.transform = 'none';
+      
+      // Wait a bit for styles to apply
+      await new Promise(resolve => setTimeout(resolve, 100));
+      
       const canvas = await html2canvas(element, {
         scale: scaleFactor,
         useCORS: true,
         backgroundColor: null,
         width: 600,
         height: 600,
+        windowWidth: 600,
+        windowHeight: 600,
+        logging: false,
+        allowTaint: true,
       });
+      
+      // Restore original styles
+      element.style.cssText = originalStyle;
       
       const link = document.createElement('a');
       link.download = `flyer-${currentTopic.id}-${Date.now()}.png`;
@@ -106,6 +128,7 @@ const Index = () => {
     } catch (error) {
       toast.dismiss();
       toast.error('Gagal mengunduh flyer');
+      console.error('Download error:', error);
     }
   };
 
@@ -212,7 +235,7 @@ const Index = () => {
                 <Sparkles className="w-4 h-4 text-primary" />
                 <span>Preview Flyer Instagram 600×600px (1:1)</span>
               </div>
-              <div ref={previewRef}>
+              <div className="overflow-auto max-w-full" ref={previewRef}>
                 <FlyerPreview
                   layout={selectedLayout}
                   topic={currentTopic}
