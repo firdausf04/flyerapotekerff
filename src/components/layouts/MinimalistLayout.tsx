@@ -9,59 +9,55 @@ interface LayoutProps {
 export const MinimalistLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
   return (
     <div 
-      className="w-full h-full p-8 flex flex-col items-center justify-center text-center"
+      className="w-full h-full p-4 flex flex-col"
       style={{ backgroundColor: palette.background, color: palette.text }}
     >
-      {/* Central Icon */}
-      <div 
-        className="w-20 h-20 rounded-full flex items-center justify-center text-4xl mb-6"
-        style={{ backgroundColor: palette.accent }}
-      >
-        {topic.icon}
+      {/* Header with Icon */}
+      <div className="flex items-center gap-3 mb-3">
+        <div 
+          className="w-14 h-14 rounded-full flex items-center justify-center text-2xl"
+          style={{ backgroundColor: palette.accent }}
+        >
+          {topic.icon}
+        </div>
+        <div>
+          <h1 
+            className="text-xl font-bold tracking-tight"
+            style={{ color: palette.primary }}
+          >
+            {topic.title}
+          </h1>
+          <p className="text-[10px] opacity-60">{topic.subtitle}</p>
+        </div>
       </div>
-
-      {/* Title */}
-      <h1 
-        className="text-3xl font-bold mb-2 tracking-tight"
-        style={{ color: palette.primary }}
-      >
-        {topic.title}
-      </h1>
-      
-      {/* Subtitle */}
-      <p className="text-sm opacity-60 mb-8 max-w-[80%]">{topic.subtitle}</p>
 
       {/* Divider */}
       <div 
-        className="w-12 h-1 rounded-full mb-8"
-        style={{ backgroundColor: palette.secondary }}
+        className="w-full h-0.5 rounded-full mb-3"
+        style={{ backgroundColor: palette.accent }}
       />
 
       {/* Tips - Simple list */}
-      <div className="space-y-4 w-full max-w-[85%]">
+      <div className="flex-1 space-y-2">
         {topic.tips.map((tip, index) => (
           <div 
             key={index}
-            className="flex items-center gap-3"
+            className="flex items-start gap-2"
           >
             <span 
-              className="text-xs font-bold"
+              className="text-[10px] font-bold flex-shrink-0 w-5"
               style={{ color: palette.primary }}
             >
               0{index + 1}
             </span>
-            <div 
-              className="flex-1 h-px"
-              style={{ backgroundColor: palette.accent }}
-            />
-            <p className="text-xs text-left flex-[3]">{tip}</p>
+            <p className="text-[10px] leading-snug">{tip}</p>
           </div>
         ))}
       </div>
 
       {/* Footer */}
-      <div className="mt-auto pt-6">
-        <p className="text-[10px] opacity-40 mb-1">Informasi dari Apoteker</p>
+      <div className="mt-3 pt-2 border-t" style={{ borderColor: palette.accent }}>
+        <p className="text-[8px] opacity-40 mb-0.5">Informasi dari Apoteker</p>
         <p 
           className="text-sm font-semibold"
           style={{ color: palette.primary }}
