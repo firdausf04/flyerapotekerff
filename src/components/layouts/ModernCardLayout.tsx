@@ -34,12 +34,12 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
         </h1>
         <p className="text-[10px] opacity-70 mb-2">{topic.subtitle}</p>
 
-        {/* Tips */}
-        <div className="flex-1 space-y-1.5">
+        {/* Tips (fills remaining height) */}
+        <div className="flex-1 flex flex-col gap-2">
           {topic.tips.map((tip, index) => (
             <div 
               key={index}
-              className="flex items-start gap-2 p-1.5 rounded-lg"
+              className="flex-1 flex items-start gap-2 p-2 rounded-lg"
               style={{ backgroundColor: palette.accent + '40' }}
             >
               <span 
