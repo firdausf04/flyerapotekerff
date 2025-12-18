@@ -97,33 +97,384 @@ export const layouts: Layout[] = [
 ];
 
 export const topics: Topic[] = [
-  { id: 'random', name: 'Topik Acak', icon: '🎲', title: 'Tips Kesehatan Hari Ini', subtitle: 'Informasi kesehatan pilihan untuk Anda', tips: ['Minum air putih minimal 8 gelas sehari', 'Istirahat cukup 7-8 jam', 'Olahraga rutin 30 menit'] },
-  { id: 'exercise-nutrition', name: 'Olahraga & Makanan Sehat', icon: '💪', title: 'Hidup Sehat Dimulai dari Piring Anda', subtitle: 'Kombinasi olahraga & nutrisi seimbang', tips: ['Konsumsi sayur & buah setiap hari', 'Olahraga 150 menit per minggu', 'Kurangi gula & garam berlebih'] },
-  { id: 'diabetes', name: 'Diabetes: Cegah & Kendali', icon: '🩸', title: 'Kenali & Cegah Diabetes', subtitle: 'Deteksi dini, hidup lebih sehat', tips: ['Cek gula darah rutin', 'Batasi karbohidrat sederhana', 'Jaga berat badan ideal'] },
-  { id: 'dagusibu', name: 'DAGUSIBU: Kamus Obat', icon: '💊', title: 'DAGUSIBU', subtitle: 'Dapatkan, Gunakan, Simpan, Buang dengan Benar', tips: ['Dapatkan obat di tempat resmi', 'Gunakan sesuai petunjuk', 'Buang obat kadaluarsa dengan benar'] },
-  { id: 'hypertension', name: 'Waspada Hipertensi', icon: '❤️', title: 'Jaga Tekanan Darah Anda', subtitle: 'Hipertensi: Silent Killer yang bisa dicegah', tips: ['Kurangi konsumsi garam', 'Kelola stres dengan baik', 'Cek tekanan darah rutin'] },
-  { id: 'medicine-storage', name: 'Penyimpanan Obat Benar', icon: '🏠', title: 'Simpan Obat dengan Benar', subtitle: 'Obat awet, khasiat terjaga', tips: ['Simpan di tempat kering & sejuk', 'Jauhkan dari sinar matahari', 'Perhatikan suhu penyimpanan'] },
-  { id: 'medicine-label', name: 'Baca Etiket Obat', icon: '🏷️', title: 'Pahami Etiket Obat Anda', subtitle: 'Informasi penting di kemasan obat', tips: ['Baca dosis & aturan pakai', 'Perhatikan tanggal kadaluarsa', 'Cek efek samping & peringatan'] },
-  { id: 'cough', name: 'Batuk: Etika & Obat', icon: '😷', title: 'Atasi Batuk dengan Tepat', subtitle: 'Etika batuk & pilihan obat yang aman', tips: ['Tutup mulut saat batuk', 'Kenali jenis batuk Anda', 'Konsultasi jika batuk > 2 minggu'] },
-  { id: 'fever', name: 'Demam: Pertolongan Pertama', icon: '🤒', title: 'Demam? Jangan Panik!', subtitle: 'Pertolongan pertama saat demam', tips: ['Kompres dengan air hangat', 'Minum banyak cairan', 'Konsumsi parasetamol sesuai dosis'] },
-  { id: 'medication-compliance', name: 'Kepatuhan Minum Obat', icon: '⏰', title: 'Minum Obat Tepat Waktu', subtitle: 'Kunci kesembuhan ada di kepatuhan', tips: ['Buat jadwal minum obat', 'Gunakan alarm pengingat', 'Jangan stop tanpa konsultasi'] },
-  { id: 'sore-throat', name: 'Nyeri Tenggorokan', icon: '🧣', title: 'Redakan Nyeri Tenggorokan', subtitle: 'Tips ampuh atasi sakit tenggorokan', tips: ['Kumur air garam hangat', 'Minum air hangat dengan madu', 'Hindari makanan pedas'] },
-  { id: 'stuffy-nose', name: 'Hidung Tersumbat', icon: '👃', title: 'Bebas Hidung Tersumbat', subtitle: 'Bernapas lega kembali', tips: ['Hirup uap air hangat', 'Gunakan saline nasal spray', 'Tidur dengan bantal lebih tinggi'] },
-  { id: 'gerd-vs-maag', name: 'GERD vs Maag Biasa', icon: '🔥', title: 'GERD atau Maag Biasa?', subtitle: 'Kenali perbedaan & penanganannya', tips: ['Hindari makan terlalu malam', 'Kurangi makanan asam & pedas', 'Jangan langsung berbaring setelah makan'] },
-  { id: 'nausea-vomiting', name: 'Mual & Muntah', icon: '🤢', title: 'Atasi Mual & Muntah', subtitle: 'Pertolongan cepat saat mual menyerang', tips: ['Makan dalam porsi kecil', 'Hindari bau menyengat', 'Minum jahe atau peppermint'] },
-  { id: 'motion-sickness', name: 'Mabuk Perjalanan', icon: '🚗', title: 'Bebas Mabuk Perjalanan', subtitle: 'Nikmati perjalanan tanpa mual', tips: ['Duduk menghadap depan', 'Hindari membaca saat perjalanan', 'Minum obat anti mabuk sebelum berangkat'] },
-  { id: 'diarrhea', name: 'Diare & Dehidrasi', icon: '🚽', title: 'Atasi Diare dengan Cepat', subtitle: 'Cegah dehidrasi, pulihkan tubuh', tips: ['Minum oralit atau larutan gula garam', 'Hindari makanan berminyak', 'Konsultasi jika diare > 3 hari'] },
-  { id: 'constipation-hemorrhoid', name: 'Susah BAB & Wasir', icon: '💩', title: 'Lancar BAB, Bebas Wasir', subtitle: 'Pencernaan sehat dimulai dari kebiasaan', tips: ['Perbanyak serat dari buah & sayur', 'Minum air putih cukup', 'Jangan menunda BAB'] },
-  { id: 'stomach-cramp', name: 'Perut Melilit', icon: '🌀', title: 'Redakan Perut Melilit', subtitle: 'Atasi kram perut dengan tepat', tips: ['Kompres hangat perut', 'Minum air hangat', 'Hindari makanan terlalu dingin'] },
-  { id: 'headache', name: 'Sakit Kepala', icon: '🤯', title: 'Bebas Sakit Kepala', subtitle: 'Kenali penyebab & solusinya', tips: ['Istirahat di ruangan gelap', 'Pijat lembut pelipis', 'Minum air putih cukup'] },
-  { id: 'muscle-joint-pain', name: 'Nyeri Otot & Sendi', icon: '🦵', title: 'Atasi Nyeri Otot & Sendi', subtitle: 'Bergerak bebas tanpa rasa sakit', tips: ['Kompres dingin untuk bengkak akut', 'Kompres hangat untuk nyeri kronis', 'Lakukan peregangan ringan'] },
-  { id: 'acne', name: 'Jerawat Membandel', icon: '✨', title: 'Kulit Bersih Tanpa Jerawat', subtitle: 'Perawatan jerawat yang tepat', tips: ['Cuci muka 2x sehari', 'Jangan memencet jerawat', 'Gunakan produk non-komedogenik'] },
-  { id: 'anemia', name: 'Anemia (Kurang Darah)', icon: '🩸', title: 'Cegah Anemia', subtitle: 'Tubuh bertenaga dengan darah sehat', tips: ['Konsumsi makanan kaya zat besi', 'Makan sayuran hijau', 'Konsumsi vitamin C untuk penyerapan'] },
-  { id: 'chronic-fatigue', name: 'Lelah Kronis', icon: '🔋', title: 'Lawan Kelelahan Kronis', subtitle: 'Kembalikan energi Anda', tips: ['Tidur cukup & teratur', 'Kelola stres', 'Cek kesehatan berkala'] },
-  { id: 'vitamins-supplements', name: 'Vitamin & Suplemen', icon: '💊', title: 'Bijak Konsumsi Suplemen', subtitle: 'Kapan perlu vitamin tambahan?', tips: ['Utamakan dari makanan', 'Konsultasi sebelum konsumsi', 'Tidak berlebihan adalah kunci'] },
-  { id: 'safe-skincare', name: 'Skincare Aman', icon: '✨', title: 'Skincare Aman & Efektif', subtitle: 'Pilih produk perawatan kulit yang tepat', tips: ['Cek BPOM pada kemasan', 'Lakukan patch test', 'Sesuaikan dengan jenis kulit'] },
-  { id: 'baby-health', name: 'Kesehatan Bayi', icon: '👶', title: 'Jaga Kesehatan Si Kecil', subtitle: 'Tips perawatan bayi sehat', tips: ['Imunisasi lengkap tepat waktu', 'ASI eksklusif 6 bulan', 'Jaga kebersihan & hygiene'] },
-  { id: 'eye-health', name: 'Kesehatan Mata', icon: '👁️', title: 'Jaga Kesehatan Mata', subtitle: 'Penglihatan jernih seumur hidup', tips: ['Istirahatkan mata dari layar', 'Konsumsi makanan kaya vitamin A', 'Gunakan kacamata pelindung'] },
+  { 
+    id: 'random', 
+    name: 'Topik Acak', 
+    icon: '🎲', 
+    title: 'Tips Kesehatan Hari Ini', 
+    subtitle: 'Informasi kesehatan pilihan dari apoteker untuk Anda', 
+    tips: [
+      'Minum air putih minimal 8 gelas sehari untuk menjaga metabolisme tubuh dan membantu penyerapan obat',
+      'Istirahat cukup 7-8 jam setiap malam agar sistem imun tubuh bekerja optimal melawan penyakit',
+      'Olahraga rutin minimal 30 menit sehari untuk menjaga kesehatan jantung dan sirkulasi darah',
+      'Konsumsi makanan bergizi seimbang dengan porsi sayur dan buah yang cukup setiap hari',
+      'Rutin cek kesehatan dan konsultasi ke apoteker untuk mendapat informasi obat yang tepat'
+    ] 
+  },
+  { 
+    id: 'exercise-nutrition', 
+    name: 'Olahraga & Makanan Sehat', 
+    icon: '💪', 
+    title: 'Hidup Sehat Dimulai dari Piring Anda', 
+    subtitle: 'Kombinasi olahraga & nutrisi seimbang untuk tubuh prima', 
+    tips: [
+      'Konsumsi sayur dan buah 5 porsi sehari untuk memenuhi kebutuhan vitamin dan mineral tubuh',
+      'Olahraga minimal 150 menit per minggu dengan intensitas sedang seperti jalan cepat atau bersepeda',
+      'Kurangi konsumsi gula tambahan maksimal 50 gram per hari untuk mencegah diabetes dan obesitas',
+      'Batasi asupan garam tidak lebih dari 1 sendok teh per hari untuk menjaga tekanan darah normal',
+      'Pilih karbohidrat kompleks seperti nasi merah, oatmeal, dan roti gandum untuk energi tahan lama'
+    ] 
+  },
+  { 
+    id: 'diabetes', 
+    name: 'Diabetes: Cegah & Kendali', 
+    icon: '🩸', 
+    title: 'Kenali & Cegah Diabetes', 
+    subtitle: 'Deteksi dini gula darah tinggi untuk hidup lebih sehat', 
+    tips: [
+      'Cek gula darah puasa secara rutin, normal jika di bawah 100 mg/dL untuk deteksi dini diabetes',
+      'Batasi karbohidrat sederhana seperti nasi putih, roti tawar, dan minuman manis berlebihan',
+      'Jaga berat badan ideal dengan menghitung IMT (Indeks Massa Tubuh) antara 18,5-24,9',
+      'Minum obat diabetes sesuai dosis dan waktu yang dianjurkan dokter, jangan skip tanpa konsultasi',
+      'Periksa kaki setiap hari untuk mencegah komplikasi luka diabetes yang sulit sembuh'
+    ] 
+  },
+  { 
+    id: 'dagusibu', 
+    name: 'DAGUSIBU: Kamus Obat', 
+    icon: '💊', 
+    title: 'DAGUSIBU', 
+    subtitle: 'Dapatkan, Gunakan, Simpan, Buang Obat dengan Benar', 
+    tips: [
+      'DAPATKAN obat hanya di apotek resmi berizin atau fasilitas kesehatan yang terpercaya',
+      'GUNAKAN obat sesuai petunjuk pada etiket: dosis, frekuensi, dan waktu minum yang tepat',
+      'SIMPAN obat di tempat kering, sejuk, dan terhindar dari sinar matahari langsung',
+      'BUANG obat kadaluarsa dengan benar: hancurkan kemasan dan campurkan dengan sampah lain',
+      'Tanyakan informasi obat kepada apoteker untuk memastikan penggunaan yang aman dan efektif'
+    ] 
+  },
+  { 
+    id: 'hypertension', 
+    name: 'Waspada Hipertensi', 
+    icon: '❤️', 
+    title: 'Jaga Tekanan Darah Anda', 
+    subtitle: 'Hipertensi adalah Silent Killer yang bisa dicegah', 
+    tips: [
+      'Kurangi konsumsi garam maksimal 1 sendok teh per hari untuk mencegah kenaikan tekanan darah',
+      'Kelola stres dengan teknik relaksasi seperti meditasi, yoga, atau hobi yang menyenangkan',
+      'Cek tekanan darah rutin minimal sebulan sekali, target normal di bawah 120/80 mmHg',
+      'Minum obat antihipertensi secara teratur sesuai resep dokter, jangan berhenti tiba-tiba',
+      'Hindari merokok dan batasi alkohol karena dapat meningkatkan tekanan darah secara signifikan'
+    ] 
+  },
+  { 
+    id: 'medicine-storage', 
+    name: 'Penyimpanan Obat Benar', 
+    icon: '🏠', 
+    title: 'Simpan Obat dengan Benar', 
+    subtitle: 'Obat awet dan khasiat tetap terjaga optimal', 
+    tips: [
+      'Simpan obat di tempat kering dengan kelembaban rendah, hindari kamar mandi yang lembab',
+      'Jauhkan obat dari sinar matahari langsung karena dapat merusak kandungan zat aktif obat',
+      'Perhatikan suhu penyimpanan: obat biasa di suhu ruang 25-30°C, obat tertentu di kulkas 2-8°C',
+      'Simpan obat dalam kemasan asli beserta brosur untuk memudahkan pengecekan informasi',
+      'Letakkan obat di tempat yang tidak terjangkau anak-anak untuk mencegah kecelakaan'
+    ] 
+  },
+  { 
+    id: 'medicine-label', 
+    name: 'Baca Etiket Obat', 
+    icon: '🏷️', 
+    title: 'Pahami Etiket Obat Anda', 
+    subtitle: 'Informasi penting tertera di kemasan obat', 
+    tips: [
+      'Baca dosis dan aturan pakai dengan teliti: berapa tablet, berapa kali sehari, sebelum atau sesudah makan',
+      'Perhatikan tanggal kadaluarsa dan jangan konsumsi obat yang sudah melewati batas waktu',
+      'Cek efek samping dan peringatan khusus seperti mengantuk, tidak untuk ibu hamil, dll',
+      'Perhatikan interaksi obat dengan makanan atau obat lain yang sedang Anda konsumsi',
+      'Simpan nomor telepon apotek untuk bertanya jika ada informasi etiket yang kurang jelas'
+    ] 
+  },
+  { 
+    id: 'cough', 
+    name: 'Batuk: Etika & Obat', 
+    icon: '😷', 
+    title: 'Atasi Batuk dengan Tepat', 
+    subtitle: 'Etika batuk dan pilihan obat yang aman', 
+    tips: [
+      'Tutup mulut dan hidung dengan tisu atau siku bagian dalam saat batuk untuk mencegah penularan',
+      'Kenali jenis batuk: batuk kering gunakan antitusif, batuk berdahak gunakan ekspektoran',
+      'Konsultasi ke dokter jika batuk berlangsung lebih dari 2 minggu atau disertai darah',
+      'Perbanyak minum air hangat dan istirahat cukup untuk membantu proses penyembuhan',
+      'Hindari antibiotik tanpa resep karena batuk biasa umumnya disebabkan oleh virus'
+    ] 
+  },
+  { 
+    id: 'fever', 
+    name: 'Demam: Pertolongan Pertama', 
+    icon: '🤒', 
+    title: 'Demam? Jangan Panik!', 
+    subtitle: 'Pertolongan pertama saat demam menyerang', 
+    tips: [
+      'Kompres dengan air hangat (bukan air dingin) di dahi, ketiak, dan lipatan paha',
+      'Minum banyak cairan seperti air putih, jus, atau sup untuk mencegah dehidrasi',
+      'Konsumsi parasetamol sesuai dosis: dewasa 500-1000 mg, maksimal 4 gram per hari',
+      'Kenakan pakaian tipis dan nyaman, jangan selimuti berlebihan agar panas tubuh bisa keluar',
+      'Segera ke dokter jika demam di atas 39°C, kejang, atau berlangsung lebih dari 3 hari'
+    ] 
+  },
+  { 
+    id: 'medication-compliance', 
+    name: 'Kepatuhan Minum Obat', 
+    icon: '⏰', 
+    title: 'Minum Obat Tepat Waktu', 
+    subtitle: 'Kunci kesembuhan ada di kepatuhan minum obat', 
+    tips: [
+      'Buat jadwal minum obat yang konsisten dan sesuaikan dengan rutinitas harian Anda',
+      'Gunakan alarm atau aplikasi pengingat di HP untuk memastikan tidak lupa minum obat',
+      'Jangan menghentikan obat tanpa konsultasi dokter meskipun sudah merasa sembuh',
+      'Siapkan kotak obat mingguan (pill organizer) untuk memudahkan mengingat dosis harian',
+      'Catat efek samping yang dirasakan dan laporkan ke apoteker atau dokter saat kontrol'
+    ] 
+  },
+  { 
+    id: 'sore-throat', 
+    name: 'Nyeri Tenggorokan', 
+    icon: '🧣', 
+    title: 'Redakan Nyeri Tenggorokan', 
+    subtitle: 'Tips ampuh mengatasi sakit tenggorokan', 
+    tips: [
+      'Kumur dengan air garam hangat (1/2 sendok teh garam dalam segelas air) 3-4 kali sehari',
+      'Minum air hangat dengan campuran madu dan perasan lemon untuk meredakan iritasi',
+      'Hindari makanan pedas, asam, dan minuman dingin yang dapat memperparah peradangan',
+      'Gunakan lozenges atau permen pelega tenggorokan yang mengandung antiseptik',
+      'Istirahatkan suara dan hindari berteriak untuk mempercepat proses penyembuhan'
+    ] 
+  },
+  { 
+    id: 'stuffy-nose', 
+    name: 'Hidung Tersumbat', 
+    icon: '👃', 
+    title: 'Bebas Hidung Tersumbat', 
+    subtitle: 'Kembali bernapas lega dengan cara yang tepat', 
+    tips: [
+      'Hirup uap air hangat selama 10-15 menit untuk melembabkan dan melancarkan saluran napas',
+      'Gunakan saline nasal spray atau tetes hidung NaCl 0,9% untuk membersihkan lendir',
+      'Tidur dengan posisi kepala lebih tinggi menggunakan bantal tambahan agar napas lebih lega',
+      'Minum banyak cairan hangat untuk membantu mengencerkan lendir yang menyumbat',
+      'Gunakan dekongestan seperti pseudoefedrin sesuai dosis, maksimal 3 hari untuk mencegah ketergantungan'
+    ] 
+  },
+  { 
+    id: 'gerd-vs-maag', 
+    name: 'GERD vs Maag Biasa', 
+    icon: '🔥', 
+    title: 'GERD atau Maag Biasa?', 
+    subtitle: 'Kenali perbedaan dan cara penanganannya', 
+    tips: [
+      'GERD ditandai rasa terbakar di dada (heartburn) yang naik ke tenggorokan, berbeda dengan maag biasa',
+      'Hindari makan besar mendekati waktu tidur, minimal 2-3 jam sebelum berbaring',
+      'Kurangi makanan pemicu: pedas, asam, berlemak, kafein, coklat, dan minuman bersoda',
+      'Jangan langsung berbaring setelah makan, duduk tegak atau berjalan ringan selama 30 menit',
+      'Gunakan antasida untuk gejala ringan, konsultasi dokter jika gejala berlangsung lebih dari 2 minggu'
+    ] 
+  },
+  { 
+    id: 'nausea-vomiting', 
+    name: 'Mual & Muntah', 
+    icon: '🤢', 
+    title: 'Atasi Mual & Muntah', 
+    subtitle: 'Pertolongan cepat saat mual menyerang', 
+    tips: [
+      'Makan dalam porsi kecil tapi sering, hindari perut terlalu kosong atau terlalu penuh',
+      'Hindari bau menyengat seperti parfum kuat, asap rokok, atau makanan berbau tajam',
+      'Minum jahe hangat atau peppermint tea yang terbukti efektif meredakan mual alami',
+      'Duduk tegak atau berbaring dengan kepala lebih tinggi setelah makan untuk mencegah mual',
+      'Gunakan obat antimual seperti domperidone 10 mg sebelum makan jika diperlukan'
+    ] 
+  },
+  { 
+    id: 'motion-sickness', 
+    name: 'Mabuk Perjalanan', 
+    icon: '🚗', 
+    title: 'Bebas Mabuk Perjalanan', 
+    subtitle: 'Nikmati perjalanan tanpa rasa mual', 
+    tips: [
+      'Duduk menghadap arah depan kendaraan dan fokuskan pandangan ke titik jauh di horizon',
+      'Hindari membaca buku, main HP, atau aktivitas yang membutuhkan fokus dekat saat perjalanan',
+      'Minum obat anti mabuk seperti dimenhidrinat 30-60 menit sebelum berangkat untuk pencegahan',
+      'Makan ringan sebelum perjalanan, hindari perut terlalu kosong atau terlalu kenyang',
+      'Buka jendela untuk sirkulasi udara segar dan hindari bau-bauan menyengat dalam kendaraan'
+    ] 
+  },
+  { 
+    id: 'diarrhea', 
+    name: 'Diare & Dehidrasi', 
+    icon: '🚽', 
+    title: 'Atasi Diare dengan Cepat', 
+    subtitle: 'Cegah dehidrasi dan pulihkan kondisi tubuh', 
+    tips: [
+      'Minum oralit setiap habis BAB untuk mengganti cairan dan elektrolit yang hilang',
+      'Hindari makanan berminyak, pedas, dan susu yang dapat memperparah kondisi diare',
+      'Konsumsi makanan BRAT: Banana, Rice, Apple sauce, Toast untuk membantu pemulihan usus',
+      'Konsultasi ke dokter jika diare lebih dari 3 hari, berdarah, atau disertai demam tinggi',
+      'Jangan sembarang minum antibiotik, karena kebanyakan diare disebabkan virus bukan bakteri'
+    ] 
+  },
+  { 
+    id: 'constipation-hemorrhoid', 
+    name: 'Susah BAB & Wasir', 
+    icon: '💩', 
+    title: 'Lancar BAB, Bebas Wasir', 
+    subtitle: 'Pencernaan sehat dimulai dari kebiasaan baik', 
+    tips: [
+      'Perbanyak konsumsi serat dari buah, sayur, dan biji-bijian minimal 25-30 gram per hari',
+      'Minum air putih minimal 8 gelas sehari untuk melunakkan feses dan melancarkan BAB',
+      'Jangan menunda BAB saat sudah terasa, segera ke toilet untuk mencegah feses mengeras',
+      'Olahraga teratur seperti jalan kaki 30 menit sehari untuk merangsang gerakan usus',
+      'Gunakan obat pencahar osmotik seperti laktulosa jika diperlukan, hindari penggunaan jangka panjang'
+    ] 
+  },
+  { 
+    id: 'stomach-cramp', 
+    name: 'Perut Melilit', 
+    icon: '🌀', 
+    title: 'Redakan Perut Melilit', 
+    subtitle: 'Atasi kram perut dengan cara yang tepat', 
+    tips: [
+      'Kompres perut dengan botol air hangat atau heating pad untuk melemaskan otot yang tegang',
+      'Minum air hangat atau teh herbal seperti chamomile untuk menenangkan saluran pencernaan',
+      'Hindari makanan dan minuman terlalu dingin yang dapat memicu kontraksi otot perut',
+      'Gunakan obat antispasmodik seperti hyoscine butylbromide untuk meredakan kram perut',
+      'Istirahat dengan posisi meringkuk (fetal position) untuk mengurangi tekanan pada perut'
+    ] 
+  },
+  { 
+    id: 'headache', 
+    name: 'Sakit Kepala', 
+    icon: '🤯', 
+    title: 'Bebas Sakit Kepala', 
+    subtitle: 'Kenali penyebab dan temukan solusinya', 
+    tips: [
+      'Istirahat di ruangan gelap dan tenang, hindari cahaya terang dan suara keras yang memperparah',
+      'Pijat lembut pelipis, tengkuk, dan bahu dengan gerakan memutar untuk meredakan ketegangan',
+      'Minum air putih cukup karena dehidrasi ringan sering menjadi penyebab sakit kepala',
+      'Gunakan parasetamol 500-1000 mg atau ibuprofen 200-400 mg sesuai kebutuhan',
+      'Segera ke dokter jika sakit kepala sangat hebat, tiba-tiba, atau disertai gangguan penglihatan'
+    ] 
+  },
+  { 
+    id: 'muscle-joint-pain', 
+    name: 'Nyeri Otot & Sendi', 
+    icon: '🦵', 
+    title: 'Atasi Nyeri Otot & Sendi', 
+    subtitle: 'Bergerak bebas tanpa rasa sakit', 
+    tips: [
+      'Gunakan kompres dingin untuk cedera akut (bengkak baru) selama 15-20 menit beberapa kali sehari',
+      'Gunakan kompres hangat untuk nyeri kronis atau kekakuan otot untuk melancarkan sirkulasi darah',
+      'Lakukan peregangan ringan secara rutin untuk menjaga fleksibilitas otot dan sendi',
+      'Gunakan krim atau gel pereda nyeri seperti diklofenak atau metil salisilat untuk area lokal',
+      'Minum obat antiinflamasi seperti ibuprofen setelah makan untuk meredakan nyeri dan peradangan'
+    ] 
+  },
+  { 
+    id: 'acne', 
+    name: 'Jerawat Membandel', 
+    icon: '✨', 
+    title: 'Kulit Bersih Tanpa Jerawat', 
+    subtitle: 'Perawatan jerawat yang tepat dan aman', 
+    tips: [
+      'Cuci muka 2x sehari dengan pembersih lembut, terlalu sering mencuci justru memperparah jerawat',
+      'Jangan memencet atau memecahkan jerawat karena berisiko infeksi dan bekas luka permanen',
+      'Gunakan produk non-komedogenik yang tidak menyumbat pori-pori dan sesuai jenis kulit',
+      'Kandungan efektif untuk jerawat: benzoyl peroxide, salicylic acid, atau adapalene gel',
+      'Konsultasi ke dokter kulit jika jerawat parah, meradang, atau tidak membaik setelah 2 bulan perawatan'
+    ] 
+  },
+  { 
+    id: 'anemia', 
+    name: 'Anemia (Kurang Darah)', 
+    icon: '🩸', 
+    title: 'Cegah Anemia', 
+    subtitle: 'Tubuh bertenaga dengan darah yang sehat', 
+    tips: [
+      'Konsumsi makanan kaya zat besi seperti daging merah, hati, bayam, dan kacang-kacangan',
+      'Makan sayuran hijau seperti bayam, kangkung, dan brokoli yang mengandung zat besi nabati',
+      'Konsumsi vitamin C bersamaan dengan makanan kaya besi untuk meningkatkan penyerapan',
+      'Hindari minum teh atau kopi bersamaan dengan makan karena menghambat penyerapan zat besi',
+      'Minum suplemen zat besi jika dianjurkan dokter, sebaiknya saat perut kosong untuk penyerapan optimal'
+    ] 
+  },
+  { 
+    id: 'chronic-fatigue', 
+    name: 'Lelah Kronis', 
+    icon: '🔋', 
+    title: 'Lawan Kelelahan Kronis', 
+    subtitle: 'Kembalikan energi dan semangat Anda', 
+    tips: [
+      'Tidur cukup dan teratur 7-8 jam per malam dengan jadwal tidur dan bangun yang konsisten',
+      'Kelola stres dengan teknik relaksasi, meditasi, atau melakukan hobi yang menyenangkan',
+      'Cek kesehatan berkala untuk mendeteksi penyebab seperti anemia, tiroid, atau diabetes',
+      'Olahraga ringan secara teratur justru meningkatkan energi dibanding terus beristirahat',
+      'Kurangi konsumsi kafein berlebihan yang justru membuat lelah setelah efeknya hilang'
+    ] 
+  },
+  { 
+    id: 'vitamins-supplements', 
+    name: 'Vitamin & Suplemen', 
+    icon: '💊', 
+    title: 'Bijak Konsumsi Suplemen', 
+    subtitle: 'Kapan tubuh membutuhkan vitamin tambahan?', 
+    tips: [
+      'Utamakan pemenuhan vitamin dan mineral dari makanan alami yang lebih mudah diserap tubuh',
+      'Konsultasi dengan apoteker atau dokter sebelum mengonsumsi suplemen untuk dosis yang tepat',
+      'Tidak berlebihan adalah kunci: vitamin dosis tinggi justru bisa berbahaya bagi tubuh',
+      'Perhatikan waktu konsumsi: vitamin larut lemak (A,D,E,K) lebih baik diminum setelah makan',
+      'Hindari kombinasi suplemen yang berinteraksi: misalnya kalsium dan zat besi jangan diminum bersamaan'
+    ] 
+  },
+  { 
+    id: 'safe-skincare', 
+    name: 'Skincare Aman', 
+    icon: '✨', 
+    title: 'Skincare Aman & Efektif', 
+    subtitle: 'Pilih produk perawatan kulit yang tepat', 
+    tips: [
+      'Cek nomor registrasi BPOM pada kemasan untuk memastikan produk legal dan aman digunakan',
+      'Lakukan patch test di belakang telinga atau lengan dalam sebelum menggunakan produk baru',
+      'Sesuaikan produk dengan jenis kulit: berminyak, kering, kombinasi, atau sensitif',
+      'Hindari produk yang mengklaim hasil instan karena biasanya mengandung bahan berbahaya',
+      'Gunakan sunscreen SPF 30+ setiap hari sebagai perlindungan utama dari penuaan dini'
+    ] 
+  },
+  { 
+    id: 'baby-health', 
+    name: 'Kesehatan Bayi', 
+    icon: '👶', 
+    title: 'Jaga Kesehatan Si Kecil', 
+    subtitle: 'Tips perawatan bayi sehat dari apoteker', 
+    tips: [
+      'Berikan imunisasi lengkap tepat waktu sesuai jadwal dari Kementerian Kesehatan untuk perlindungan optimal',
+      'ASI eksklusif selama 6 bulan pertama adalah nutrisi terbaik untuk tumbuh kembang bayi',
+      'Jaga kebersihan dan hygiene: cuci tangan sebelum memegang bayi dan sterilkan peralatan makan',
+      'Jangan berikan obat dewasa pada bayi, selalu gunakan obat khusus bayi dengan dosis sesuai berat badan',
+      'Segera ke dokter jika bayi demam tinggi, tidak mau menyusu, atau menunjukkan tanda-tanda tidak normal'
+    ] 
+  },
+  { 
+    id: 'eye-health', 
+    name: 'Kesehatan Mata', 
+    icon: '👁️', 
+    title: 'Jaga Kesehatan Mata', 
+    subtitle: 'Penglihatan jernih untuk seumur hidup', 
+    tips: [
+      'Terapkan aturan 20-20-20: setiap 20 menit, lihat objek 20 kaki (6 meter) selama 20 detik',
+      'Konsumsi makanan kaya vitamin A seperti wortel, bayam, telur, dan ikan untuk nutrisi mata',
+      'Gunakan kacamata anti blue light atau filter layar saat bekerja dengan gadget dalam waktu lama',
+      'Jangan mengucek mata dengan tangan kotor untuk mencegah infeksi dan iritasi',
+      'Gunakan tetes mata artificial tears untuk melembabkan mata kering akibat terlalu lama menatap layar'
+    ] 
+  },
 ];
 
 export const palettes: Palette[] = [
