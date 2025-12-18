@@ -41,14 +41,16 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
             style={{ backgroundColor: palette.accent }}
           >
             <div 
-              className="w-6 h-6 rounded-full text-sm font-bold flex-shrink-0 text-center"
+              className="w-6 h-6 rounded-full text-sm font-bold flex-shrink-0"
               style={{ 
                 backgroundColor: palette.primary, 
                 color: palette.background,
-                lineHeight: '24px'
+                display: 'table'
               }}
             >
-              {index + 1}
+              <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+                {index + 1}
+              </span>
             </div>
             <p className="text-base leading-snug">{tip}</p>
           </div>
@@ -62,14 +64,16 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-8 h-8 rounded-full text-sm text-center"
+            className="w-8 h-8 rounded-full text-sm"
             style={{ 
               backgroundColor: palette.secondary, 
               color: palette.background,
-              lineHeight: '32px'
+              display: 'table'
             }}
           >
-            👨‍⚕️
+            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+              👨‍⚕️
+            </span>
           </div>
           <div>
             <p className="text-xs opacity-60">Apoteker</p>

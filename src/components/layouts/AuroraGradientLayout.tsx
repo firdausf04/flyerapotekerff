@@ -30,13 +30,15 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
         {/* Header */}
         <div className="flex items-center gap-3 mb-2">
           <div 
-            className="w-12 h-12 rounded-xl text-2xl backdrop-blur-md text-center"
+            className="w-12 h-12 rounded-xl text-2xl backdrop-blur-md"
             style={{ 
               backgroundColor: `${palette.background}90`,
-              lineHeight: '48px'
+              display: 'table'
             }}
           >
-            {topic.icon}
+            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+              {topic.icon}
+            </span>
           </div>
           <div 
             className="px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm"
@@ -64,14 +66,16 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
               style={{ backgroundColor: `${palette.background}70` }}
             >
               <div 
-                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0 text-center"
+                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0"
                 style={{ 
                   background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary})`,
                   color: palette.background,
-                  lineHeight: '24px'
+                  display: 'table'
                 }}
               >
-                {index + 1}
+                <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+                  {index + 1}
+                </span>
               </div>
               <p className="text-base leading-snug">{tip}</p>
             </div>
@@ -85,13 +89,15 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
         >
           <div className="flex items-center gap-2">
             <div 
-              className="w-9 h-9 rounded-lg text-lg text-center"
+              className="w-9 h-9 rounded-lg text-lg"
               style={{ 
                 background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary})`,
-                lineHeight: '36px'
+                display: 'table'
               }}
             >
-              💊
+              <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+                💊
+              </span>
             </div>
             <div>
               <p className="text-xs opacity-50">Apoteker Anda</p>

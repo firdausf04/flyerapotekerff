@@ -20,13 +20,15 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
         {/* Icon & Title */}
         <div className="flex items-center gap-3 mb-2">
           <div 
-            className="w-12 h-12 rounded-xl text-2xl text-center"
+            className="w-12 h-12 rounded-xl text-2xl"
             style={{ 
               backgroundColor: palette.accent,
-              lineHeight: '48px'
+              display: 'table'
             }}
           >
-            {topic.icon}
+            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+              {topic.icon}
+            </span>
           </div>
           <div>
             <h1 
@@ -48,14 +50,16 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
               style={{ backgroundColor: palette.accent + '40' }}
             >
               <span 
-                className="w-5 h-5 rounded-full text-xs font-bold flex-shrink-0 mt-0.5 text-center"
+                className="w-5 h-5 rounded-full text-xs font-bold flex-shrink-0 mt-0.5"
                 style={{ 
                   backgroundColor: palette.primary, 
                   color: palette.background,
-                  lineHeight: '20px'
+                  display: 'table'
                 }}
               >
-                ✓
+                <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+                  ✓
+                </span>
               </span>
               <p className="text-base leading-snug">{tip}</p>
             </div>
@@ -67,14 +71,16 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
       <div className="mt-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div 
-            className="w-9 h-9 rounded-full text-lg text-center"
+            className="w-9 h-9 rounded-full text-lg"
             style={{ 
               backgroundColor: palette.primary, 
               color: palette.background,
-              lineHeight: '36px'
+              display: 'table'
             }}
           >
-            💊
+            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+              💊
+            </span>
           </div>
           <div>
             <p className="text-xs opacity-60">Informasi dari</p>

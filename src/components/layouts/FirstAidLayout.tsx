@@ -125,13 +125,15 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-8 h-8 rounded text-sm text-center"
+            className="w-8 h-8 rounded text-sm"
             style={{ 
               backgroundColor: `${palette.background}20`,
-              lineHeight: '32px'
+              display: 'table'
             }}
           >
-            💊
+            <span style={{ display: 'table-cell', verticalAlign: 'middle', textAlign: 'center' }}>
+              💊
+            </span>
           </div>
           <div>
             <p className="text-xs opacity-70">Apoteker</p>
