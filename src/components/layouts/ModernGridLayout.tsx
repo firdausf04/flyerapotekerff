@@ -32,16 +32,19 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
       </h1>
       <p className="text-[10px] mb-2 opacity-80">{topic.subtitle}</p>
 
-      {/* Tips List */}
-      <div className="flex-1 space-y-1.5">
+      {/* Tips Grid (fills remaining height) */}
+      <div className="flex-1 grid grid-cols-2 grid-rows-3 gap-2">
         {topic.tips.map((tip, index) => (
           <div 
             key={index}
-            className="p-2 rounded-lg flex items-start gap-2"
+            className={
+              "p-3 rounded-xl flex flex-col justify-center " +
+              (index === topic.tips.length - 1 ? 'col-span-2' : '')
+            }
             style={{ backgroundColor: palette.accent }}
           >
             <div 
-              className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0"
+              className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold mb-1"
               style={{ backgroundColor: palette.primary, color: palette.background }}
             >
               {index + 1}
