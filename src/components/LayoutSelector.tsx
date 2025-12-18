@@ -1,0 +1,56 @@
+import { layouts, LayoutType } from '@/data/flyerData';
+import { cn } from '@/lib/utils';
+import { Grid3X3, CreditCard, Waves, FileText, Sparkles, Minus, MessageCircle, Square, Palette, Columns, Cross } from 'lucide-react';
+
+const layoutIcons: Record<LayoutType, React.ReactNode> = {
+  'modern-grid': <Grid3X3 className="w-5 h-5" />,
+  'modern-card': <CreditCard className="w-5 h-5" />,
+  'abstract-shape': <Waves className="w-5 h-5" />,
+  'paper-note': <FileText className="w-5 h-5" />,
+  'neon-glow': <Sparkles className="w-5 h-5" />,
+  'minimalist': <Minus className="w-5 h-5" />,
+  'comic-pop': <MessageCircle className="w-5 h-5" />,
+  'neo-brutalist': <Square className="w-5 h-5" />,
+  'aurora-gradient': <Palette className="w-5 h-5" />,
+  'split-screen': <Columns className="w-5 h-5" />,
+  'first-aid': <Cross className="w-5 h-5" />,
+};
+
+interface LayoutSelectorProps {
+  selected: LayoutType;
+  onSelect: (layout: LayoutType) => void;
+}
+
+export const LayoutSelector = ({ selected, onSelect }: LayoutSelectorProps) => {
+  return (
+    <div className="space-y-3">
+      <h3 className="text-sm font-semibold text-foreground">Layout Flyer</h3>
+      <div className="grid grid-cols-2 gap-2 max-h-[280px] overflow-y-auto pr-1">
+        {layouts.map((layout) => (
+          <button
+            key={layout.id}
+            onClick={() => onSelect(layout.id)}
+            className={cn(
+              "flex flex-col items-start gap-1.5 p-3 rounded-lg border text-left transition-smooth",
+              "hover:border-primary/50 hover:shadow-card",
+              selected === layout.id
+                ? "border-primary bg-accent shadow-card"
+                : "border-border bg-card"
+            )}
+          >
+            <div className={cn(
+              "p-2 rounded-md",
+              selected === layout.id ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+            )}>
+              {layoutIcons[layout.id]}
+            </div>
+            <div>
+              <p className="text-xs font-medium text-foreground">{layout.name}</p>
+              <p className="text-[10px] text-muted-foreground line-clamp-1">{layout.description}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
