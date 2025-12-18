@@ -36,8 +36,8 @@ export const FlyerPreview = ({ layout, topic, palette, pharmacistName }: FlyerPr
   return (
     <div 
       id="flyer-preview"
-      className="w-full aspect-square rounded-xl overflow-hidden shadow-soft animate-scale-in"
-      style={{ maxWidth: '500px' }}
+      className="aspect-square rounded-xl overflow-hidden shadow-soft animate-scale-in"
+      style={{ width: '600px', height: '600px', maxWidth: '100%' }}
     >
       {layoutComponents[layout]}
     </div>
