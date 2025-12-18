@@ -17,7 +17,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Download, Shuffle, Sparkles } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { Download, Shuffle, Sparkles, Eye, X } from 'lucide-react';
 import { toast } from 'sonner';
 import html2canvas from 'html2canvas';
 
@@ -27,6 +28,11 @@ const Index = () => {
   const [selectedPalette, setSelectedPalette] = useState<PaletteType>('original-pharmacy');
   const [pharmacistName, setPharmacistName] = useState('Apt. Nama Anda');
   const previewRef = useRef<HTMLDivElement>(null);
+
+  // Preview modal state
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
+  const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
+  const [isGeneratingPreview, setIsGeneratingPreview] = useState(false);
 
   const originalTopic = selectedTopic === 'random' 
     ? getRandomTopic() 
@@ -74,39 +80,85 @@ const Index = () => {
     });
   };
 
-  const handleDownload = async () => {
+  // Generate canvas for preview or download
+  const generateCanvas = async () => {
     const element = document.getElementById('flyer-preview');
-    if (!element) return;
+    if (!element) return null;
+
+    const isMobile =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+      window.innerWidth < 768;
+
+    const scaleFactor = isMobile ? 2 : 4;
+
+    const canvas = await html2canvas(element, {
+      scale: scaleFactor,
+      useCORS: true,
+      backgroundColor: null,
+      width: 600,
+      height: 600,
+      logging: false,
+      allowTaint: true,
+    });
+
+    return canvas;
+  };
+
+  // Preview before download
+  const handlePreview = async () => {
+    setIsGeneratingPreview(true);
+    setShowPreviewModal(true);
 
     try {
+      const canvas = await generateCanvas();
+      if (canvas) {
+        setPreviewImageUrl(canvas.toDataURL('image/png'));
+      }
+    } catch (error) {
+      toast.error('Gagal membuat preview');
+      console.error('Preview error:', error);
+      setShowPreviewModal(false);
+    } finally {
+      setIsGeneratingPreview(false);
+    }
+  };
+
+  // Download from preview modal
+  const handleDownloadFromPreview = () => {
+    if (!previewImageUrl) return;
+
+    const link = document.createElement('a');
+    link.download = `flyer-${currentTopic.id}-${Date.now()}.png`;
+    link.href = previewImageUrl;
+    link.click();
+
+    const isMobile =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+      window.innerWidth < 768;
+    const resolution = isMobile ? '1200x1200' : '2400x2400';
+    toast.success(`Flyer berhasil diunduh! (${resolution}px)`);
+    setShowPreviewModal(false);
+  };
+
+  // Direct download (keep for quick access)
+  const handleDownload = async () => {
+    try {
       toast.loading('Mengunduh flyer...');
+      const canvas = await generateCanvas();
+      
+      if (canvas) {
+        const link = document.createElement('a');
+        link.download = `flyer-${currentTopic.id}-${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
 
-      // Detect if mobile device
-      const isMobile =
-        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-        window.innerWidth < 768;
-
-      // Scale factor: 4x for desktop (2400x2400), 2x for mobile (1200x1200)
-      const scaleFactor = isMobile ? 2 : 4;
-
-      const canvas = await html2canvas(element, {
-        scale: scaleFactor,
-        useCORS: true,
-        backgroundColor: null,
-        width: 600,
-        height: 600,
-        logging: false,
-        allowTaint: true,
-      });
-
-      const link = document.createElement('a');
-      link.download = `flyer-${currentTopic.id}-${Date.now()}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-
-      toast.dismiss();
-      const resolution = isMobile ? '1200x1200' : '2400x2400';
-      toast.success(`Flyer berhasil diunduh! (${resolution}px)`);
+        toast.dismiss();
+        const isMobile =
+          /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+          window.innerWidth < 768;
+        const resolution = isMobile ? '1200x1200' : '2400x2400';
+        toast.success(`Flyer berhasil diunduh! (${resolution}px)`);
+      }
     } catch (error) {
       toast.dismiss();
       toast.error('Gagal mengunduh flyer');
@@ -138,6 +190,15 @@ const Index = () => {
               >
                 <Shuffle className="w-4 h-4" />
                 <span className="hidden sm:inline">Acak</span>
+              </Button>
+              <Button 
+                variant="outline"
+                size="sm"
+                onClick={handlePreview}
+                className="gap-2"
+              >
+                <Eye className="w-4 h-4" />
+                <span className="hidden sm:inline">Preview</span>
               </Button>
               <Button 
                 size="sm"
@@ -226,12 +287,61 @@ const Index = () => {
                 />
               </div>
               <p className="mt-4 text-xs text-center text-muted-foreground">
-                Klik "Unduh" untuk menyimpan sebagai gambar PNG
+                Klik "Preview" untuk melihat hasil sebelum download
               </p>
             </div>
           </div>
         </div>
       </main>
+
+      {/* Preview Modal */}
+      <Dialog open={showPreviewModal} onOpenChange={setShowPreviewModal}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Eye className="w-5 h-5" />
+              Preview Hasil Download
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="flex flex-col items-center">
+            {isGeneratingPreview ? (
+              <div className="w-full aspect-square max-w-[500px] bg-muted rounded-lg flex items-center justify-center">
+                <div className="text-center">
+                  <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+                  <p className="text-sm text-muted-foreground">Generating preview...</p>
+                </div>
+              </div>
+            ) : previewImageUrl ? (
+              <div className="w-full max-w-[500px]">
+                <img 
+                  src={previewImageUrl} 
+                  alt="Preview hasil download"
+                  className="w-full rounded-lg shadow-lg"
+                />
+                <p className="mt-2 text-xs text-center text-muted-foreground">
+                  Ini adalah hasil yang akan didownload. Pastikan angka dan tulisan sudah centered.
+                </p>
+              </div>
+            ) : null}
+          </div>
+
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button variant="outline" onClick={() => setShowPreviewModal(false)}>
+              <X className="w-4 h-4 mr-2" />
+              Tutup
+            </Button>
+            <Button 
+              onClick={handleDownloadFromPreview}
+              disabled={!previewImageUrl || isGeneratingPreview}
+              className="gradient-primary text-primary-foreground border-0"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              Download Sekarang
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
