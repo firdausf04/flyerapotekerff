@@ -95,36 +95,8 @@ const Index = () => {
         backgroundColor: null,
         width: 600,
         height: 600,
-        windowWidth: 600,
-        windowHeight: 600,
-        foreignObjectRendering: true,
-        scrollX: 0,
-        scrollY: 0,
         logging: false,
         allowTaint: true,
-        onclone: (doc) => {
-          const cloned = doc.getElementById('flyer-preview') as HTMLElement | null;
-          if (!cloned) return;
-
-          // Force exact dimensions in the CLONED DOM (avoid layout shifts in live preview)
-          cloned.style.width = '600px';
-          cloned.style.height = '600px';
-          cloned.style.minWidth = '600px';
-          cloned.style.minHeight = '600px';
-          cloned.style.maxWidth = '600px';
-          cloned.style.maxHeight = '600px';
-          cloned.style.transform = 'none';
-
-          // Remove any animations/transitions that can cause misalignment during capture
-          cloned.classList.remove('animate-scale-in');
-          cloned.style.animation = 'none';
-          cloned.style.transition = 'none';
-
-          cloned.querySelectorAll<HTMLElement>('*').forEach((node) => {
-            node.style.animation = 'none';
-            node.style.transition = 'none';
-          });
-        },
       });
 
       const link = document.createElement('a');
