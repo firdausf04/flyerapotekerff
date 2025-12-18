@@ -9,7 +9,7 @@ interface LayoutProps {
 export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
   return (
     <div 
-      className="w-full h-full p-3 flex flex-col"
+      className="w-full h-full p-4 flex flex-col"
       style={{ backgroundColor: palette.accent, color: palette.text }}
     >
       {/* Brutal header */}
@@ -24,14 +24,14 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
         <div className="flex items-center justify-between">
           <span className="text-2xl">{topic.icon}</span>
           <span 
-            className="text-[8px] font-black px-2 py-0.5"
+            className="text-xs font-black px-2 py-0.5"
             style={{ backgroundColor: palette.secondary, color: palette.text }}
           >
             ⚠️ PENTING
           </span>
         </div>
         <h1 
-          className="text-base font-black mt-1 uppercase tracking-tight"
+          className="text-xl font-black mt-1 uppercase tracking-tight"
           style={{ color: palette.background }}
         >
           {topic.title}
@@ -40,18 +40,18 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
 
       {/* Subtitle */}
       <div 
-        className="px-2 py-1 mb-2 border-l-4"
+        className="px-3 py-1 mb-2 border-l-4"
         style={{ borderColor: palette.primary }}
       >
-        <p className="text-[10px] font-bold">{topic.subtitle}</p>
+        <p className="text-sm font-bold">{topic.subtitle}</p>
       </div>
 
       {/* Tips - Brutal boxes */}
-      <div className="flex-1 space-y-1.5">
+      <div className="flex-1 flex flex-col gap-2">
         {topic.tips.map((tip, index) => (
           <div 
             key={index}
-            className="flex items-start gap-2 p-2 border-2"
+            className="flex-1 flex items-start gap-3 p-3 border-2"
             style={{ 
               backgroundColor: palette.background,
               borderColor: palette.text,
@@ -59,7 +59,7 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
             }}
           >
             <div 
-              className="w-6 h-6 flex items-center justify-center font-black text-sm flex-shrink-0 border-2"
+              className="w-7 h-7 flex items-center justify-center font-black text-base flex-shrink-0 border-2"
               style={{ 
                 backgroundColor: palette.secondary,
                 borderColor: palette.text
@@ -67,7 +67,7 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
             >
               {index + 1}
             </div>
-            <p className="text-[10px] font-semibold leading-snug">{tip}</p>
+            <p className="text-base font-semibold leading-snug">{tip}</p>
           </div>
         ))}
       </div>
@@ -82,7 +82,7 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-8 h-8 flex items-center justify-center text-sm font-black border-2"
+            className="w-9 h-9 flex items-center justify-center text-lg font-black border-2"
             style={{ 
               backgroundColor: palette.secondary,
               borderColor: palette.background
@@ -91,12 +91,12 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
             💊
           </div>
           <div style={{ color: palette.background }}>
-            <p className="text-[8px] font-bold opacity-80">APOTEKER</p>
-            <p className="text-[10px] font-black">{pharmacistName}</p>
+            <p className="text-xs font-bold opacity-80">APOTEKER</p>
+            <p className="text-sm font-black">{pharmacistName}</p>
           </div>
         </div>
         <div 
-          className="px-2 py-0.5 font-black text-[8px] border-2"
+          className="px-2 py-1 font-black text-xs border-2"
           style={{ 
             backgroundColor: palette.primary,
             borderColor: palette.background,
