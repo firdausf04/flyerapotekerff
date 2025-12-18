@@ -15,12 +15,12 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div 
-          className="px-3 py-1 rounded-full text-sm font-semibold"
+          className="px-3 py-1 rounded-full text-sm font-semibold inline-block"
           style={{ backgroundColor: palette.primary, color: palette.background }}
         >
           💊 Info Kesehatan
         </div>
-        <span className="text-2xl">{topic.icon}</span>
+        <span className="text-2xl leading-none">{topic.icon}</span>
       </div>
 
       {/* Main Title */}
@@ -41,8 +41,12 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
             style={{ backgroundColor: palette.accent }}
           >
             <div 
-              className="w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
-              style={{ backgroundColor: palette.primary, color: palette.background }}
+              className="w-6 h-6 rounded-full text-sm font-bold flex-shrink-0 text-center"
+              style={{ 
+                backgroundColor: palette.primary, 
+                color: palette.background,
+                lineHeight: '24px'
+              }}
             >
               {index + 1}
             </div>
@@ -58,8 +62,12 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-8 h-8 rounded-full flex items-center justify-center text-sm"
-            style={{ backgroundColor: palette.secondary, color: palette.background }}
+            className="w-8 h-8 rounded-full text-sm text-center"
+            style={{ 
+              backgroundColor: palette.secondary, 
+              color: palette.background,
+              lineHeight: '32px'
+            }}
           >
             👨‍⚕️
           </div>

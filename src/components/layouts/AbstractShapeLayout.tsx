@@ -23,8 +23,12 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName }: LayoutPr
         {/* Header */}
         <div className="flex items-start justify-between mb-2">
           <div 
-            className="w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-lg"
-            style={{ backgroundColor: palette.background, border: `2px solid ${palette.primary}` }}
+            className="w-12 h-12 rounded-full text-2xl shadow-lg text-center"
+            style={{ 
+              backgroundColor: palette.background, 
+              border: `2px solid ${palette.primary}`,
+              lineHeight: '44px'
+            }}
           >
             {topic.icon}
           </div>
@@ -54,8 +58,12 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName }: LayoutPr
               style={{ backgroundColor: palette.accent + '80' }}
             >
               <div 
-                className="w-6 h-6 rounded flex items-center justify-center text-sm font-bold flex-shrink-0"
-                style={{ backgroundColor: palette.primary, color: palette.background }}
+                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0 text-center"
+                style={{ 
+                  backgroundColor: palette.primary, 
+                  color: palette.background,
+                  lineHeight: '24px'
+                }}
               >
                 {index + 1}
               </div>

@@ -59,10 +59,11 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
             }}
           >
             <div 
-              className="w-7 h-7 flex items-center justify-center font-black text-base flex-shrink-0 border-2"
+              className="w-7 h-7 font-black text-base flex-shrink-0 border-2 text-center"
               style={{ 
                 backgroundColor: palette.secondary,
-                borderColor: palette.text
+                borderColor: palette.text,
+                lineHeight: '24px'
               }}
             >
               {index + 1}
@@ -82,10 +83,11 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-9 h-9 flex items-center justify-center text-lg font-black border-2"
+            className="w-9 h-9 text-lg font-black border-2 text-center"
             style={{ 
               backgroundColor: palette.secondary,
-              borderColor: palette.background
+              borderColor: palette.background,
+              lineHeight: '32px'
             }}
           >
             💊

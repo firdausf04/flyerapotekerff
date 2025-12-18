@@ -20,8 +20,11 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
         {/* Icon & Title */}
         <div className="flex items-center gap-3 mb-2">
           <div 
-            className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
-            style={{ backgroundColor: palette.accent }}
+            className="w-12 h-12 rounded-xl text-2xl text-center"
+            style={{ 
+              backgroundColor: palette.accent,
+              lineHeight: '48px'
+            }}
           >
             {topic.icon}
           </div>
@@ -45,8 +48,12 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
               style={{ backgroundColor: palette.accent + '40' }}
             >
               <span 
-                className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5"
-                style={{ backgroundColor: palette.primary, color: palette.background }}
+                className="w-5 h-5 rounded-full text-xs font-bold flex-shrink-0 mt-0.5 text-center"
+                style={{ 
+                  backgroundColor: palette.primary, 
+                  color: palette.background,
+                  lineHeight: '20px'
+                }}
               >
                 ✓
               </span>
@@ -60,10 +67,14 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
       <div className="mt-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div 
-            className="w-9 h-9 rounded-full flex items-center justify-center"
-            style={{ backgroundColor: palette.primary, color: palette.background }}
+            className="w-9 h-9 rounded-full text-lg text-center"
+            style={{ 
+              backgroundColor: palette.primary, 
+              color: palette.background,
+              lineHeight: '36px'
+            }}
           >
-            <span className="text-lg">💊</span>
+            💊
           </div>
           <div>
             <p className="text-xs opacity-60">Informasi dari</p>
