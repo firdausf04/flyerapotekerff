@@ -15,19 +15,10 @@ export const MinimalistLayout = ({ topic, palette, pharmacistName }: LayoutProps
       {/* Header with Icon */}
       <div className="flex items-center gap-3 mb-3">
         <div 
-          className="w-14 h-14 rounded-full text-3xl relative"
-          style={{ 
-            backgroundColor: palette.accent
-          }}
+          className="w-14 h-14 rounded-full text-3xl flex items-center justify-center"
+          style={{ backgroundColor: palette.accent }}
         >
-          <span style={{ 
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)'
-          }}>
-            {topic.icon}
-          </span>
+          {topic.icon}
         </div>
         <div>
           <h1 

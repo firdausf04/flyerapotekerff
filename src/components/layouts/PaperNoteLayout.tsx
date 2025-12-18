@@ -38,20 +38,13 @@ export const PaperNoteLayout = ({ topic, palette, pharmacistName }: LayoutProps)
             <span className="text-sm font-bold">CATATAN</span>
           </div>
           <div 
-            className="w-10 h-10 rounded-full text-lg border-2 relative"
+            className="w-10 h-10 rounded-full text-lg border-2 flex items-center justify-center"
             style={{ 
               borderColor: palette.secondary, 
               color: palette.secondary
             }}
           >
-            <span style={{ 
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)'
-            }}>
-              Rx
-            </span>
+            Rx
           </div>
         </div>
 
@@ -69,20 +62,13 @@ export const PaperNoteLayout = ({ topic, palette, pharmacistName }: LayoutProps)
           {topic.tips.map((tip, index) => (
             <div key={index} className="flex-1 flex items-start gap-3">
               <div 
-                className="w-5 h-5 rounded border-2 text-xs flex-shrink-0 mt-0.5 relative"
+                className="w-5 h-5 rounded border-2 text-xs flex-shrink-0 mt-0.5 flex items-center justify-center"
                 style={{ 
                   borderColor: palette.primary, 
                   color: palette.primary
                 }}
               >
-                <span style={{ 
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)'
-                }}>
-                  ✓
-                </span>
+                ✓
               </div>
               <p className="text-base leading-snug">{tip}</p>
             </div>
