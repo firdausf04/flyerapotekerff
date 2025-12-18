@@ -59,20 +59,13 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
             }}
           >
             <div 
-              className="w-7 h-7 font-black text-base flex-shrink-0 border-2 relative"
+              className="w-7 h-7 font-black text-base flex-shrink-0 border-2 flex items-center justify-center"
               style={{ 
                 backgroundColor: palette.secondary,
                 borderColor: palette.text
               }}
             >
-              <span style={{ 
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)'
-              }}>
-                {index + 1}
-              </span>
+              {index + 1}
             </div>
             <p className="text-base font-semibold leading-snug">{tip}</p>
           </div>
@@ -89,20 +82,13 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-9 h-9 text-lg font-black border-2 relative"
+            className="w-9 h-9 text-lg font-black border-2 flex items-center justify-center"
             style={{ 
               backgroundColor: palette.secondary,
               borderColor: palette.background
             }}
           >
-            <span style={{ 
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)'
-            }}>
-              💊
-            </span>
+            💊
           </div>
           <div style={{ color: palette.background }}>
             <p className="text-xs font-bold opacity-80">APOTEKER</p>

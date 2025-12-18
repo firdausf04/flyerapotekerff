@@ -20,7 +20,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Download, Shuffle, Sparkles, Eye, X } from 'lucide-react';
 import { toast } from 'sonner';
-import html2canvas from 'html2canvas';
+import { toPng } from 'html-to-image';
 
 const Index = () => {
   const [selectedLayout, setSelectedLayout] = useState<LayoutType>('modern-grid');
@@ -80,8 +80,8 @@ const Index = () => {
     });
   };
 
-  // Generate canvas for preview or download
-  const generateCanvas = async () => {
+  // Generate image for preview or download using html-to-image
+  const generateImage = async () => {
     const element = document.getElementById('flyer-preview');
     if (!element) return null;
 
@@ -91,17 +91,14 @@ const Index = () => {
 
     const scaleFactor = isMobile ? 2 : 4;
 
-    const canvas = await html2canvas(element, {
-      scale: scaleFactor,
-      useCORS: true,
-      backgroundColor: null,
+    const dataUrl = await toPng(element, {
       width: 600,
       height: 600,
-      logging: false,
-      allowTaint: true,
+      pixelRatio: scaleFactor,
+      cacheBust: true,
     });
 
-    return canvas;
+    return dataUrl;
   };
 
   // Preview before download
@@ -110,9 +107,9 @@ const Index = () => {
     setShowPreviewModal(true);
 
     try {
-      const canvas = await generateCanvas();
-      if (canvas) {
-        setPreviewImageUrl(canvas.toDataURL('image/png'));
+      const dataUrl = await generateImage();
+      if (dataUrl) {
+        setPreviewImageUrl(dataUrl);
       }
     } catch (error) {
       toast.error('Gagal membuat preview');
@@ -144,12 +141,12 @@ const Index = () => {
   const handleDownload = async () => {
     try {
       toast.loading('Mengunduh flyer...');
-      const canvas = await generateCanvas();
+      const dataUrl = await generateImage();
       
-      if (canvas) {
+      if (dataUrl) {
         const link = document.createElement('a');
         link.download = `flyer-${currentTopic.id}-${Date.now()}.png`;
-        link.href = canvas.toDataURL('image/png');
+        link.href = dataUrl;
         link.click();
 
         toast.dismiss();
