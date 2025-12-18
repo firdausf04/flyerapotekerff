@@ -80,28 +80,15 @@ const Index = () => {
 
     try {
       toast.loading('Mengunduh flyer...');
-      
+
       // Detect if mobile device
-      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
-      
+      const isMobile =
+        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+        window.innerWidth < 768;
+
       // Scale factor: 4x for desktop (2400x2400), 2x for mobile (1200x1200)
       const scaleFactor = isMobile ? 2 : 4;
-      
-      // Store original styles
-      const originalStyle = element.style.cssText;
-      
-      // Force exact dimensions for rendering
-      element.style.width = '600px';
-      element.style.height = '600px';
-      element.style.minWidth = '600px';
-      element.style.minHeight = '600px';
-      element.style.maxWidth = '600px';
-      element.style.maxHeight = '600px';
-      element.style.transform = 'none';
-      
-      // Wait a bit for styles to apply
-      await new Promise(resolve => setTimeout(resolve, 100));
-      
+
       const canvas = await html2canvas(element, {
         scale: scaleFactor,
         useCORS: true,
@@ -110,18 +97,41 @@ const Index = () => {
         height: 600,
         windowWidth: 600,
         windowHeight: 600,
+        foreignObjectRendering: true,
+        scrollX: 0,
+        scrollY: 0,
         logging: false,
         allowTaint: true,
+        onclone: (doc) => {
+          const cloned = doc.getElementById('flyer-preview') as HTMLElement | null;
+          if (!cloned) return;
+
+          // Force exact dimensions in the CLONED DOM (avoid layout shifts in live preview)
+          cloned.style.width = '600px';
+          cloned.style.height = '600px';
+          cloned.style.minWidth = '600px';
+          cloned.style.minHeight = '600px';
+          cloned.style.maxWidth = '600px';
+          cloned.style.maxHeight = '600px';
+          cloned.style.transform = 'none';
+
+          // Remove any animations/transitions that can cause misalignment during capture
+          cloned.classList.remove('animate-scale-in');
+          cloned.style.animation = 'none';
+          cloned.style.transition = 'none';
+
+          cloned.querySelectorAll<HTMLElement>('*').forEach((node) => {
+            node.style.animation = 'none';
+            node.style.transition = 'none';
+          });
+        },
       });
-      
-      // Restore original styles
-      element.style.cssText = originalStyle;
-      
+
       const link = document.createElement('a');
       link.download = `flyer-${currentTopic.id}-${Date.now()}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
-      
+
       toast.dismiss();
       const resolution = isMobile ? '1200x1200' : '2400x2400';
       toast.success(`Flyer berhasil diunduh! (${resolution}px)`);
