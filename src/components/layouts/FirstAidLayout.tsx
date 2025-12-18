@@ -28,16 +28,30 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
           {/* Cross symbol */}
           <div className="flex items-center justify-center py-1">
             <div 
-              className="w-12 h-12 rounded-lg flex items-center justify-center relative"
+              className="w-12 h-12 rounded-lg relative"
               style={{ backgroundColor: palette.background }}
             >
               <div 
-                className="absolute w-8 h-3 rounded"
-                style={{ backgroundColor: palette.primary }}
+                className="absolute rounded"
+                style={{ 
+                  backgroundColor: palette.primary,
+                  width: '32px',
+                  height: '12px',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)'
+                }}
               />
               <div 
-                className="absolute w-3 h-8 rounded"
-                style={{ backgroundColor: palette.primary }}
+                className="absolute rounded"
+                style={{ 
+                  backgroundColor: palette.primary,
+                  width: '12px',
+                  height: '32px',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)'
+                }}
               />
             </div>
           </div>
@@ -70,19 +84,31 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
             style={{ backgroundColor: palette.accent }}
           >
             <div 
-              className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0"
+              className="w-6 h-6 rounded flex-shrink-0 relative"
               style={{ backgroundColor: palette.primary }}
             >
-              <div className="relative">
-                <div 
-                  className="w-4 h-1 rounded absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-                  style={{ backgroundColor: palette.background }}
-                />
-                <div 
-                  className="w-1 h-4 rounded absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-                  style={{ backgroundColor: palette.background }}
-                />
-              </div>
+              <div 
+                className="absolute rounded"
+                style={{ 
+                  backgroundColor: palette.background,
+                  width: '16px',
+                  height: '4px',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)'
+                }}
+              />
+              <div 
+                className="absolute rounded"
+                style={{ 
+                  backgroundColor: palette.background,
+                  width: '4px',
+                  height: '16px',
+                  top: '50%',
+                  left: '50%',
+                  transform: 'translate(-50%, -50%)'
+                }}
+              />
             </div>
             <p className="text-base leading-snug">{tip}</p>
           </div>
@@ -99,8 +125,11 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-8 h-8 rounded flex items-center justify-center text-sm"
-            style={{ backgroundColor: `${palette.background}20` }}
+            className="w-8 h-8 rounded text-sm text-center"
+            style={{ 
+              backgroundColor: `${palette.background}20`,
+              lineHeight: '32px'
+            }}
           >
             💊
           </div>
