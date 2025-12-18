@@ -13,7 +13,7 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
       style={{ backgroundColor: palette.background, color: palette.text }}
     >
       {/* First Aid Kit Visual - Compact */}
-      <div className="relative mb-2">
+      <div className="relative mb-3">
         {/* Kit body */}
         <div 
           className="rounded-t-2xl rounded-b-lg p-3 relative"
@@ -52,46 +52,46 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
           style={{ backgroundColor: palette.accent }}
         >
           <h1 
-            className="text-sm font-bold text-center"
+            className="text-lg font-bold text-center"
             style={{ color: palette.primary }}
           >
             {topic.title}
           </h1>
-          <p className="text-[8px] text-center opacity-70">{topic.subtitle}</p>
+          <p className="text-sm text-center opacity-70">{topic.subtitle}</p>
         </div>
       </div>
 
       {/* Medical items / Tips */}
-      <div className="flex-1 space-y-1.5">
+      <div className="flex-1 flex flex-col gap-2">
         {topic.tips.map((tip, index) => (
           <div 
             key={index}
-            className="flex items-start gap-2 p-2 rounded-lg"
+            className="flex-1 flex items-start gap-3 p-3 rounded-lg"
             style={{ backgroundColor: palette.accent }}
           >
             <div 
-              className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0"
+              className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0"
               style={{ backgroundColor: palette.primary }}
             >
               <div className="relative">
                 <div 
-                  className="w-3 h-1 rounded absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                  className="w-4 h-1 rounded absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                   style={{ backgroundColor: palette.background }}
                 />
                 <div 
-                  className="w-1 h-3 rounded absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                  className="w-1 h-4 rounded absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                   style={{ backgroundColor: palette.background }}
                 />
               </div>
             </div>
-            <p className="text-[10px] leading-snug">{tip}</p>
+            <p className="text-base leading-snug">{tip}</p>
           </div>
         ))}
       </div>
 
       {/* Footer */}
       <div 
-        className="mt-2 p-2 rounded-lg flex items-center justify-between"
+        className="mt-3 p-3 rounded-lg flex items-center justify-between"
         style={{ 
           backgroundColor: palette.primary,
           color: palette.background
@@ -99,18 +99,18 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-6 h-6 rounded flex items-center justify-center text-xs"
+            className="w-8 h-8 rounded flex items-center justify-center text-sm"
             style={{ backgroundColor: `${palette.background}20` }}
           >
             💊
           </div>
           <div>
-            <p className="text-[8px] opacity-70">Apoteker</p>
-            <p className="text-[10px] font-bold">{pharmacistName}</p>
+            <p className="text-xs opacity-70">Apoteker</p>
+            <p className="text-sm font-bold">{pharmacistName}</p>
           </div>
         </div>
         <div 
-          className="px-2 py-0.5 rounded text-[8px] font-bold"
+          className="px-2 py-1 rounded text-xs font-bold"
           style={{ backgroundColor: palette.secondary, color: palette.text }}
         >
           P3K TIPS
