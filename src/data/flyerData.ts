@@ -38,7 +38,21 @@ export type TopicType =
   | 'vitamins-supplements' 
   | 'safe-skincare' 
   | 'baby-health' 
-  | 'eye-health';
+  | 'eye-health'
+  | 'child-syrup-dosage'
+  | 'antibiotic-usage'
+  | 'drug-supplement-interaction'
+  | 'child-fever-diarrhea'
+  | 'eye-drops'
+  | 'fasting-medication'
+  | 'elderly-medication'
+  | 'herbal-vs-modern'
+  | 'drug-side-effects'
+  | 'expired-medicine'
+  | 'self-medication-risk'
+  | 'pharmacist-consultation'
+  | 'hidden-dehydration'
+  | 'body-immunity';
 
 export type PaletteType = 
   | 'original-pharmacy' 
@@ -473,6 +487,202 @@ export const topics: Topic[] = [
       'Gunakan kacamata anti blue light atau filter layar saat bekerja dengan gadget dalam waktu lama',
       'Jangan mengucek mata dengan tangan kotor untuk mencegah infeksi dan iritasi',
       'Gunakan tetes mata artificial tears untuk melembabkan mata kering akibat terlalu lama menatap layar'
+    ] 
+  },
+  { 
+    id: 'child-syrup-dosage', 
+    name: 'Obat Sirup Anak', 
+    icon: '🧒', 
+    title: 'Takaran Obat Sirup Anak', 
+    subtitle: 'Dosis tepat untuk keamanan si kecil', 
+    tips: [
+      'Sendok makan ≠ sendok obat: gunakan selalu sendok takar atau spuit yang disediakan',
+      'Salah dosis obat anak bisa berbahaya: terlalu sedikit tidak efektif, terlalu banyak beracun',
+      'Takaran ml pada obat sirup harus presisi, jangan asal kira-kira atau menggunakan sendok dapur',
+      'Obat anak tidak boleh "dibagi dua" sembarangan, konsultasikan dosis tepat ke apoteker',
+      'Berat badan anak menentukan dosis obat yang aman, bukan hanya berdasarkan usia'
+    ] 
+  },
+  { 
+    id: 'antibiotic-usage', 
+    name: 'Penggunaan Antibiotik', 
+    icon: '💉', 
+    title: 'Bijak Gunakan Antibiotik', 
+    subtitle: 'Antibiotik bukan obat segala penyakit', 
+    tips: [
+      'Antibiotik bukan obat semua penyakit: tidak efektif untuk infeksi virus seperti flu biasa',
+      'Berhenti antibiotik di tengah jalan meningkatkan risiko resistensi bakteri yang berbahaya',
+      'Antibiotik untuk flu? Ini faktanya: flu disebabkan virus, antibiotik untuk bakteri',
+      'Kenapa antibiotik harus dihabiskan? Untuk memastikan semua bakteri mati dan mencegah kekebalan',
+      'Salah pakai antibiotik bikin bakteri kebal dan sulit diobati di kemudian hari'
+    ] 
+  },
+  { 
+    id: 'drug-supplement-interaction', 
+    name: 'Interaksi Obat & Suplemen', 
+    icon: '⚠️', 
+    title: 'Waspadai Interaksi Obat', 
+    subtitle: 'Kombinasi yang sering diabaikan', 
+    tips: [
+      'Minum obat barengan suplemen tidak selalu aman: beberapa kombinasi bisa berbahaya',
+      'Obat & kopi: kafein dapat memengaruhi penyerapan dan efektivitas beberapa obat',
+      'Vitamin C, zat besi perlu diminum dengan jarak waktu tertentu agar penyerapan optimal',
+      'Obat + jamu/herbal: tidak selalu aman karena kandungan aktif bisa berinteraksi',
+      'Konsultasi apoteker penting sebelum mengombinasikan berbagai produk kesehatan'
+    ] 
+  },
+  { 
+    id: 'child-fever-diarrhea', 
+    name: 'Demam & Diare Anak', 
+    icon: '👶', 
+    title: 'Demam & Diare pada Anak', 
+    subtitle: 'Kenali tanda bahaya yang harus diwaspadai', 
+    tips: [
+      'Demam anak: kapan cukup di rumah? Jika masih aktif bermain dan mau minum',
+      'Diare anak: bahaya dehidrasi sering terlambat disadari, perhatikan frekuensi kencing',
+      'Anak demam + diare harus segera ke dokter jika ada tanda dehidrasi atau lemas berlebihan',
+      'Kesalahan umum: memberi obat dewasa pada anak atau dosis tidak sesuai berat badan',
+      'Oralit pada anak: berikan setiap habis BAB cair untuk mengganti cairan yang hilang'
+    ] 
+  },
+  { 
+    id: 'eye-drops', 
+    name: 'Obat Tetes Mata', 
+    icon: '👁️', 
+    title: 'Penggunaan Tetes Mata', 
+    subtitle: 'Gunakan dengan benar dan aman', 
+    tips: [
+      'Tetes mata tidak boleh dipakai sembarangan: kenali jenis dan indikasi penggunaannya',
+      'Mata merah: bedakan alergi, iritasi, atau infeksi karena penanganannya berbeda',
+      'Tetes mata steroid berbahaya jika salah pakai: bisa menyebabkan glaukoma atau katarak',
+      'Umur simpan tetes mata setelah dibuka umumnya hanya 1 bulan, perhatikan tanggal buka',
+      'Jangan berbagi tetes mata dengan orang lain untuk mencegah penularan infeksi'
+    ] 
+  },
+  { 
+    id: 'fasting-medication', 
+    name: 'Obat & Puasa', 
+    icon: '🌙', 
+    title: 'Minum Obat Saat Puasa', 
+    subtitle: 'Mana yang membatalkan, mana yang aman?', 
+    tips: [
+      'Minum obat saat puasa: beberapa bentuk sediaan tidak membatalkan puasa',
+      'Inhaler, tetes mata, tetes telinga, dan suntikan umumnya tidak membatalkan puasa',
+      'Waktu minum obat saat puasa: sesuaikan jadwal saat sahur dan berbuka',
+      'Jangan hentikan obat sendiri saat puasa tanpa konsultasi dokter atau apoteker',
+      'Apoteker dapat membantu menyesuaikan jadwal minum obat selama bulan puasa'
+    ] 
+  },
+  { 
+    id: 'elderly-medication', 
+    name: 'Obat & Lansia', 
+    icon: '👴', 
+    title: 'Keamanan Obat Lansia', 
+    subtitle: 'Risiko dan perhatian khusus', 
+    tips: [
+      'Lansia minum banyak obat: risiko interaksi dan efek samping lebih tinggi',
+      'Dosis obat lansia tidak selalu sama dengan dewasa: fungsi organ sudah menurun',
+      'Efek samping obat lebih sering terjadi pada lansia: perhatikan tanda-tanda tidak biasa',
+      'Jangan asal berbagi obat pada orang tua: setiap obat harus sesuai kondisi pasien',
+      'Beberapa obat pada lansia meningkatkan risiko jatuh karena efek pusing atau lemas'
+    ] 
+  },
+  { 
+    id: 'herbal-vs-modern', 
+    name: 'Herbal vs Obat Modern', 
+    icon: '🌿', 
+    title: 'Herbal atau Obat Modern?', 
+    subtitle: 'Pilih yang tepat untuk kondisi Anda', 
+    tips: [
+      'Herbal alami tidak selalu aman: kandungan aktif bisa menyebabkan efek samping',
+      'Herbal dan obat modern bisa saling berinteraksi dan menimbulkan masalah',
+      'Kapan herbal boleh, kapan obat perlu? Tergantung kondisi dan tingkat keparahan',
+      'Jangan hentikan obat resep dokter hanya karena beralih ke herbal tanpa konsultasi',
+      'Pilih herbal yang sudah terdaftar BPOM dan konsultasikan dengan apoteker'
+    ] 
+  },
+  { 
+    id: 'drug-side-effects', 
+    name: 'Efek Samping Obat', 
+    icon: '⚡', 
+    title: 'Waspadai Efek Samping', 
+    subtitle: 'Jangan anggap remeh keluhan setelah minum obat', 
+    tips: [
+      'Mengantuk karena obat: waspadai jika harus mengemudi atau mengoperasikan mesin',
+      'Mual akibat obat: beberapa obat memang menyebabkan ini, bisa disiasati dengan makan dulu',
+      'Efek samping ringan yang tak boleh diabaikan: ruam kulit, gatal, atau bengkak',
+      'Jangan anggap biasa setiap keluhan setelah minum obat: laporkan ke apoteker atau dokter',
+      'Apoteker dapat membantu mengelola dan meminimalkan efek samping yang tidak nyaman'
+    ] 
+  },
+  { 
+    id: 'expired-medicine', 
+    name: 'Obat Kadaluarsa', 
+    icon: '📅', 
+    title: 'Bahaya Obat Kadaluarsa', 
+    subtitle: 'Cek sebelum konsumsi', 
+    tips: [
+      'Jangan pakai obat kadaluarsa: efektivitas menurun dan bisa berbahaya',
+      'Obat yang berubah warna, bau, atau bentuk sudah tidak aman meski belum kadaluarsa',
+      'Tanggal kedaluwarsa adalah batas jaminan kualitas dalam kondisi penyimpanan yang baik',
+      'Obat sirup & salep umumnya hanya tahan 1-3 bulan setelah dibuka, catat tanggal buka',
+      'Cara membuang obat yang benar: hancurkan kemasan, campur dengan tanah atau sampah lain'
+    ] 
+  },
+  { 
+    id: 'self-medication-risk', 
+    name: 'Risiko Swamedikasi', 
+    icon: '🚫', 
+    title: 'Swamedikasi Bisa Berisiko', 
+    subtitle: 'Batas aman mengobati diri sendiri', 
+    tips: [
+      'Jangan diagnosa diri sendiri pakai Google: informasi internet tidak selalu akurat',
+      'Obat keras bukan untuk coba-coba: harus dengan resep dokter',
+      'Minum obat sisa resep lama tidak selalu aman: kondisi bisa berbeda meski gejala mirip',
+      'Kombinasi obat tanpa konsultasi bisa berbahaya karena risiko interaksi',
+      'Swamedikasi ada batasnya: jika gejala tidak membaik dalam 3 hari, segera ke dokter'
+    ] 
+  },
+  { 
+    id: 'pharmacist-consultation', 
+    name: 'Konsultasi Apoteker', 
+    icon: '👨‍⚕️', 
+    title: 'Pentingnya Konsultasi Apoteker', 
+    subtitle: 'Mitra kesehatan yang sering terlupakan', 
+    tips: [
+      'Apoteker bukan sekadar penjaga obat: ahli dalam informasi dan keamanan obat',
+      'Konsultasi apoteker bisa mencegah kesalahan obat yang berbahaya',
+      'Tanya apoteker sebelum minum obat: dosis, cara pakai, dan efek samping',
+      'Apoteker membantu memilih obat bebas yang tepat sesuai keluhan Anda',
+      'Konsultasi singkat dengan apoteker gratis dan bisa berdampak besar pada keselamatan'
+    ] 
+  },
+  { 
+    id: 'hidden-dehydration', 
+    name: 'Dehidrasi Tersembunyi', 
+    icon: '💧', 
+    title: 'Waspadai Dehidrasi', 
+    subtitle: 'Masalah yang sering tidak disadari', 
+    tips: [
+      'Haus bukan satu-satunya tanda dehidrasi: perhatikan juga warna urin dan frekuensi kencing',
+      'Orang aktif & pekerja lapangan lebih rentan dehidrasi meski tidak merasa haus',
+      'Kurang minum bisa membuat obat kurang optimal bekerja di dalam tubuh',
+      'Air putih adalah pilihan terbaik: minuman manis justru bisa memperburuk dehidrasi',
+      'Beberapa obat seperti diuretik membuat tubuh lebih cepat kehilangan cairan'
+    ] 
+  },
+  { 
+    id: 'body-immunity', 
+    name: 'Imunitas Tubuh', 
+    icon: '🛡️', 
+    title: 'Jaga Imunitas Tubuh', 
+    subtitle: 'Pertahanan alami yang perlu dipelihara', 
+    tips: [
+      'Imunitas turun bukan cuma karena cuaca: stres, kurang tidur, dan nutrisi buruk juga berpengaruh',
+      'Suplemen imun: tidak semua klaim terbukti secara ilmiah, pilih yang sudah teruji',
+      'Imun kuat bukan berarti tidak pernah sakit: respons imun normal melawan patogen',
+      'Vitamin C setiap hari tidak selalu diperlukan jika asupan buah dan sayur sudah cukup',
+      'Pola hidup sehat lebih efektif menjaga imunitas daripada suplemen berlebihan'
     ] 
   },
 ];
