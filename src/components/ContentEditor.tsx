@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { Topic } from '@/data/flyerData';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { RotateCcw, Plus, Trash2 } from 'lucide-react';
+import { RotateCcw, Plus, Trash2, Sparkles, Loader2 } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
 
 interface ContentEditorProps {
   customTitle: string;
@@ -26,6 +29,43 @@ export const ContentEditor = ({
   onTipsChange,
   onReset,
 }: ContentEditorProps) => {
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const handleGenerateContent = async () => {
+    if (originalTopic.id === 'random') {
+      toast.error('Pilih topik terlebih dahulu');
+      return;
+    }
+
+    setIsGenerating(true);
+    try {
+      const { data, error } = await supabase.functions.invoke('generate-content', {
+        body: {
+          topicName: originalTopic.name,
+          topicId: originalTopic.id,
+        },
+      });
+
+      if (error) throw error;
+
+      if (data.error) {
+        toast.error(data.error);
+        return;
+      }
+
+      if (data.title) onTitleChange(data.title);
+      if (data.subtitle) onSubtitleChange(data.subtitle);
+      if (data.tips && data.tips.length > 0) onTipsChange(data.tips);
+
+      toast.success('Konten berhasil dibuat!');
+    } catch (error) {
+      console.error('Error generating content:', error);
+      toast.error('Gagal membuat konten. Silakan coba lagi.');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
   const handleTipChange = (index: number, value: string) => {
     const newTips = [...customTips];
     newTips[index] = value;
@@ -49,15 +89,31 @@ export const ContentEditor = ({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <Label className="text-sm font-semibold">Kustomisasi Konten</Label>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={onReset}
-          className="h-8 px-2 text-xs gap-1"
-        >
-          <RotateCcw className="w-3 h-3" />
-          Reset
-        </Button>
+        <div className="flex gap-1">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleGenerateContent}
+            disabled={isGenerating || originalTopic.id === 'random'}
+            className="h-8 px-2 text-xs gap-1"
+          >
+            {isGenerating ? (
+              <Loader2 className="w-3 h-3 animate-spin" />
+            ) : (
+              <Sparkles className="w-3 h-3" />
+            )}
+            AI Generate
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onReset}
+            className="h-8 px-2 text-xs gap-1"
+          >
+            <RotateCcw className="w-3 h-3" />
+            Reset
+          </Button>
+        </div>
       </div>
 
       <div className="space-y-3">
