@@ -1,6 +1,6 @@
 import { layouts, LayoutType } from '@/data/flyerData';
 import { cn } from '@/lib/utils';
-import { Grid3X3, CreditCard, Waves, FileText, Sparkles, Minus, MessageCircle, Square, Palette, Columns, Cross } from 'lucide-react';
+import { Grid3X3, CreditCard, Waves, FileText, Sparkles, Minus, MessageCircle, Square, Palette, Columns, Cross, Layers, Contrast, Box, Newspaper, MessagesSquare, LayoutGrid, FileCode } from 'lucide-react';
 
 const layoutIcons: Record<LayoutType, React.ReactNode> = {
   'modern-grid': <Grid3X3 className="w-5 h-5" />,
@@ -14,6 +14,13 @@ const layoutIcons: Record<LayoutType, React.ReactNode> = {
   'aurora-gradient': <Palette className="w-5 h-5" />,
   'split-screen': <Columns className="w-5 h-5" />,
   'first-aid': <Cross className="w-5 h-5" />,
+  'glassmorphism': <Layers className="w-5 h-5" />,
+  'duotone': <Contrast className="w-5 h-5" />,
+  'claymorphism': <Box className="w-5 h-5" />,
+  'editorial': <Newspaper className="w-5 h-5" />,
+  'chat-bubble': <MessagesSquare className="w-5 h-5" />,
+  'bento-grid': <LayoutGrid className="w-5 h-5" />,
+  'medical-blueprint': <FileCode className="w-5 h-5" />,
 };
 
 interface LayoutSelectorProps {

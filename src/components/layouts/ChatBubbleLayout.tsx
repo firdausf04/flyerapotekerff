@@ -1,0 +1,103 @@
+import { Topic, Palette } from '@/data/flyerData';
+
+interface LayoutProps {
+  topic: Topic;
+  palette: Palette;
+  pharmacistName: string;
+}
+
+export const ChatBubbleLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+  return (
+    <div 
+      className="w-full h-full p-4 flex flex-col"
+      style={{ backgroundColor: palette.background }}
+    >
+      {/* Chat header */}
+      <div 
+        className="flex items-center gap-3 p-3 rounded-xl mb-3"
+        style={{ backgroundColor: palette.primary }}
+      >
+        <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
+          👨‍⚕️
+        </div>
+        <div className="flex-1">
+          <p className="text-sm font-bold" style={{ color: palette.background }}>{pharmacistName}</p>
+          <p className="text-xs opacity-80" style={{ color: palette.background }}>Apoteker • Online</p>
+        </div>
+        <span className="text-2xl">{topic.icon}</span>
+      </div>
+
+      {/* Chat messages */}
+      <div className="flex-1 flex flex-col gap-2 overflow-hidden">
+        {/* User question bubble */}
+        <div className="flex justify-end">
+          <div 
+            className="max-w-[80%] p-3 rounded-2xl rounded-br-sm"
+            style={{ backgroundColor: palette.primary, color: palette.background }}
+          >
+            <p className="text-sm font-medium">{topic.title}?</p>
+          </div>
+        </div>
+
+        {/* Pharmacist reply bubble */}
+        <div className="flex justify-start">
+          <div 
+            className="max-w-[90%] p-3 rounded-2xl rounded-bl-sm"
+            style={{ backgroundColor: palette.accent }}
+          >
+            <p className="text-sm mb-2 font-medium" style={{ color: palette.primary }}>
+              {topic.subtitle}
+            </p>
+          </div>
+        </div>
+
+        {/* Tips as chat bubbles */}
+        {topic.tips.map((tip, index) => (
+          <div key={index} className="flex justify-start">
+            <div 
+              className="max-w-[90%] p-3 rounded-2xl rounded-bl-sm flex items-start gap-2"
+              style={{ backgroundColor: palette.accent }}
+            >
+              <span 
+                className="w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold"
+                style={{ backgroundColor: palette.primary, color: palette.background }}
+              >
+                {index + 1}
+              </span>
+              <p className="text-sm leading-snug" style={{ color: palette.text }}>
+                {tip}
+              </p>
+            </div>
+          </div>
+        ))}
+
+        {/* Typing indicator */}
+        <div className="flex justify-start mt-auto">
+          <div 
+            className="p-3 rounded-2xl rounded-bl-sm flex items-center gap-1"
+            style={{ backgroundColor: palette.accent }}
+          >
+            <span className="text-xs" style={{ color: palette.text + '80' }}>💊 Konsultasikan dengan apoteker</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Input bar */}
+      <div 
+        className="mt-3 p-3 rounded-full flex items-center gap-2"
+        style={{ backgroundColor: palette.accent }}
+      >
+        <span className="text-lg">💬</span>
+        <p className="text-sm flex-1 opacity-50" style={{ color: palette.text }}>
+          Ketik pertanyaan Anda...
+        </p>
+        <div 
+          className="w-8 h-8 rounded-full flex items-center justify-center"
+          style={{ backgroundColor: palette.primary }}
+        >
+          <span className="text-sm" style={{ color: palette.background }}>➤</span>
+        </div>
+      </div>
+    </div>
+  );
+};

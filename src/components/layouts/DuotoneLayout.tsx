@@ -1,0 +1,119 @@
+import { Topic, Palette } from '@/data/flyerData';
+
+interface LayoutProps {
+  topic: Topic;
+  palette: Palette;
+  pharmacistName: string;
+}
+
+export const DuotoneLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+  return (
+    <div 
+      className="w-full h-full flex flex-col relative overflow-hidden"
+      style={{ backgroundColor: palette.primary }}
+    >
+      {/* Diagonal split */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          background: `linear-gradient(135deg, ${palette.primary} 50%, ${palette.secondary} 50%)`,
+        }}
+      />
+
+      {/* Content */}
+      <div className="relative z-10 flex-1 flex flex-col p-5">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-3">
+          <div 
+            className="px-3 py-1 rounded-full text-xs font-bold"
+            style={{ 
+              backgroundColor: palette.background, 
+              color: palette.primary 
+            }}
+          >
+            💊 Info Kesehatan
+          </div>
+          <span 
+            className="text-4xl drop-shadow-lg"
+            style={{ filter: 'drop-shadow(2px 2px 0px rgba(0,0,0,0.2))' }}
+          >
+            {topic.icon}
+          </span>
+        </div>
+
+        {/* Title */}
+        <h1 
+          className="text-3xl font-black mb-2 leading-tight uppercase tracking-tight"
+          style={{ color: palette.background }}
+        >
+          {topic.title}
+        </h1>
+        <p 
+          className="text-sm mb-4 font-medium"
+          style={{ color: palette.accent }}
+        >
+          {topic.subtitle}
+        </p>
+
+        {/* Tips */}
+        <div className="flex-1 flex flex-col gap-2">
+          {topic.tips.map((tip, index) => (
+            <div 
+              key={index}
+              className="flex-1 flex items-start gap-3 p-3 rounded-lg"
+              style={{ 
+                backgroundColor: index % 2 === 0 
+                  ? `${palette.background}20` 
+                  : `${palette.background}10`
+              }}
+            >
+              <div 
+                className="w-7 h-7 rounded-full text-sm font-black flex-shrink-0 flex items-center justify-center"
+                style={{ 
+                  backgroundColor: palette.background, 
+                  color: palette.primary
+                }}
+              >
+                {index + 1}
+              </div>
+              <p 
+                className="text-sm leading-snug font-medium"
+                style={{ color: palette.background }}
+              >
+                {tip}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer */}
+        <div 
+          className="mt-3 pt-3 flex items-center justify-between border-t"
+          style={{ borderColor: `${palette.background}30` }}
+        >
+          <div className="flex items-center gap-2">
+            <div 
+              className="w-9 h-9 rounded-full flex items-center justify-center text-lg"
+              style={{ backgroundColor: palette.background }}
+            >
+              👨‍⚕️
+            </div>
+            <div>
+              <p className="text-xs opacity-70" style={{ color: palette.background }}>Apoteker</p>
+              <p className="text-sm font-bold" style={{ color: palette.background }}>{pharmacistName}</p>
+            </div>
+          </div>
+          <div 
+            className="text-xs font-semibold px-2 py-1 rounded"
+            style={{ 
+              backgroundColor: `${palette.background}20`,
+              color: palette.background
+            }}
+          >
+            Konsultasikan
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

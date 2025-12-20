@@ -1,0 +1,108 @@
+import { Topic, Palette } from '@/data/flyerData';
+
+interface LayoutProps {
+  topic: Topic;
+  palette: Palette;
+  pharmacistName: string;
+}
+
+export const ClaymorphismLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+  const clayStyle = {
+    borderRadius: '24px',
+    background: palette.accent,
+    boxShadow: `8px 8px 16px ${palette.primary}20, -8px -8px 16px #ffffff80, inset 2px 2px 4px #ffffff60, inset -2px -2px 4px ${palette.primary}15`,
+  };
+
+  const buttonClayStyle = {
+    borderRadius: '16px',
+    background: palette.primary,
+    boxShadow: `4px 4px 8px ${palette.primary}40, -2px -2px 6px #ffffff40, inset 1px 1px 2px #ffffff30`,
+  };
+
+  return (
+    <div 
+      className="w-full h-full p-5 flex flex-col"
+      style={{ backgroundColor: palette.background }}
+    >
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4">
+        <div 
+          className="px-4 py-2 text-sm font-bold"
+          style={{ ...buttonClayStyle, color: palette.background }}
+        >
+          💊 Info Kesehatan
+        </div>
+        <div 
+          className="w-14 h-14 flex items-center justify-center text-3xl"
+          style={clayStyle}
+        >
+          {topic.icon}
+        </div>
+      </div>
+
+      {/* Title Card */}
+      <div 
+        className="p-4 mb-4"
+        style={clayStyle}
+      >
+        <h1 
+          className="text-2xl font-bold mb-1 leading-tight"
+          style={{ color: palette.primary }}
+        >
+          {topic.title}
+        </h1>
+        <p className="text-sm opacity-70" style={{ color: palette.text }}>
+          {topic.subtitle}
+        </p>
+      </div>
+
+      {/* Tips */}
+      <div className="flex-1 flex flex-col gap-3">
+        {topic.tips.map((tip, index) => (
+          <div 
+            key={index}
+            className="flex-1 p-3 flex items-start gap-3"
+            style={{
+              ...clayStyle,
+              borderRadius: '18px',
+            }}
+          >
+            <div 
+              className="w-8 h-8 flex-shrink-0 flex items-center justify-center text-sm font-bold"
+              style={{ 
+                ...buttonClayStyle, 
+                color: palette.background,
+                borderRadius: '12px'
+              }}
+            >
+              {index + 1}
+            </div>
+            <p className="text-sm leading-snug" style={{ color: palette.text }}>
+              {tip}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Footer */}
+      <div 
+        className="mt-4 p-3 flex items-center justify-between"
+        style={clayStyle}
+      >
+        <div className="flex items-center gap-3">
+          <div 
+            className="w-10 h-10 flex items-center justify-center text-xl"
+            style={{ ...buttonClayStyle, borderRadius: '14px' }}
+          >
+            👨‍⚕️
+          </div>
+          <div>
+            <p className="text-xs opacity-60" style={{ color: palette.text }}>Apoteker</p>
+            <p className="text-sm font-bold" style={{ color: palette.primary }}>{pharmacistName}</p>
+          </div>
+        </div>
+        <p className="text-xs opacity-50" style={{ color: palette.text }}>Konsultasikan dengan ahli</p>
+      </div>
+    </div>
+  );
+};
