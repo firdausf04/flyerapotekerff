@@ -129,28 +129,28 @@ export const topics: Topic[] = [
     id: 'exercise-nutrition', 
     name: 'Olahraga & Makanan Sehat', 
     icon: '💪', 
-    title: 'Hidup Sehat Dimulai dari Piring Anda', 
-    subtitle: 'Kombinasi olahraga & nutrisi seimbang untuk tubuh prima', 
+    title: 'Gaya Hidup Sehat Pasien Kronis', 
+    subtitle: 'Pendamping terapi obat untuk hasil optimal', 
     tips: [
-      'Konsumsi sayur dan buah 5 porsi sehari untuk memenuhi kebutuhan vitamin dan mineral tubuh',
-      'Olahraga minimal 150 menit per minggu dengan intensitas sedang seperti jalan cepat atau bersepeda',
-      'Kurangi konsumsi gula tambahan maksimal 50 gram per hari untuk mencegah diabetes dan obesitas',
-      'Batasi asupan garam tidak lebih dari 1 sendok teh per hari untuk menjaga tekanan darah normal',
-      'Pilih karbohidrat kompleks seperti nasi merah, oatmeal, dan roti gandum untuk energi tahan lama'
+      'Pasien diabetes & hipertensi: pilih olahraga ringan seperti jalan kaki, renang, atau bersepeda',
+      'Makan sehat saja tidak cukup tanpa obat: keduanya harus berjalan beriringan untuk hasil terbaik',
+      'Waktu makan & minum obat saling memengaruhi: beberapa obat harus diminum sebelum atau sesudah makan',
+      'Olahraga berlebihan justru berisiko bagi pasien kronis: konsultasikan intensitas yang aman',
+      'Apoteker dapat membantu menyelaraskan jadwal obat dengan pola makan dan aktivitas Anda'
     ] 
   },
   { 
     id: 'diabetes', 
-    name: 'Diabetes: Cegah & Kendali', 
+    name: 'Diabetes & Kontrol Gula', 
     icon: '🩸', 
-    title: 'Kenali & Cegah Diabetes', 
-    subtitle: 'Deteksi dini gula darah tinggi untuk hidup lebih sehat', 
+    title: 'Kontrol Gula Darah Optimal', 
+    subtitle: 'Peran apoteker dalam terapi diabetes', 
     tips: [
-      'Cek gula darah puasa secara rutin, normal jika di bawah 100 mg/dL untuk deteksi dini diabetes',
-      'Batasi karbohidrat sederhana seperti nasi putih, roti tawar, dan minuman manis berlebihan',
-      'Jaga berat badan ideal dengan menghitung IMT (Indeks Massa Tubuh) antara 18,5-24,9',
-      'Minum obat diabetes sesuai dosis dan waktu yang dianjurkan dokter, jangan skip tanpa konsultasi',
-      'Periksa kaki setiap hari untuk mencegah komplikasi luka diabetes yang sulit sembuh'
+      'Gula darah naik terus? Bisa jadi cara minum obatnya salah: waktu dan dosis harus tepat',
+      'Diabetes bukan cuma soal gula, tapi disiplin terapi: minum obat teratur adalah kunci',
+      'Obat diabetes diminum kapan? Beberapa sebelum makan, yang lain sesudah: tanyakan apoteker',
+      'Kenapa gula darah tetap tinggi? Pola makan, aktivitas, dan kepatuhan obat saling memengaruhi',
+      'Apoteker & pasien diabetes: kolaborasi untuk memantau terapi dan mencegah komplikasi'
     ] 
   },
   { 
@@ -169,16 +169,16 @@ export const topics: Topic[] = [
   },
   { 
     id: 'hypertension', 
-    name: 'Waspada Hipertensi', 
+    name: 'Hipertensi & Kepatuhan Obat', 
     icon: '❤️', 
-    title: 'Jaga Tekanan Darah Anda', 
-    subtitle: 'Hipertensi adalah Silent Killer yang bisa dicegah', 
+    title: 'Obat Hipertensi Seumur Hidup?', 
+    subtitle: 'Fakta tentang terapi tekanan darah tinggi', 
     tips: [
-      'Kurangi konsumsi garam maksimal 1 sendok teh per hari untuk mencegah kenaikan tekanan darah',
-      'Kelola stres dengan teknik relaksasi seperti meditasi, yoga, atau hobi yang menyenangkan',
-      'Cek tekanan darah rutin minimal sebulan sekali, target normal di bawah 120/80 mmHg',
-      'Minum obat antihipertensi secara teratur sesuai resep dokter, jangan berhenti tiba-tiba',
-      'Hindari merokok dan batasi alkohol karena dapat meningkatkan tekanan darah secara signifikan'
+      'Tekanan darah normal, boleh stop obat? Tidak semudah itu: konsultasikan dulu ke dokter',
+      'Hipertensi sering tanpa gejala, tapi diam-diam merusak jantung, ginjal, dan otak',
+      'Lupa minum obat hipertensi berdampak besar: tekanan bisa melonjak dan berisiko stroke',
+      'Obat darah tinggi tidak langsung terasa efeknya, tapi penting untuk mencegah komplikasi',
+      'Kenapa pasien hipertensi sering putus obat? Merasa sudah sehat padahal butuh terapi jangka panjang'
     ] 
   },
   { 
@@ -211,86 +211,86 @@ export const topics: Topic[] = [
   },
   { 
     id: 'cough', 
-    name: 'Batuk: Etika & Obat', 
+    name: 'Batuk: Kering vs Berdahak', 
     icon: '😷', 
-    title: 'Atasi Batuk dengan Tepat', 
-    subtitle: 'Etika batuk dan pilihan obat yang aman', 
+    title: 'Bedakan Batuk Kering & Berdahak', 
+    subtitle: 'Obatnya berbeda, jangan salah pilih', 
     tips: [
-      'Tutup mulut dan hidung dengan tisu atau siku bagian dalam saat batuk untuk mencegah penularan',
-      'Kenali jenis batuk: batuk kering gunakan antitusif, batuk berdahak gunakan ekspektoran',
-      'Konsultasi ke dokter jika batuk berlangsung lebih dari 2 minggu atau disertai darah',
-      'Perbanyak minum air hangat dan istirahat cukup untuk membantu proses penyembuhan',
-      'Hindari antibiotik tanpa resep karena batuk biasa umumnya disebabkan oleh virus'
+      'Batuk kering vs batuk berdahak: obatnya beda! Antitusif untuk kering, ekspektoran untuk berdahak',
+      'Batuk malam hari bisa karena GERD, alergi, atau asma: kenali penyebabnya untuk penanganan tepat',
+      'Jangan asal minum obat batuk kombinasi: bisa kontraproduktif jika tidak sesuai jenis batuk',
+      'Batuk lama tak sembuh lebih dari 2 minggu? Kapan perlu diperiksa ke dokter',
+      'Anak batuk: hindari obat batuk dewasa dan obat yang mengandung kodein untuk anak di bawah 12 tahun'
     ] 
   },
   { 
     id: 'fever', 
-    name: 'Demam: Pertolongan Pertama', 
+    name: 'Demam: Dosis & Kapan ke Dokter', 
     icon: '🤒', 
-    title: 'Demam? Jangan Panik!', 
-    subtitle: 'Pertolongan pertama saat demam menyerang', 
+    title: 'Parasetamol, Dosis Aman & Kapan ke Dokter', 
+    subtitle: 'Penanganan demam yang tepat', 
     tips: [
-      'Kompres dengan air hangat (bukan air dingin) di dahi, ketiak, dan lipatan paha',
-      'Minum banyak cairan seperti air putih, jus, atau sup untuk mencegah dehidrasi',
-      'Konsumsi parasetamol sesuai dosis: dewasa 500-1000 mg, maksimal 4 gram per hari',
-      'Kenakan pakaian tipis dan nyaman, jangan selimuti berlebihan agar panas tubuh bisa keluar',
-      'Segera ke dokter jika demam di atas 39°C, kejang, atau berlangsung lebih dari 3 hari'
+      'Demam pada dewasa: kapan cukup obat di rumah, kapan harus waspada bahaya?',
+      'Salah kaprah demam: kenapa tidak boleh kompres air dingin? Justru membuat tubuh menggigil',
+      'Parasetamol aman asal tidak berlebihan: maksimal 4 gram per hari untuk dewasa',
+      'Demam tinggi tidak selalu infeksi serius: tubuh sedang melawan patogen secara alami',
+      'Demam lebih dari 3 hari: jangan abaikan, segera periksakan ke dokter'
     ] 
   },
   { 
     id: 'medication-compliance', 
     name: 'Kepatuhan Minum Obat', 
     icon: '⏰', 
-    title: 'Minum Obat Tepat Waktu', 
-    subtitle: 'Kunci kesembuhan ada di kepatuhan minum obat', 
+    title: 'Kenapa Pasien Sering Gagal Patuh Obat?', 
+    subtitle: 'Terapi berhasil dimulai dari disiplin minum obat', 
     tips: [
-      'Buat jadwal minum obat yang konsisten dan sesuaikan dengan rutinitas harian Anda',
-      'Gunakan alarm atau aplikasi pengingat di HP untuk memastikan tidak lupa minum obat',
-      'Jangan menghentikan obat tanpa konsultasi dokter meskipun sudah merasa sembuh',
-      'Siapkan kotak obat mingguan (pill organizer) untuk memudahkan mengingat dosis harian',
-      'Catat efek samping yang dirasakan dan laporkan ke apoteker atau dokter saat kontrol'
+      'Obatnya ada, tapi tidak diminum teratur: ini masalah umum yang sering diabaikan pasien',
+      'Lupa minum obat: masalah kecil, dampak besar untuk penyakit kronis seperti hipertensi dan diabetes',
+      'Efek samping sering bikin pasien berhenti obat: laporkan ke apoteker untuk solusi yang tepat',
+      'Minum obat tidak sesuai jadwal meningkatkan risiko kegagalan terapi dan resistensi',
+      'Patuh minum obat = terapi berhasil: apoteker siap membantu Anda tetap teratur'
     ] 
   },
   { 
     id: 'sore-throat', 
     name: 'Nyeri Tenggorokan', 
     icon: '🧣', 
-    title: 'Redakan Nyeri Tenggorokan', 
-    subtitle: 'Tips ampuh mengatasi sakit tenggorokan', 
+    title: 'Perlu Antibiotik atau Tidak?', 
+    subtitle: 'Tidak semua sakit tenggorokan butuh antibiotik', 
     tips: [
-      'Kumur dengan air garam hangat (1/2 sendok teh garam dalam segelas air) 3-4 kali sehari',
-      'Minum air hangat dengan campuran madu dan perasan lemon untuk meredakan iritasi',
-      'Hindari makanan pedas, asam, dan minuman dingin yang dapat memperparah peradangan',
-      'Gunakan lozenges atau permen pelega tenggorokan yang mengandung antiseptik',
-      'Istirahatkan suara dan hindari berteriak untuk mempercepat proses penyembuhan'
+      'Sakit tenggorokan tidak harus antibiotik: kebanyakan disebabkan virus yang sembuh sendiri',
+      'Radang tenggorokan karena virus vs bakteri: gejalanya berbeda, penanganannya pun berbeda',
+      'Permen hisap: mana yang sekadar nyaman, mana yang benar-benar membantu penyembuhan?',
+      'Nyeri tenggorokan lebih dari 3 hari, apa artinya? Bisa jadi tanda infeksi bakteri',
+      'Antibiotik sembarangan bisa berbahaya: meningkatkan risiko resistensi bakteri'
     ] 
   },
   { 
     id: 'stuffy-nose', 
-    name: 'Hidung Tersumbat', 
+    name: 'Pilek & Hidung Tersumbat', 
     icon: '👃', 
-    title: 'Bebas Hidung Tersumbat', 
-    subtitle: 'Kembali bernapas lega dengan cara yang tepat', 
+    title: 'Obat Apa yang Tepat?', 
+    subtitle: 'Pilek & hidung tersumbat bisa diatasi dengan benar', 
     tips: [
-      'Hirup uap air hangat selama 10-15 menit untuk melembabkan dan melancarkan saluran napas',
-      'Gunakan saline nasal spray atau tetes hidung NaCl 0,9% untuk membersihkan lendir',
-      'Tidur dengan posisi kepala lebih tinggi menggunakan bantal tambahan agar napas lebih lega',
-      'Minum banyak cairan hangat untuk membantu mengencerkan lendir yang menyumbat',
-      'Gunakan dekongestan seperti pseudoefedrin sesuai dosis, maksimal 3 hari untuk mencegah ketergantungan'
+      'Hidung tersumbat: flu biasa atau alergi? Penyebab berbeda, obatnya pun berbeda',
+      'Semprot hidung dekongestan: tidak boleh dipakai lebih dari 3 hari berturut-turut',
+      'Obat flu bikin ngantuk? Ini karena kandungan antihistamin generasi pertama',
+      'Pilek pada anak: tidak semua perlu obat, kadang cukup istirahat dan cairan',
+      'Salah pakai dekongestan bisa bikin hidung makin tersumbat (rebound congestion)'
     ] 
   },
   { 
     id: 'gerd-vs-maag', 
-    name: 'GERD vs Maag Biasa', 
+    name: 'GERD vs Maag', 
     icon: '🔥', 
-    title: 'GERD atau Maag Biasa?', 
-    subtitle: 'Kenali perbedaan dan cara penanganannya', 
+    title: 'Salah Kaprah GERD & Maag', 
+    subtitle: 'Jangan samakan semua sakit lambung', 
     tips: [
-      'GERD ditandai rasa terbakar di dada (heartburn) yang naik ke tenggorokan, berbeda dengan maag biasa',
-      'Hindari makan besar mendekati waktu tidur, minimal 2-3 jam sebelum berbaring',
-      'Kurangi makanan pemicu: pedas, asam, berlemak, kafein, coklat, dan minuman bersoda',
-      'Jangan langsung berbaring setelah makan, duduk tegak atau berjalan ringan selama 30 menit',
-      'Gunakan antasida untuk gejala ringan, konsultasi dokter jika gejala berlangsung lebih dari 2 minggu'
+      'Asam lambung naik, maag, atau GERD? Ketiganya berbeda dan butuh penanganan berbeda',
+      'Nyeri ulu hati tidak selalu maag biasa: bisa jadi GERD yang perlu penanganan khusus',
+      'Obat maag diminum terus: aman? Penggunaan jangka panjang perlu pengawasan dokter',
+      'GERD kambuh terus? Bisa jadi pola makannya salah: hindari makan malam menjelang tidur',
+      'Konsultasi apoteker penting untuk keluhan lambung berulang yang tidak kunjung membaik'
     ] 
   },
   { 
@@ -367,126 +367,126 @@ export const topics: Topic[] = [
     id: 'headache', 
     name: 'Sakit Kepala', 
     icon: '🤯', 
-    title: 'Bebas Sakit Kepala', 
-    subtitle: 'Kenali penyebab dan temukan solusinya', 
+    title: 'Migrain, Tegang, atau Sinus?', 
+    subtitle: 'Jangan samakan semua sakit kepala', 
     tips: [
-      'Istirahat di ruangan gelap dan tenang, hindari cahaya terang dan suara keras yang memperparah',
-      'Pijat lembut pelipis, tengkuk, dan bahu dengan gerakan memutar untuk meredakan ketegangan',
-      'Minum air putih cukup karena dehidrasi ringan sering menjadi penyebab sakit kepala',
-      'Gunakan parasetamol 500-1000 mg atau ibuprofen 200-400 mg sesuai kebutuhan',
-      'Segera ke dokter jika sakit kepala sangat hebat, tiba-tiba, atau disertai gangguan penglihatan'
+      'Sakit kepala tegang vs migrain: beda penanganan, beda obat yang tepat',
+      'Sakit kepala berulang bisa jadi tanda bahaya: perlu evaluasi lebih lanjut',
+      'Obat sakit kepala: kapan cukup parasetamol, kapan perlu obat khusus migrain?',
+      'Terlalu sering minum obat nyeri justru bisa menyebabkan sakit kepala rebound',
+      'Identifikasi pemicu sakit kepala: stres, kurang tidur, dehidrasi, atau makanan tertentu'
     ] 
   },
   { 
     id: 'muscle-joint-pain', 
     name: 'Nyeri Otot & Sendi', 
     icon: '🦵', 
-    title: 'Atasi Nyeri Otot & Sendi', 
-    subtitle: 'Bergerak bebas tanpa rasa sakit', 
+    title: 'Kapan Cukup Obat Luar?', 
+    subtitle: 'Pilih penanganan yang tepat untuk nyeri Anda', 
     tips: [
-      'Gunakan kompres dingin untuk cedera akut (bengkak baru) selama 15-20 menit beberapa kali sehari',
-      'Gunakan kompres hangat untuk nyeri kronis atau kekakuan otot untuk melancarkan sirkulasi darah',
-      'Lakukan peregangan ringan secara rutin untuk menjaga fleksibilitas otot dan sendi',
-      'Gunakan krim atau gel pereda nyeri seperti diklofenak atau metil salisilat untuk area lokal',
-      'Minum obat antiinflamasi seperti ibuprofen setelah makan untuk meredakan nyeri dan peradangan'
+      'Nyeri otot setelah olahraga: jangan langsung minum obat, istirahat dan kompres dulu',
+      'Obat gosok vs obat minum: nyeri ringan cukup obat luar, nyeri berat perlu obat sistemik',
+      'Nyeri sendi: bedakan pegal biasa dengan radang yang butuh penanganan lebih serius',
+      'Obat nyeri tidak boleh sembarangan: NSAID punya risiko lambung dan ginjal',
+      'Lansia perlu ekstra hati-hati dengan obat nyeri: dosis dan jenis obat harus disesuaikan'
     ] 
   },
   { 
     id: 'acne', 
-    name: 'Jerawat Membandel', 
+    name: 'Jerawat', 
     icon: '✨', 
-    title: 'Kulit Bersih Tanpa Jerawat', 
-    subtitle: 'Perawatan jerawat yang tepat dan aman', 
+    title: 'Salah Pakai Skincare Bikin Parah', 
+    subtitle: 'Perawatan jerawat yang tepat dari apoteker', 
     tips: [
-      'Cuci muka 2x sehari dengan pembersih lembut, terlalu sering mencuci justru memperparah jerawat',
-      'Jangan memencet atau memecahkan jerawat karena berisiko infeksi dan bekas luka permanen',
-      'Gunakan produk non-komedogenik yang tidak menyumbat pori-pori dan sesuai jenis kulit',
-      'Kandungan efektif untuk jerawat: benzoyl peroxide, salicylic acid, atau adapalene gel',
-      'Konsultasi ke dokter kulit jika jerawat parah, meradang, atau tidak membaik setelah 2 bulan perawatan'
+      'Jerawat tidak selalu karena kulit kotor: hormon, stres, dan diet juga berpengaruh',
+      'Salah urutan skincare bikin jerawat makin jadi: toner, serum, pelembab, sunscreen',
+      'Obat jerawat tidak sama dengan skincare biasa: beda kandungan, beda fungsi',
+      'Jerawat ringan vs jerawat meradang: penanganannya berbeda, jangan disamakan',
+      'Stop gonta-ganti produk saat jerawatan: beri waktu kulit beradaptasi minimal 4-6 minggu'
     ] 
   },
   { 
     id: 'anemia', 
-    name: 'Anemia (Kurang Darah)', 
+    name: 'Anemia', 
     icon: '🩸', 
-    title: 'Cegah Anemia', 
-    subtitle: 'Tubuh bertenaga dengan darah yang sehat', 
+    title: 'Bukan Cuma Kurang Darah Biasa', 
+    subtitle: 'Kenali penyebab dan penanganan yang tepat', 
     tips: [
-      'Konsumsi makanan kaya zat besi seperti daging merah, hati, bayam, dan kacang-kacangan',
-      'Makan sayuran hijau seperti bayam, kangkung, dan brokoli yang mengandung zat besi nabati',
-      'Konsumsi vitamin C bersamaan dengan makanan kaya besi untuk meningkatkan penyerapan',
-      'Hindari minum teh atau kopi bersamaan dengan makan karena menghambat penyerapan zat besi',
-      'Minum suplemen zat besi jika dianjurkan dokter, sebaiknya saat perut kosong untuk penyerapan optimal'
+      'Anemia bikin lemas, tapi sering diremehkan: cek kadar Hb secara berkala',
+      'Zat besi diminum tapi Hb tidak naik, kenapa? Bisa jadi cara minumnya salah',
+      'Anemia: beda penyebab, beda penanganan: defisiensi besi, B12, atau folat',
+      'Minum zat besi ada aturannya: jangan bersamaan dengan teh, kopi, atau kalsium',
+      'Anemia pada remaja & dewasa muda: risiko tersembunyi yang perlu diwaspadai'
     ] 
   },
   { 
     id: 'chronic-fatigue', 
     name: 'Lelah Kronis', 
     icon: '🔋', 
-    title: 'Lawan Kelelahan Kronis', 
-    subtitle: 'Kembalikan energi dan semangat Anda', 
+    title: 'Jangan Anggap Remeh Lelah Berkepanjangan', 
+    subtitle: 'Bisa jadi tanda masalah kesehatan', 
     tips: [
-      'Tidur cukup dan teratur 7-8 jam per malam dengan jadwal tidur dan bangun yang konsisten',
-      'Kelola stres dengan teknik relaksasi, meditasi, atau melakukan hobi yang menyenangkan',
-      'Cek kesehatan berkala untuk mendeteksi penyebab seperti anemia, tiroid, atau diabetes',
-      'Olahraga ringan secara teratur justru meningkatkan energi dibanding terus beristirahat',
-      'Kurangi konsumsi kafein berlebihan yang justru membuat lelah setelah efeknya hilang'
+      'Capek terus padahal tidak banyak aktivitas? Bisa jadi ada masalah kesehatan tersembunyi',
+      'Lelah kronis: kurang tidur atau kurang zat gizi? Atau tanda penyakit lain?',
+      'Lelah bukan selalu karena kerja berat: cek tiroid, gula darah, dan kadar Hb',
+      'Suplemen penambah stamina: perlu atau tidak? Tergantung penyebab kelelahan',
+      'Konsultasikan keluhan lelah berkepanjangan ke apoteker atau dokter untuk evaluasi'
     ] 
   },
   { 
     id: 'vitamins-supplements', 
     name: 'Vitamin & Suplemen', 
     icon: '💊', 
-    title: 'Bijak Konsumsi Suplemen', 
-    subtitle: 'Kapan tubuh membutuhkan vitamin tambahan?', 
+    title: 'Perlu Vitamin atau Cukup dari Makanan?', 
+    subtitle: 'Rasionalitas konsumsi suplemen', 
     tips: [
-      'Utamakan pemenuhan vitamin dan mineral dari makanan alami yang lebih mudah diserap tubuh',
-      'Konsultasi dengan apoteker atau dokter sebelum mengonsumsi suplemen untuk dosis yang tepat',
-      'Tidak berlebihan adalah kunci: vitamin dosis tinggi justru bisa berbahaya bagi tubuh',
-      'Perhatikan waktu konsumsi: vitamin larut lemak (A,D,E,K) lebih baik diminum setelah makan',
-      'Hindari kombinasi suplemen yang berinteraksi: misalnya kalsium dan zat besi jangan diminum bersamaan'
+      'Suplemen harian: siapa yang benar-benar butuh? Tidak semua orang perlu suplemen',
+      'Jangan asal minum vitamin: ada aturan waktu dan dosis yang tepat',
+      'Vitamin mahal belum tentu paling cocok untuk kebutuhan tubuh Anda',
+      'Minum banyak suplemen sekaligus bisa berbahaya karena risiko interaksi',
+      'Konsultasi apoteker sebelum pilih suplemen: sesuaikan dengan kondisi dan kebutuhan'
     ] 
   },
   { 
     id: 'safe-skincare', 
     name: 'Skincare Aman', 
     icon: '✨', 
-    title: 'Skincare Aman & Efektif', 
-    subtitle: 'Pilih produk perawatan kulit yang tepat', 
+    title: 'Bedakan Obat & Kosmetik', 
+    subtitle: 'Pilih produk yang aman dan sesuai', 
     tips: [
-      'Cek nomor registrasi BPOM pada kemasan untuk memastikan produk legal dan aman digunakan',
-      'Lakukan patch test di belakang telinga atau lengan dalam sebelum menggunakan produk baru',
-      'Sesuaikan produk dengan jenis kulit: berminyak, kering, kombinasi, atau sensitif',
-      'Hindari produk yang mengklaim hasil instan karena biasanya mengandung bahan berbahaya',
-      'Gunakan sunscreen SPF 30+ setiap hari sebagai perlindungan utama dari penuaan dini'
+      'Skincare dan obat kulit: jangan disamakan, fungsi dan regulasinya berbeda',
+      'Produk viral belum tentu aman: selalu cek izin edar BPOM sebelum pakai',
+      'Krim racikan: kapan perlu, kapan berisiko? Konsultasikan ke apoteker atau dokter kulit',
+      'Bahan aktif skincare yang perlu diwaspadai: retinoid, AHA/BHA, hydroquinone',
+      'Konsultasi apoteker sebelum pakai produk aktif untuk menghindari efek samping'
     ] 
   },
   { 
     id: 'baby-health', 
     name: 'Kesehatan Bayi', 
     icon: '👶', 
-    title: 'Jaga Kesehatan Si Kecil', 
-    subtitle: 'Tips perawatan bayi sehat dari apoteker', 
+    title: 'Obat yang Sering Disalahgunakan pada Bayi', 
+    subtitle: 'Lindungi si kecil dari kesalahan obat', 
     tips: [
-      'Berikan imunisasi lengkap tepat waktu sesuai jadwal dari Kementerian Kesehatan untuk perlindungan optimal',
-      'ASI eksklusif selama 6 bulan pertama adalah nutrisi terbaik untuk tumbuh kembang bayi',
-      'Jaga kebersihan dan hygiene: cuci tangan sebelum memegang bayi dan sterilkan peralatan makan',
-      'Jangan berikan obat dewasa pada bayi, selalu gunakan obat khusus bayi dengan dosis sesuai berat badan',
-      'Segera ke dokter jika bayi demam tinggi, tidak mau menyusu, atau menunjukkan tanda-tanda tidak normal'
+      'Obat dewasa tidak boleh untuk bayi: sistem tubuh bayi belum matang untuk metabolisme obat',
+      'Salah dosis obat bayi bisa berbahaya: selalu gunakan alat takar yang tepat',
+      'Obat bayi: usia menentukan keamanan, baca label dengan teliti',
+      'Jangan asal beri obat saat bayi rewel: kenali dulu penyebabnya',
+      'Obat tradisional pada bayi: tidak selalu aman, konsultasikan dulu ke tenaga kesehatan'
     ] 
   },
   { 
     id: 'eye-health', 
     name: 'Kesehatan Mata', 
     icon: '👁️', 
-    title: 'Jaga Kesehatan Mata', 
-    subtitle: 'Penglihatan jernih untuk seumur hidup', 
+    title: 'Mata Kering Karena Layar', 
+    subtitle: 'Jaga mata di era digital', 
     tips: [
-      'Terapkan aturan 20-20-20: setiap 20 menit, lihat objek 20 kaki (6 meter) selama 20 detik',
-      'Konsumsi makanan kaya vitamin A seperti wortel, bayam, telur, dan ikan untuk nutrisi mata',
-      'Gunakan kacamata anti blue light atau filter layar saat bekerja dengan gadget dalam waktu lama',
-      'Jangan mengucek mata dengan tangan kotor untuk mencegah infeksi dan iritasi',
-      'Gunakan tetes mata artificial tears untuk melembabkan mata kering akibat terlalu lama menatap layar'
+      'Mata perih & sepet karena gadget: tanda mata kering yang perlu ditangani',
+      'Terlalu lama menatap layar bikin mata kering: frekuensi kedip berkurang drastis',
+      'Mata kering bukan cuma karena kurang tidur: bisa karena AC, angin, atau obat tertentu',
+      'Aturan 20-20-20: setiap 20 menit, lihat objek 6 meter selama 20 detik',
+      'Konsultasikan ke apoteker untuk memilih tetes mata yang sesuai kondisi Anda'
     ] 
   },
   { 
