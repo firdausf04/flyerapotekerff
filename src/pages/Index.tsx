@@ -4,6 +4,7 @@ import { TopicSelector } from '@/components/TopicSelector';
 import { PaletteSelector } from '@/components/PaletteSelector';
 import { FlyerPreview } from '@/components/FlyerPreview';
 import { ContentEditor } from '@/components/ContentEditor';
+import { CaptionGenerator } from '@/components/CaptionGenerator';
 import { 
   LayoutType, 
   TopicType, 
@@ -265,6 +266,11 @@ const Index = () => {
                 selected={selectedPalette} 
                 onSelect={setSelectedPalette} 
               />
+            </div>
+
+            {/* Caption Generator */}
+            <div className="p-4 rounded-xl border border-border bg-card shadow-card">
+              <CaptionGenerator topic={currentTopic} />
             </div>
           </aside>
 
