@@ -10,6 +10,13 @@ import { NeoBrutalistLayout } from './layouts/NeoBrutalistLayout';
 import { AuroraGradientLayout } from './layouts/AuroraGradientLayout';
 import { SplitScreenLayout } from './layouts/SplitScreenLayout';
 import { FirstAidLayout } from './layouts/FirstAidLayout';
+import { GlassmorphismLayout } from './layouts/GlassmorphismLayout';
+import { DuotoneLayout } from './layouts/DuotoneLayout';
+import { ClaymorphismLayout } from './layouts/ClaymorphismLayout';
+import { EditorialLayout } from './layouts/EditorialLayout';
+import { ChatBubbleLayout } from './layouts/ChatBubbleLayout';
+import { BentoGridLayout } from './layouts/BentoGridLayout';
+import { MedicalBlueprintLayout } from './layouts/MedicalBlueprintLayout';
 
 interface FlyerPreviewProps {
   layout: LayoutType;
@@ -31,6 +38,13 @@ export const FlyerPreview = ({ layout, topic, palette, pharmacistName }: FlyerPr
     'aurora-gradient': <AuroraGradientLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
     'split-screen': <SplitScreenLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
     'first-aid': <FirstAidLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
+    'glassmorphism': <GlassmorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
+    'duotone': <DuotoneLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
+    'claymorphism': <ClaymorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
+    'editorial': <EditorialLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
+    'chat-bubble': <ChatBubbleLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
+    'bento-grid': <BentoGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
+    'medical-blueprint': <MedicalBlueprintLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
   };
 
   return (

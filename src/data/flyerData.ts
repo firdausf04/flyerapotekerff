@@ -9,7 +9,14 @@ export type LayoutType =
   | 'neo-brutalist' 
   | 'aurora-gradient' 
   | 'split-screen' 
-  | 'first-aid';
+  | 'first-aid'
+  | 'glassmorphism'
+  | 'duotone'
+  | 'claymorphism'
+  | 'editorial'
+  | 'chat-bubble'
+  | 'bento-grid'
+  | 'medical-blueprint';
 
 export type TopicType = 
   | 'random' 
@@ -108,6 +115,13 @@ export const layouts: Layout[] = [
   { id: 'aurora-gradient', name: 'Aurora Gradient', description: 'Latar gradasi warna halus' },
   { id: 'split-screen', name: 'Split Screen', description: 'Perbandingan kiri dan kanan' },
   { id: 'first-aid', name: 'First Aid Kit', description: 'Visual tas P3K' },
+  { id: 'glassmorphism', name: 'Glassmorphism', description: 'Efek kaca transparan modern' },
+  { id: 'duotone', name: 'Duotone', description: 'Kombinasi dua warna kontras' },
+  { id: 'claymorphism', name: 'Claymorphism', description: 'Efek 3D soft clay modern' },
+  { id: 'editorial', name: 'Editorial', description: 'Gaya majalah profesional' },
+  { id: 'chat-bubble', name: 'Chat Bubble', description: 'Gaya percakapan chat' },
+  { id: 'bento-grid', name: 'Bento Grid', description: 'Grid asimetris ala Jepang' },
+  { id: 'medical-blueprint', name: 'Medical Blueprint', description: 'Gaya cetak biru teknis medis' },
 ];
 
 export const topics: Topic[] = [
