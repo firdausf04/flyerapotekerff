@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   const gridColor = palette.primary + '20';

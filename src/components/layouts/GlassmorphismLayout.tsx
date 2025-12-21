@@ -1,15 +1,37 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const GlassmorphismLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const GlassmorphismLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
+  
+  const renderPharmacyLogo = () => {
+    if (!showPharmacyLogo) return null;
+    if (pharmacyLogo) {
+      return (
+        <img 
+          src={pharmacyLogo} 
+          alt="Logo Apotek" 
+          className="rounded-full object-cover"
+          style={{ ...styles.footerIcon }}
+        />
+      );
+    }
+    return (
+      <div 
+        className="rounded-full flex items-center justify-center backdrop-blur-sm"
+        style={{ backgroundColor: 'rgba(255,255,255,0.3)', ...styles.footerIcon }}
+      >
+        👨‍⚕️
+      </div>
+    );
+  };
   
   return (
     <div 
       className="w-full h-full flex flex-col relative overflow-hidden"
       style={{ 
-        background: `linear-gradient(135deg, ${palette.primary}40, ${palette.secondary}60, ${palette.accent})`,
+        background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary}, ${palette.accent})`,
         padding: isPortrait ? `${styles.safeAreaTop} 5% ${styles.safeAreaBottom} 5%` : '5%',
       }}
     >
@@ -97,12 +119,7 @@ export const GlassmorphismLayout = ({ topic, palette, pharmacistName, headerLabe
           style={{ borderColor: 'rgba(255,255,255,0.2)', ...styles.footerShape }}
         >
           <div className="flex items-center gap-2">
-            <div 
-              className="rounded-full flex items-center justify-center backdrop-blur-sm"
-              style={{ backgroundColor: 'rgba(255,255,255,0.3)', ...styles.footerIcon }}
-            >
-              👨‍⚕️
-            </div>
+            {renderPharmacyLogo()}
             <div>
               <p style={{ color: palette.text, opacity: 0.7, ...styles.footerText }}>Apoteker</p>
               <p className="font-semibold" style={{ color: palette.text, ...styles.footerTextLg }}>{pharmacistName}</p>

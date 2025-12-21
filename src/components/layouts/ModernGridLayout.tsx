@@ -1,8 +1,30 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ModernGridLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const ModernGridLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
+  
+  const renderPharmacyLogo = () => {
+    if (!showPharmacyLogo) return null;
+    if (pharmacyLogo) {
+      return (
+        <img 
+          src={pharmacyLogo} 
+          alt="Logo Apotek" 
+          className="rounded-full object-cover"
+          style={{ ...styles.footerIcon }}
+        />
+      );
+    }
+    return (
+      <div 
+        className="rounded-full flex items-center justify-center"
+        style={{ backgroundColor: `${palette.primary}20`, ...styles.footerIcon }}
+      >
+        💊
+      </div>
+    );
+  };
   
   return (
     <div 
@@ -71,16 +93,7 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName, headerLabel =
         style={{ borderColor: palette.accent, ...styles.footerShape }}
       >
         <div className="flex items-center gap-2">
-          <div 
-            className="rounded-full flex items-center justify-center"
-            style={{ 
-              backgroundColor: palette.secondary, 
-              color: palette.background,
-              ...styles.footerIcon
-            }}
-          >
-            👨‍⚕️
-          </div>
+          {renderPharmacyLogo()}
           <div>
             <p style={{ opacity: 0.6, ...styles.footerText }}>Apoteker</p>
             <p className="font-semibold" style={styles.footerTextLg}>{pharmacistName}</p>

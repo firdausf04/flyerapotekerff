@@ -23,8 +23,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
-import { Download, Shuffle, Sparkles, Eye, X } from 'lucide-react';
+import { Download, Shuffle, Sparkles, Eye, X, Upload, Image } from 'lucide-react';
 import { toast } from 'sonner';
 import { toPng } from 'html-to-image';
 
@@ -42,8 +43,11 @@ const Index = () => {
   const [selectedFormat, setSelectedFormat] = useState<OutputFormatType>('instagram-feed');
   const [pharmacistName, setPharmacistName] = useState('Apt. Nama Anda');
   const [headerLabel, setHeaderLabel] = useState('Info Kesehatan');
+  const [pharmacyLogo, setPharmacyLogo] = useState<string | null>(null);
+  const [showPharmacyLogo, setShowPharmacyLogo] = useState(true);
   const [styleSettings, setStyleSettings] = useState<StyleSettings>(defaultStyleSettings);
   const previewRef = useRef<HTMLDivElement>(null);
+  const logoInputRef = useRef<HTMLInputElement>(null);
 
   // Preview modal state
   const [showPreviewModal, setShowPreviewModal] = useState(false);
@@ -95,6 +99,30 @@ const Index = () => {
     toast.success('Flyer diacak!', {
       description: `${randomLayout.name} • ${randomTopic.name} • ${randomPalette.name}`
     });
+  };
+
+  const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error('Ukuran file terlalu besar. Maksimal 5MB.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPharmacyLogo(reader.result as string);
+        toast.success('Logo apotek berhasil diunggah!');
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleRemoveLogo = () => {
+    setPharmacyLogo(null);
+    if (logoInputRef.current) {
+      logoInputRef.current.value = '';
+    }
+    toast.success('Logo apotek dihapus');
   };
 
   // Get dimensions based on format
@@ -265,6 +293,73 @@ const Index = () => {
               </Select>
             </div>
 
+            {/* Pharmacy Logo Upload */}
+            <div className="p-4 rounded-xl border border-border bg-card shadow-card">
+              <div className="flex items-center justify-between mb-3">
+                <Label className="text-sm font-semibold">Logo Apotek</Label>
+                <div className="flex items-center gap-2">
+                  <Label htmlFor="show-logo" className="text-xs text-muted-foreground">Tampilkan</Label>
+                  <Switch
+                    id="show-logo"
+                    checked={showPharmacyLogo}
+                    onCheckedChange={setShowPharmacyLogo}
+                  />
+                </div>
+              </div>
+              
+              <input
+                ref={logoInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleLogoUpload}
+                className="hidden"
+                id="logo-upload"
+              />
+              
+              {pharmacyLogo ? (
+                <div className="space-y-3">
+                  <div className="relative w-full h-20 rounded-lg overflow-hidden bg-muted flex items-center justify-center">
+                    <img 
+                      src={pharmacyLogo} 
+                      alt="Logo Apotek" 
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="flex-1 gap-2"
+                      onClick={() => logoInputRef.current?.click()}
+                    >
+                      <Upload className="w-4 h-4" />
+                      Ganti Logo
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={handleRemoveLogo}
+                      className="text-destructive hover:text-destructive"
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <Button 
+                  variant="outline" 
+                  className="w-full gap-2 h-20 border-dashed"
+                  onClick={() => logoInputRef.current?.click()}
+                >
+                  <Image className="w-5 h-5" />
+                  <span>Upload Logo Apotek</span>
+                </Button>
+              )}
+              <p className="text-xs text-muted-foreground mt-2">
+                Format: JPG, PNG. Maks: 5MB
+              </p>
+            </div>
+
             {/* Format Selector */}
             <div className="p-4 rounded-xl border border-border bg-card shadow-card">
               <FormatSelector 
@@ -342,6 +437,8 @@ const Index = () => {
                   palette={currentPalette}
                   pharmacistName={pharmacistName}
                   headerLabel={headerLabel}
+                  pharmacyLogo={pharmacyLogo}
+                  showPharmacyLogo={showPharmacyLogo}
                   styleSettings={styleSettings}
                   format={selectedFormat}
                 />
