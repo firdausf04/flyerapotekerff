@@ -38,22 +38,22 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
       />
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-3 relative z-10">
+      <div className="flex items-center justify-between mb-3 relative z-10" style={styles.headerShape}>
         <div className="flex items-center gap-2">
           <div 
             className="w-3 h-3 rounded-full animate-pulse"
             style={{ backgroundColor: palette.secondary }}
           />
           <span 
-            className="text-xs font-mono uppercase tracking-wider"
-            style={{ color: palette.primary }}
+            className="font-mono uppercase tracking-wider"
+            style={{ color: palette.primary, ...styles.headerText }}
           >
             MED-INFO // ACTIVE
           </span>
         </div>
         <div 
-          className="px-3 py-1 border text-xs font-mono"
-          style={{ borderColor: palette.primary, color: palette.primary }}
+          className="px-3 py-1 border font-mono"
+          style={{ borderColor: palette.primary, color: palette.primary, ...styles.headerText }}
         >
           💊 PROTOCOL
         </div>
@@ -66,8 +66,8 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
       >
         <div className="flex items-start gap-3">
           <span 
-            className={`${isPortrait ? 'text-5xl' : 'text-4xl'} p-2 border`}
-            style={{ borderColor: palette.primary + '60' }}
+            className="p-2 border"
+            style={{ borderColor: palette.primary + '60', ...styles.headerIcon }}
           >
             {topic.icon}
           </span>
@@ -124,25 +124,25 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
       {/* Footer */}
       <div 
         className="mt-3 pt-3 flex items-center justify-between border-t relative z-10"
-        style={{ borderColor: palette.primary + '40' }}
+        style={{ borderColor: palette.primary + '40', ...styles.footerShape }}
       >
         <div className="flex items-center gap-3">
           <div 
-            className="w-10 h-10 border flex items-center justify-center"
-            style={{ borderColor: palette.primary }}
+            className="border flex items-center justify-center"
+            style={{ borderColor: palette.primary, ...styles.footerIcon }}
           >
             👨‍⚕️
           </div>
           <div>
             <p 
-              className="text-xs font-mono uppercase"
-              style={{ color: palette.primary + '80' }}
+              className="font-mono uppercase"
+              style={{ color: palette.primary + '80', ...styles.footerText }}
             >
               Authorized By
             </p>
             <p 
-              className="text-sm font-mono font-bold"
-              style={{ color: palette.primary }}
+              className="font-mono font-bold"
+              style={{ color: palette.primary, ...styles.footerTextLg }}
             >
               {pharmacistName}
             </p>
@@ -150,14 +150,14 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
         </div>
         <div className="text-right">
           <p 
-            className="text-xs font-mono"
-            style={{ color: palette.secondary }}
+            className="font-mono"
+            style={{ color: palette.secondary, ...styles.footerText }}
           >
             CONSULT.REQ
           </p>
           <p 
-            className="text-xs font-mono"
-            style={{ color: palette.primary + '60' }}
+            className="font-mono"
+            style={{ color: palette.primary + '60', ...styles.footerText }}
           >
             ████████████
           </p>

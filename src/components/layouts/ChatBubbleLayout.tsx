@@ -16,16 +16,19 @@ export const ChatBubbleLayout = ({ topic, palette, pharmacistName, styleSettings
       {/* Chat header */}
       <div 
         className="flex items-center gap-3 p-3 rounded-xl mb-3"
-        style={{ backgroundColor: palette.primary }}
+        style={{ backgroundColor: palette.primary, ...styles.headerShape }}
       >
-        <div className={`${isPortrait ? 'w-12 h-12 text-2xl' : 'w-10 h-10 text-xl'} rounded-full bg-white/20 flex items-center justify-center`}>
+        <div 
+          className="rounded-full bg-white/20 flex items-center justify-center"
+          style={styles.footerIcon}
+        >
           👨‍⚕️
         </div>
         <div className="flex-1">
-          <p className="text-sm font-bold" style={{ color: palette.background }}>{pharmacistName}</p>
-          <p className="text-xs opacity-80" style={{ color: palette.background }}>Apoteker • Online</p>
+          <p className="font-bold" style={{ color: palette.background, ...styles.headerText }}>{pharmacistName}</p>
+          <p style={{ color: palette.background, opacity: 0.8, ...styles.footerText }}>Apoteker • Online</p>
         </div>
-        <span className={isPortrait ? "text-3xl" : "text-2xl"}>{topic.icon}</span>
+        <span style={styles.headerIcon}>{topic.icon}</span>
       </div>
 
       {/* Chat messages */}

@@ -21,14 +21,15 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, styleSettin
         style={{ 
           backgroundColor: palette.primary,
           borderColor: palette.text,
-          boxShadow: `4px 4px 0 ${palette.text}`
+          boxShadow: `4px 4px 0 ${palette.text}`,
+          ...styles.headerShape
         }}
       >
         <div className="flex items-center justify-between">
-          <span className="text-2xl">{topic.icon}</span>
+          <span style={styles.headerIcon}>{topic.icon}</span>
           <span 
             className="font-black px-2 py-0.5"
-            style={{ backgroundColor: palette.secondary, color: palette.text, fontSize: styles.tipXs.fontSize }}
+            style={{ backgroundColor: palette.secondary, color: palette.text, ...styles.headerText }}
           >
             ⚠️ PENTING
           </span>
@@ -83,30 +84,33 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, styleSettin
         className="mt-2 p-2 border-3 flex items-center justify-between"
         style={{ 
           backgroundColor: palette.text,
-          borderColor: palette.text
+          borderColor: palette.text,
+          ...styles.footerShape
         }}
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-9 h-9 text-lg font-black border-2 flex items-center justify-center"
+            className="font-black border-2 flex items-center justify-center"
             style={{ 
               backgroundColor: palette.secondary,
-              borderColor: palette.background
+              borderColor: palette.background,
+              ...styles.footerIcon
             }}
           >
             💊
           </div>
           <div style={{ color: palette.background }}>
-            <p className="text-xs font-bold opacity-80">APOTEKER</p>
-            <p className="font-black" style={styles.subtitle}>{pharmacistName}</p>
+            <p className="font-bold" style={{ opacity: 0.8, ...styles.footerText }}>APOTEKER</p>
+            <p className="font-black" style={styles.footerTextLg}>{pharmacistName}</p>
           </div>
         </div>
         <div 
-          className="px-2 py-1 font-black text-xs border-2"
+          className="px-2 py-1 font-black border-2"
           style={{ 
             backgroundColor: palette.primary,
             borderColor: palette.background,
-            color: palette.background
+            color: palette.background,
+            ...styles.footerText
           }}
         >
           TRUST ME!

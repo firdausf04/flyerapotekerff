@@ -28,21 +28,20 @@ export const NeonGlowLayout = ({ topic, palette, pharmacistName, styleSettings =
       {/* Content */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Header */}
-        <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center justify-between mb-2" style={styles.headerShape}>
           <div 
             className="px-3 py-1 rounded-full font-bold border"
             style={{ 
               borderColor: palette.primary,
               color: palette.primary,
               boxShadow: `0 0 15px ${palette.primary}40`,
-              fontSize: styles.subtitle.fontSize
+              ...styles.headerText
             }}
           >
             ⚡ HEALTH TIPS
           </div>
           <div 
-            className="text-3xl"
-            style={{ filter: `drop-shadow(0 0 8px ${palette.secondary})` }}
+            style={{ filter: `drop-shadow(0 0 8px ${palette.secondary})`, ...styles.headerIcon }}
           >
             {topic.icon}
           </div>
@@ -93,23 +92,24 @@ export const NeonGlowLayout = ({ topic, palette, pharmacistName, styleSettings =
         {/* Footer */}
         <div 
           className="mt-3 p-3 rounded-lg border flex items-center justify-between"
-          style={{ borderColor: `${palette.secondary}40` }}
+          style={{ borderColor: `${palette.secondary}40`, ...styles.footerShape }}
         >
           <div>
-            <p className="text-xs opacity-40">YOUR PHARMACIST</p>
+            <p style={{ opacity: 0.4, ...styles.footerText }}>YOUR PHARMACIST</p>
             <p 
               className="font-bold"
-              style={{ color: palette.secondary, textShadow: `0 0 8px ${palette.secondary}60`, ...styles.subtitle }}
+              style={{ color: palette.secondary, textShadow: `0 0 8px ${palette.secondary}60`, ...styles.footerTextLg }}
             >
               {pharmacistName}
             </p>
           </div>
           <div 
-            className="px-3 py-1 rounded-full text-xs font-bold"
+            className="px-3 py-1 rounded-full font-bold"
             style={{ 
               backgroundColor: palette.secondary,
               color: '#0A0A0F',
-              boxShadow: `0 0 15px ${palette.secondary}60`
+              boxShadow: `0 0 15px ${palette.secondary}60`,
+              ...styles.footerText
             }}
           >
             💊 TRUSTED

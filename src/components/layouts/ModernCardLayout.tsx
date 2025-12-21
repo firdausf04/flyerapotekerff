@@ -21,10 +21,10 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName, styleSettings
         style={{ backgroundColor: palette.background }}
       >
         {/* Icon & Title */}
-        <div className="flex items-center gap-3 mb-2">
+        <div className="flex items-center gap-3 mb-2" style={styles.headerShape}>
           <div 
-            className="w-12 h-12 rounded-xl text-2xl flex items-center justify-center"
-            style={{ backgroundColor: palette.accent }}
+            className="rounded-xl flex items-center justify-center"
+            style={{ backgroundColor: palette.accent, ...styles.headerIcon }}
           >
             {topic.icon}
           </div>
@@ -70,25 +70,26 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName, styleSettings
       </div>
 
       {/* Footer */}
-      <div className="mt-3 flex items-center justify-between">
+      <div className="mt-3 flex items-center justify-between" style={styles.footerShape}>
         <div className="flex items-center gap-2">
           <div 
-            className="w-9 h-9 rounded-full text-lg flex items-center justify-center"
+            className="rounded-full flex items-center justify-center"
             style={{ 
               backgroundColor: palette.primary, 
-              color: palette.background
+              color: palette.background,
+              ...styles.footerIcon
             }}
           >
             💊
           </div>
           <div>
-            <p className="text-xs opacity-60">Informasi dari</p>
-            <p className="font-bold" style={styles.subtitle}>{pharmacistName}</p>
+            <p style={{ opacity: 0.6, ...styles.footerText }}>Informasi dari</p>
+            <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
           </div>
         </div>
         <div 
-          className="px-3 py-1 rounded-full text-xs font-semibold"
-          style={{ backgroundColor: palette.primary, color: palette.background }}
+          className="px-3 py-1 rounded-full font-semibold"
+          style={{ backgroundColor: palette.primary, color: palette.background, ...styles.footerText }}
         >
           Apoteker Anda
         </div>

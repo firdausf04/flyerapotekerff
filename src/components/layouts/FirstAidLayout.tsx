@@ -15,7 +15,7 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
       }}
     >
       {/* First Aid Kit Visual - Compact */}
-      <div className="relative mb-3">
+      <div className="relative mb-3" style={styles.headerShape}>
         {/* Kit body */}
         <div 
           className="rounded-t-2xl rounded-b-lg p-3 relative"
@@ -30,15 +30,15 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
           {/* Cross symbol */}
           <div className="flex items-center justify-center py-1">
             <div 
-              className={`${isPortrait ? 'w-16 h-16' : 'w-12 h-12'} rounded-lg relative`}
-              style={{ backgroundColor: palette.background }}
+              className="rounded-lg relative"
+              style={{ backgroundColor: palette.background, ...styles.headerIcon }}
             >
               <div 
                 className="absolute rounded"
                 style={{ 
                   backgroundColor: palette.primary,
-                  width: isPortrait ? '40px' : '32px',
-                  height: isPortrait ? '14px' : '12px',
+                  width: '60%',
+                  height: '20%',
                   top: '50%',
                   left: '50%',
                   transform: 'translate(-50%, -50%)'
@@ -48,8 +48,8 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
                 className="absolute rounded"
                 style={{ 
                   backgroundColor: palette.primary,
-                  width: isPortrait ? '14px' : '12px',
-                  height: isPortrait ? '40px' : '32px',
+                  width: '20%',
+                  height: '60%',
                   top: '50%',
                   left: '50%',
                   transform: 'translate(-50%, -50%)'
@@ -59,7 +59,7 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
           </div>
 
           {/* Icon */}
-          <div className={`absolute top-2 right-3 ${isPortrait ? 'text-2xl' : 'text-xl'}`}>{topic.icon}</div>
+          <div className="absolute top-2 right-3" style={styles.headerIcon}>{topic.icon}</div>
         </div>
 
         {/* Kit label */}
@@ -126,24 +126,25 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
         className="mt-3 p-3 rounded-lg flex items-center justify-between"
         style={{ 
           backgroundColor: palette.primary,
-          color: palette.background
+          color: palette.background,
+          ...styles.footerShape
         }}
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-8 h-8 rounded text-sm flex items-center justify-center"
-            style={{ backgroundColor: `${palette.background}20` }}
+            className="rounded flex items-center justify-center"
+            style={{ backgroundColor: `${palette.background}20`, ...styles.footerIcon }}
           >
             💊
           </div>
           <div>
-            <p className="text-xs opacity-70">Apoteker</p>
-            <p className="text-sm font-bold">{pharmacistName}</p>
+            <p style={{ opacity: 0.7, ...styles.footerText }}>Apoteker</p>
+            <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
           </div>
         </div>
         <div 
-          className="px-2 py-1 rounded text-xs font-bold"
-          style={{ backgroundColor: palette.secondary, color: palette.text }}
+          className="px-2 py-1 rounded font-bold"
+          style={{ backgroundColor: palette.secondary, color: palette.text, ...styles.footerText }}
         >
           P3K TIPS
         </div>

@@ -30,8 +30,8 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings 
         style={{ paddingBottom: isPortrait ? styles.safeAreaBottom : '1rem' }}
       >
         {/* Feature icon */}
-        <div className="flex justify-center mb-3">
-          <span className={isPortrait ? "text-6xl" : "text-5xl"}>{topic.icon}</span>
+        <div className="flex justify-center mb-3" style={styles.headerShape}>
+          <span style={styles.headerIcon}>{topic.icon}</span>
         </div>
 
         {/* Headline */}
@@ -95,27 +95,28 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings 
         {/* Author section */}
         <div 
           className="mt-3 pt-3 flex items-center justify-between border-t"
-          style={{ borderColor: palette.text + '20' }}
+          style={{ borderColor: palette.text + '20', ...styles.footerShape }}
         >
           <div className="flex items-center gap-3">
             <div 
-              className="w-10 h-10 rounded-full flex items-center justify-center border-2"
-              style={{ borderColor: palette.primary }}
+              className="rounded-full flex items-center justify-center border-2"
+              style={{ borderColor: palette.primary, ...styles.footerIcon }}
             >
               👨‍⚕️
             </div>
             <div>
               <p 
-                className="text-xs uppercase tracking-wider"
-                style={{ color: palette.text + '80' }}
+                className="uppercase tracking-wider"
+                style={{ color: palette.text + '80', ...styles.footerText }}
               >
                 Kolom Apoteker
               </p>
               <p 
-                className="text-sm font-serif font-semibold"
+                className="font-serif font-semibold"
                 style={{ 
                   color: palette.primary,
-                  fontFamily: 'Georgia, serif'
+                  fontFamily: 'Georgia, serif',
+                  ...styles.footerTextLg
                 }}
               >
                 {pharmacistName}
@@ -123,8 +124,8 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings 
             </div>
           </div>
           <p 
-            className="text-xs italic"
-            style={{ color: palette.text + '60' }}
+            className="italic"
+            style={{ color: palette.text + '60', ...styles.footerText }}
           >
             "Konsultasikan dengan ahli"
           </p>

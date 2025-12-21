@@ -54,5 +54,31 @@ export const getLayoutStyles = (settings: StyleSettings = defaultStyleSettings, 
     // Safe area padding for portrait mode (in percentage for responsiveness)
     safeAreaTop: isPortrait ? '4%' : '0',
     safeAreaBottom: isPortrait ? '8%' : '0',
+    // Header styles (logo/icon area)
+    headerIcon: {
+      fontSize: `${(2 * settings.headerFontSize / 100 * portraitScale).toFixed(2)}rem`,
+      transform: `scale(${settings.headerShapeScale / 100})`,
+    },
+    headerText: {
+      fontSize: `${(0.875 * settings.headerFontSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    headerShape: {
+      transform: `scale(${settings.headerShapeScale / 100})`,
+    },
+    // Footer styles (pharmacist name area)
+    footerText: {
+      fontSize: `${(0.875 * settings.footerFontSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    footerTextLg: {
+      fontSize: `${(1 * settings.footerFontSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    footerShape: {
+      transform: `scale(${settings.footerShapeScale / 100})`,
+    },
+    footerIcon: {
+      width: `${Math.round(32 * settings.footerShapeScale / 100)}px`,
+      height: `${Math.round(32 * settings.footerShapeScale / 100)}px`,
+      fontSize: `${(1 * settings.footerFontSize / 100).toFixed(2)}rem`,
+    },
   };
 };

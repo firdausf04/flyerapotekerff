@@ -26,16 +26,16 @@ export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettin
       }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-4" style={styles.headerShape}>
         <div 
-          className="px-4 py-2 text-sm font-bold"
-          style={{ ...buttonClayStyle, color: palette.background }}
+          className="px-4 py-2 font-bold"
+          style={{ ...buttonClayStyle, color: palette.background, ...styles.headerText }}
         >
           💊 Info Kesehatan
         </div>
         <div 
-          className={`${isPortrait ? 'w-16 h-16 text-4xl' : 'w-14 h-14 text-3xl'} flex items-center justify-center`}
-          style={clayStyle}
+          className="flex items-center justify-center"
+          style={{ ...clayStyle, ...styles.headerIcon }}
         >
           {topic.icon}
         </div>
@@ -89,21 +89,21 @@ export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettin
       {/* Footer */}
       <div 
         className="mt-4 p-3 flex items-center justify-between"
-        style={clayStyle}
+        style={{ ...clayStyle, ...styles.footerShape }}
       >
         <div className="flex items-center gap-3">
           <div 
-            className="w-10 h-10 flex items-center justify-center text-xl"
-            style={{ ...buttonClayStyle, borderRadius: '14px' }}
+            className="flex items-center justify-center"
+            style={{ ...buttonClayStyle, borderRadius: '14px', ...styles.footerIcon }}
           >
             👨‍⚕️
           </div>
           <div>
-            <p className="text-xs opacity-60" style={{ color: palette.text }}>Apoteker</p>
-            <p className="text-sm font-bold" style={{ color: palette.primary }}>{pharmacistName}</p>
+            <p style={{ color: palette.text, opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+            <p className="font-bold" style={{ color: palette.primary, ...styles.footerTextLg }}>{pharmacistName}</p>
           </div>
         </div>
-        <p className="text-xs opacity-50" style={{ color: palette.text }}>Konsultasikan dengan ahli</p>
+        <p style={{ color: palette.text, opacity: 0.5, ...styles.footerText }}>Konsultasikan dengan ahli</p>
       </div>
     </div>
   );

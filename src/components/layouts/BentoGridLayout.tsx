@@ -14,13 +14,13 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
       }}
     >
       {/* Top row: Title + Icon */}
-      <div className="flex gap-3" style={{ height: isPortrait ? '18%' : '25%' }}>
+      <div className="flex gap-3" style={{ height: isPortrait ? '18%' : '25%', ...styles.headerShape }}>
         {/* Title box */}
         <div 
           className="flex-[2] p-4 rounded-2xl flex flex-col justify-center"
           style={{ backgroundColor: palette.primary }}
         >
-          <p className="text-xs font-semibold mb-1" style={{ color: palette.accent }}>
+          <p className="font-semibold mb-1" style={{ color: palette.accent, ...styles.headerText }}>
             💊 INFO KESEHATAN
           </p>
           <h1 
@@ -35,7 +35,7 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
           className="flex-1 rounded-2xl flex items-center justify-center"
           style={{ backgroundColor: palette.accent }}
         >
-          <span className={isPortrait ? "text-6xl" : "text-5xl"}>{topic.icon}</span>
+          <span style={styles.headerIcon}>{topic.icon}</span>
         </div>
       </div>
 
@@ -158,18 +158,21 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
       {/* Footer */}
       <div 
         className="flex items-center justify-between p-3 rounded-xl"
-        style={{ backgroundColor: palette.primary }}
+        style={{ backgroundColor: palette.primary, ...styles.footerShape }}
       >
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+          <div 
+            className="rounded-full bg-white/20 flex items-center justify-center"
+            style={styles.footerIcon}
+          >
             👨‍⚕️
           </div>
           <div>
-            <p className="text-xs opacity-70" style={{ color: palette.background }}>Apoteker</p>
-            <p className="text-sm font-bold" style={{ color: palette.background }}>{pharmacistName}</p>
+            <p style={{ color: palette.background, opacity: 0.7, ...styles.footerText }}>Apoteker</p>
+            <p className="font-bold" style={{ color: palette.background, ...styles.footerTextLg }}>{pharmacistName}</p>
           </div>
         </div>
-        <p className="text-xs" style={{ color: palette.accent }}>Konsultasikan ✓</p>
+        <p style={{ color: palette.accent, ...styles.footerText }}>Konsultasikan ✓</p>
       </div>
     </div>
   );

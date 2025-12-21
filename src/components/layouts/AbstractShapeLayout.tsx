@@ -42,12 +42,13 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName, styleSetti
       <div className="relative z-10 w-full h-full flex flex-col">
         
         {/* Header */}
-        <div className="flex items-start justify-between mb-2">
+        <div className="flex items-start justify-between mb-2" style={styles.headerShape}>
           <div 
-            className="w-12 h-12 rounded-full text-2xl shadow-lg flex items-center justify-center flex-shrink-0"
+            className="rounded-full shadow-lg flex items-center justify-center flex-shrink-0"
             style={{ 
               backgroundColor: palette.background, 
-              border: `2px solid ${palette.primary}`
+              border: `2px solid ${palette.primary}`,
+              ...styles.headerIcon
             }}
           >
             {topic.icon}
@@ -58,7 +59,7 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName, styleSetti
             style={{ 
               backgroundColor: palette.primary, 
               color: palette.background,
-              fontSize: styles.tipXs.fontSize
+              ...styles.headerText
             }}
           >
             Tips Kesehatan
@@ -102,16 +103,16 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName, styleSetti
         </div>
 
         {/* Footer */}
-        <div className="mt-auto pt-4">
+        <div className="mt-auto pt-4" style={styles.footerShape}>
           <div 
             className="p-3 rounded-xl flex items-center justify-between shadow-sm"
             style={{ backgroundColor: palette.accent }}
           >
             <div>
-              <p className="text-[10px] uppercase tracking-wider opacity-60">Apoteker</p>
-              <p className="font-bold leading-none" style={styles.subtitle}>{pharmacistName}</p>
+              <p style={{ textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+              <p className="font-bold leading-none" style={styles.footerTextLg}>{pharmacistName}</p>
             </div>
-            <p className="text-xs opacity-70 italic">Konsultasikan dengan ahli ✨</p>
+            <p style={{ opacity: 0.7, fontStyle: 'italic', ...styles.footerText }}>Konsultasikan dengan ahli ✨</p>
           </div>
         </div>
 
