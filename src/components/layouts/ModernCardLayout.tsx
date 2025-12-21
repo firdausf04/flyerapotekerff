@@ -1,13 +1,19 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ModernCardLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const ModernCardLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
   
   return (
     <div 
-      className="w-full h-full p-4 flex flex-col"
-      style={{ backgroundColor: palette.accent, color: palette.text }}
+      className="w-full h-full flex flex-col"
+      style={{ 
+        backgroundColor: palette.accent, 
+        color: palette.text,
+        padding: styles.isPortrait ? '6% 5%' : '4%',
+        paddingTop: styles.isPortrait ? '10%' : '4%',
+        paddingBottom: styles.isPortrait ? '14%' : '4%',
+      }}
     >
       {/* Main Card */}
       <div 

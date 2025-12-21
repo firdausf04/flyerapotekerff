@@ -1,13 +1,18 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const PaperNoteLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const PaperNoteLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
   
   return (
     <div 
-      className="w-full h-full p-4"
-      style={{ backgroundColor: palette.accent }}
+      className="w-full h-full"
+      style={{ 
+        backgroundColor: palette.accent,
+        padding: styles.isPortrait ? '4%' : '4%',
+        paddingTop: styles.isPortrait ? '6%' : '4%',
+        paddingBottom: styles.isPortrait ? '10%' : '4%',
+      }}
     >
       {/* Paper effect */}
       <div 

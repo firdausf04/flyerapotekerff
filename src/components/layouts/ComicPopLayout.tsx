@@ -1,17 +1,20 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ComicPopLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const ComicPopLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
   
   return (
     <div 
-      className="w-full h-full p-4 flex flex-col"
+      className="w-full h-full flex flex-col"
       style={{ 
         backgroundColor: palette.background, 
         color: palette.text,
         backgroundImage: `radial-gradient(${palette.accent} 1px, transparent 1px)`,
-        backgroundSize: '8px 8px'
+        backgroundSize: '8px 8px',
+        padding: styles.isPortrait ? '5%' : '4%',
+        paddingTop: styles.isPortrait ? '8%' : '4%',
+        paddingBottom: styles.isPortrait ? '12%' : '4%',
       }}
     >
       {/* Comic header */}

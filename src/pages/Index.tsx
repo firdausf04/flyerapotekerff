@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { LayoutSelector } from '@/components/LayoutSelector';
 import { TopicSelector } from '@/components/TopicSelector';
 import { PaletteSelector } from '@/components/PaletteSelector';
+import { FormatSelector } from '@/components/FormatSelector';
 import { FlyerPreview } from '@/components/FlyerPreview';
 import { ContentEditor } from '@/components/ContentEditor';
 import { CaptionGenerator } from '@/components/CaptionGenerator';
@@ -10,9 +11,11 @@ import {
   LayoutType, 
   TopicType, 
   PaletteType, 
+  OutputFormatType,
   layouts, 
   topics, 
   palettes,
+  outputFormats,
   getRandomTopic,
   Topic
 } from '@/data/flyerData';
@@ -28,6 +31,7 @@ const Index = () => {
   const [selectedLayout, setSelectedLayout] = useState<LayoutType>('modern-grid');
   const [selectedTopic, setSelectedTopic] = useState<TopicType>('diabetes');
   const [selectedPalette, setSelectedPalette] = useState<PaletteType>('original-pharmacy');
+  const [selectedFormat, setSelectedFormat] = useState<OutputFormatType>('instagram-feed');
   const [pharmacistName, setPharmacistName] = useState('Apt. Nama Anda');
   const [styleSettings, setStyleSettings] = useState<StyleSettings>(defaultStyleSettings);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -53,11 +57,6 @@ const Index = () => {
     setCustomTips([...originalTopic.tips]);
   }, [selectedTopic]);
 
-  // Debug: verify style settings updates
-  useEffect(() => {
-    console.log('[StyleSettings]', styleSettings);
-  }, [styleSettings]);
-
   // Create modified topic with custom content
   const currentTopic: Topic = {
     ...originalTopic,
@@ -67,6 +66,7 @@ const Index = () => {
   };
 
   const currentPalette = palettes.find(p => p.id === selectedPalette)!;
+  const currentFormatConfig = outputFormats.find(f => f.id === selectedFormat)!;
 
   const handleResetContent = () => {
     setCustomTitle(originalTopic.title);
@@ -88,20 +88,28 @@ const Index = () => {
     });
   };
 
+  // Get dimensions based on format
+  const getExportDimensions = () => {
+    const isPortrait = selectedFormat === 'tiktok-story';
+    return {
+      width: isPortrait ? 338 : 600,
+      height: isPortrait ? 600 : 600,
+      exportWidth: currentFormatConfig.width,
+      exportHeight: currentFormatConfig.height,
+    };
+  };
+
   // Generate image for preview or download using html-to-image
   const generateImage = async () => {
     const element = document.getElementById('flyer-preview');
     if (!element) return null;
 
-    const isMobile =
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-      window.innerWidth < 768;
-
-    const scaleFactor = isMobile ? 2 : 4;
+    const { width, height, exportWidth, exportHeight } = getExportDimensions();
+    const scaleFactor = exportWidth / width;
 
     const dataUrl = await toPng(element, {
-      width: 600,
-      height: 600,
+      width,
+      height,
       pixelRatio: scaleFactor,
       cacheBust: true,
     });
@@ -133,19 +141,15 @@ const Index = () => {
     if (!previewImageUrl) return;
 
     const link = document.createElement('a');
-    link.download = `flyer-${currentTopic.id}-${Date.now()}.png`;
+    link.download = `flyer-${currentTopic.id}-${selectedFormat}-${Date.now()}.png`;
     link.href = previewImageUrl;
     link.click();
 
-    const isMobile =
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-      window.innerWidth < 768;
-    const resolution = isMobile ? '1200x1200' : '2400x2400';
-    toast.success(`Flyer berhasil diunduh! (${resolution}px)`);
+    toast.success(`Flyer berhasil diunduh! (${currentFormatConfig.width}x${currentFormatConfig.height}px)`);
     setShowPreviewModal(false);
   };
 
-  // Direct download (keep for quick access)
+  // Direct download
   const handleDownload = async () => {
     try {
       toast.loading('Mengunduh flyer...');
@@ -153,16 +157,12 @@ const Index = () => {
       
       if (dataUrl) {
         const link = document.createElement('a');
-        link.download = `flyer-${currentTopic.id}-${Date.now()}.png`;
+        link.download = `flyer-${currentTopic.id}-${selectedFormat}-${Date.now()}.png`;
         link.href = dataUrl;
         link.click();
 
         toast.dismiss();
-        const isMobile =
-          /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-          window.innerWidth < 768;
-        const resolution = isMobile ? '1200x1200' : '2400x2400';
-        toast.success(`Flyer berhasil diunduh! (${resolution}px)`);
+        toast.success(`Flyer berhasil diunduh! (${currentFormatConfig.width}x${currentFormatConfig.height}px)`);
       }
     } catch (error) {
       toast.dismiss();
@@ -237,6 +237,14 @@ const Index = () => {
               />
             </div>
 
+            {/* Format Selector */}
+            <div className="p-4 rounded-xl border border-border bg-card shadow-card">
+              <FormatSelector 
+                selected={selectedFormat} 
+                onSelect={setSelectedFormat} 
+              />
+            </div>
+
             {/* Layout Selector */}
             <div className="p-4 rounded-xl border border-border bg-card shadow-card">
               <LayoutSelector 
@@ -296,11 +304,8 @@ const Index = () => {
               <div className="mb-4 flex items-center justify-between gap-2 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-primary" />
-                  <span>Preview Flyer Instagram 600×600px (1:1)</span>
+                  <span>Preview {currentFormatConfig.name} ({currentFormatConfig.aspectRatio})</span>
                 </div>
-                <span className="text-xs tabular-nums">
-                  T:{styleSettings.titleSize}% • S:{styleSettings.subtitleSize}% • Tips:{styleSettings.tipSize}%
-                </span>
               </div>
               <div className="overflow-auto max-w-full" ref={previewRef}>
                 <FlyerPreview
@@ -309,10 +314,11 @@ const Index = () => {
                   palette={currentPalette}
                   pharmacistName={pharmacistName}
                   styleSettings={styleSettings}
+                  format={selectedFormat}
                 />
               </div>
               <p className="mt-4 text-xs text-center text-muted-foreground">
-                Klik "Preview" untuk melihat hasil sebelum download
+                Output: {currentFormatConfig.width}×{currentFormatConfig.height}px
               </p>
             </div>
           </div>
@@ -325,7 +331,7 @@ const Index = () => {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Eye className="w-5 h-5" />
-              Preview Hasil Download
+              Preview Hasil Download ({currentFormatConfig.name})
             </DialogTitle>
           </DialogHeader>
           
@@ -343,9 +349,10 @@ const Index = () => {
                   src={previewImageUrl} 
                   alt="Preview hasil download"
                   className="w-full rounded-lg shadow-lg"
+                  style={{ maxHeight: '70vh', objectFit: 'contain' }}
                 />
                 <p className="mt-2 text-xs text-center text-muted-foreground">
-                  Ini adalah hasil yang akan didownload. Pastikan angka dan tulisan sudah centered.
+                  Output: {currentFormatConfig.width}×{currentFormatConfig.height}px
                 </p>
               </div>
             ) : null}

@@ -1,15 +1,18 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const AuroraGradientLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const AuroraGradientLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
   
   return (
     <div 
-      className="w-full h-full p-5 flex flex-col relative overflow-hidden"
+      className="w-full h-full flex flex-col relative overflow-hidden"
       style={{ 
         background: `linear-gradient(135deg, ${palette.background} 0%, ${palette.accent} 50%, ${palette.secondary}40 100%)`,
-        color: palette.text
+        color: palette.text,
+        padding: styles.isPortrait ? '6%' : '5%',
+        paddingTop: styles.isPortrait ? '10%' : '5%',
+        paddingBottom: styles.isPortrait ? '14%' : '5%',
       }}
     >
       {/* Aurora blobs */}

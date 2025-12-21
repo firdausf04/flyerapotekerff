@@ -1,13 +1,19 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
   
   return (
     <div 
-      className="w-full h-full p-4 flex flex-col"
-      style={{ backgroundColor: palette.accent, color: palette.text }}
+      className="w-full h-full flex flex-col"
+      style={{ 
+        backgroundColor: palette.accent, 
+        color: palette.text,
+        padding: styles.isPortrait ? '5%' : '4%',
+        paddingTop: styles.isPortrait ? '8%' : '4%',
+        paddingBottom: styles.isPortrait ? '12%' : '4%',
+      }}
     >
       {/* Brutal header */}
       <div 

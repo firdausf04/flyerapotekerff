@@ -1,3 +1,42 @@
+// Output format types
+export type OutputFormatType = 'instagram-feed' | 'tiktok-story';
+
+export interface OutputFormat {
+  id: OutputFormatType;
+  name: string;
+  description: string;
+  width: number;
+  height: number;
+  aspectRatio: string;
+  safeArea: {
+    top: number;
+    bottom: number;
+    left: number;
+    right: number;
+  };
+}
+
+export const outputFormats: OutputFormat[] = [
+  { 
+    id: 'instagram-feed', 
+    name: 'Instagram Feed', 
+    description: 'Format kotak 1:1',
+    width: 1080,
+    height: 1080,
+    aspectRatio: '1:1',
+    safeArea: { top: 0, bottom: 0, left: 0, right: 0 }
+  },
+  { 
+    id: 'tiktok-story', 
+    name: 'TikTok / IG Story', 
+    description: 'Format potrait 9:16',
+    width: 1080,
+    height: 1920,
+    aspectRatio: '9:16',
+    safeArea: { top: 150, bottom: 300, left: 40, right: 40 }
+  },
+];
+
 export type LayoutType = 
   | 'modern-grid' 
   | 'modern-card' 
