@@ -262,6 +262,15 @@ const Index = () => {
               />
             </div>
 
+            {/* Style Editor */}
+            <div className="p-4 rounded-xl border border-border bg-card shadow-card">
+              <StyleEditor
+                settings={styleSettings}
+                onChange={setStyleSettings}
+                onReset={() => setStyleSettings(defaultStyleSettings)}
+              />
+            </div>
+
             {/* Palette Selector */}
             <div className="p-4 rounded-xl border border-border bg-card shadow-card">
               <PaletteSelector 
@@ -289,6 +298,7 @@ const Index = () => {
                   topic={currentTopic}
                   palette={currentPalette}
                   pharmacistName={pharmacistName}
+                  styleSettings={styleSettings}
                 />
               </div>
               <p className="mt-4 text-xs text-center text-muted-foreground">
