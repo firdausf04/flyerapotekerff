@@ -55,7 +55,15 @@ export type LayoutType =
   | 'editorial'
   | 'chat-bubble'
   | 'bento-grid'
-  | 'medical-blueprint';
+  | 'medical-blueprint'
+  | 'do-dont'
+  | 'problem-solution'
+  | 'icon-matrix'
+  | 'timeline'
+  | 'qa-card'
+  | 'comparison-card'
+  | 'corporate-clean'
+  | 'gradient-mesh';
 
 export type TopicType = 
   | 'random' 
@@ -163,9 +171,17 @@ export const layouts: Layout[] = [
   { id: 'duotone', name: 'Duotone', description: 'Kombinasi dua warna kontras' },
   { id: 'claymorphism', name: 'Claymorphism', description: 'Efek 3D soft clay modern' },
   { id: 'editorial', name: 'Editorial', description: 'Gaya majalah profesional' },
-  { id: 'chat-bubble', name: 'Chat Bubble', description: 'Gaya percakapan chat' },
+  { id: 'chat-bubble', name: 'Chat Bubble', description: 'Gaya percakapan WhatsApp' },
   { id: 'bento-grid', name: 'Bento Grid', description: 'Grid asimetris ala Jepang' },
   { id: 'medical-blueprint', name: 'Medical Blueprint', description: 'Gaya cetak biru teknis medis' },
+  { id: 'do-dont', name: 'Do & Don\'t Split', description: 'Dua kolom kontras untuk koreksi miskonsepsi' },
+  { id: 'problem-solution', name: 'Problem – Solution', description: 'Masalah di atas, solusi di bawah' },
+  { id: 'icon-matrix', name: 'Icon Matrix', description: 'Grid ikon dengan teks pendek' },
+  { id: 'timeline', name: 'Timeline / Journey', description: 'Alur waktu kronologis' },
+  { id: 'qa-card', name: 'Q&A Card', description: 'Format tanya-jawab konsultasi' },
+  { id: 'comparison-card', name: 'Comparison Card', description: 'Tabel perbandingan literasi obat' },
+  { id: 'corporate-clean', name: 'Corporate Clean', description: 'Warna biru/abu formal institusional' },
+  { id: 'gradient-mesh', name: 'Gradient Mesh', description: 'Gradasi kompleks modern premium' },
 ];
 
 export const topics: Topic[] = [

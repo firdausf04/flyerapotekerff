@@ -31,7 +31,7 @@ export const GlassmorphismLayout = ({ topic, palette, pharmacistName, headerLabe
     <div 
       className="w-full h-full flex flex-col relative overflow-hidden"
       style={{ 
-        background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary}, ${palette.accent})`,
+        backgroundColor: palette.primary,
         padding: isPortrait ? `${styles.safeAreaTop} 5% ${styles.safeAreaBottom} 5%` : '5%',
       }}
     >

@@ -18,6 +18,14 @@ import { EditorialLayout } from './layouts/EditorialLayout';
 import { ChatBubbleLayout } from './layouts/ChatBubbleLayout';
 import { BentoGridLayout } from './layouts/BentoGridLayout';
 import { MedicalBlueprintLayout } from './layouts/MedicalBlueprintLayout';
+import { DoDontLayout } from './layouts/DoDontLayout';
+import { ProblemSolutionLayout } from './layouts/ProblemSolutionLayout';
+import { IconMatrixLayout } from './layouts/IconMatrixLayout';
+import { TimelineLayout } from './layouts/TimelineLayout';
+import { QACardLayout } from './layouts/QACardLayout';
+import { ComparisonCardLayout } from './layouts/ComparisonCardLayout';
+import { CorporateCleanLayout } from './layouts/CorporateCleanLayout';
+import { GradientMeshLayout } from './layouts/GradientMeshLayout';
 
 interface FlyerPreviewProps {
   layout: LayoutType;
@@ -45,9 +53,8 @@ export const FlyerPreview = ({
   const formatConfig = outputFormats.find(f => f.id === format) || outputFormats[0];
   const isPortrait = format === 'tiktok-story';
   
-  // Preview dimensions (scaled down for display)
-  const previewWidth = isPortrait ? 338 : 600; // 1080/3.2 ≈ 338
-  const previewHeight = isPortrait ? 600 : 600; // 1920/3.2 ≈ 600
+  const previewWidth = isPortrait ? 338 : 600;
+  const previewHeight = isPortrait ? 600 : 600;
 
   const layoutComponents: Record<LayoutType, React.ReactNode> = {
     'modern-grid': <ModernGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
@@ -68,8 +75,15 @@ export const FlyerPreview = ({
     'chat-bubble': <ChatBubbleLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
     'bento-grid': <BentoGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
     'medical-blueprint': <MedicalBlueprintLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'do-dont': <DoDontLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'problem-solution': <ProblemSolutionLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'icon-matrix': <IconMatrixLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'timeline': <TimelineLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'qa-card': <QACardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'comparison-card': <ComparisonCardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'corporate-clean': <CorporateCleanLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'gradient-mesh': <GradientMeshLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
   };
-
   return (
     <div 
       id="flyer-preview"

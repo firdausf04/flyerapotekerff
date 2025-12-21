@@ -1,6 +1,6 @@
 import { layouts, LayoutType } from '@/data/flyerData';
 import { cn } from '@/lib/utils';
-import { Grid3X3, CreditCard, Waves, FileText, Sparkles, Minus, MessageCircle, Square, Palette, Columns, Cross, Layers, Contrast, Box, Newspaper, MessagesSquare, LayoutGrid, FileCode } from 'lucide-react';
+import { Grid3X3, CreditCard, Waves, FileText, Sparkles, Minus, MessageCircle, Square, Palette, Columns, Cross, Layers, Contrast, Box, Newspaper, MessagesSquare, LayoutGrid, FileCode, SplitSquareVertical, Lightbulb, LayoutDashboard, Clock, HelpCircle, Table, Building2, Blend } from 'lucide-react';
 
 const layoutIcons: Record<LayoutType, React.ReactNode> = {
   'modern-grid': <Grid3X3 className="w-5 h-5" />,
@@ -21,6 +21,14 @@ const layoutIcons: Record<LayoutType, React.ReactNode> = {
   'chat-bubble': <MessagesSquare className="w-5 h-5" />,
   'bento-grid': <LayoutGrid className="w-5 h-5" />,
   'medical-blueprint': <FileCode className="w-5 h-5" />,
+  'do-dont': <SplitSquareVertical className="w-5 h-5" />,
+  'problem-solution': <Lightbulb className="w-5 h-5" />,
+  'icon-matrix': <LayoutDashboard className="w-5 h-5" />,
+  'timeline': <Clock className="w-5 h-5" />,
+  'qa-card': <HelpCircle className="w-5 h-5" />,
+  'comparison-card': <Table className="w-5 h-5" />,
+  'corporate-clean': <Building2 className="w-5 h-5" />,
+  'gradient-mesh': <Blend className="w-5 h-5" />,
 };
 
 interface LayoutSelectorProps {
