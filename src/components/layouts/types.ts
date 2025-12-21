@@ -1,4 +1,4 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { Topic, Palette, OutputFormatType } from '@/data/flyerData';
 import { StyleSettings, defaultStyleSettings } from '@/components/StyleEditor';
 
 export interface LayoutProps {
@@ -6,42 +6,53 @@ export interface LayoutProps {
   palette: Palette;
   pharmacistName: string;
   styleSettings?: StyleSettings;
+  format?: OutputFormatType;
 }
 
-export const getLayoutStyles = (settings: StyleSettings = defaultStyleSettings) => ({
-  title: {
-    fontSize: `${(1.5 * settings.titleSize / 100).toFixed(2)}rem`,
-  },
-  titleLg: {
-    fontSize: `${(1.875 * settings.titleSize / 100).toFixed(2)}rem`,
-  },
-  titleXl: {
-    fontSize: `${(2.25 * settings.titleSize / 100).toFixed(2)}rem`,
-  },
-  subtitle: {
-    fontSize: `${(0.875 * settings.subtitleSize / 100).toFixed(2)}rem`,
-  },
-  subtitleLg: {
-    fontSize: `${(1 * settings.subtitleSize / 100).toFixed(2)}rem`,
-  },
-  tip: {
-    fontSize: `${(1 * settings.tipSize / 100).toFixed(2)}rem`,
-  },
-  tipSm: {
-    fontSize: `${(0.875 * settings.tipSize / 100).toFixed(2)}rem`,
-  },
-  tipXs: {
-    fontSize: `${(0.75 * settings.tipSize / 100).toFixed(2)}rem`,
-  },
-  badge: {
-    width: `${Math.round(24 * settings.badgeSize / 100)}px`,
-    height: `${Math.round(24 * settings.badgeSize / 100)}px`,
-    fontSize: `${(0.875 * settings.badgeSize / 100).toFixed(2)}rem`,
-  },
-  badgeLg: {
-    width: `${Math.round(32 * settings.badgeSize / 100)}px`,
-    height: `${Math.round(32 * settings.badgeSize / 100)}px`,
-    fontSize: `${(1 * settings.badgeSize / 100).toFixed(2)}rem`,
-  },
-  shapeScale: settings.shapeScale / 100,
-});
+export const getLayoutStyles = (settings: StyleSettings = defaultStyleSettings, format: 'instagram-feed' | 'tiktok-story' = 'instagram-feed') => {
+  const isPortrait = format === 'tiktok-story';
+  // Scale factor for portrait to use vertical space better
+  const portraitScale = isPortrait ? 1.1 : 1;
+  
+  return {
+    title: {
+      fontSize: `${(1.5 * settings.titleSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    titleLg: {
+      fontSize: `${(1.875 * settings.titleSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    titleXl: {
+      fontSize: `${(2.25 * settings.titleSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    subtitle: {
+      fontSize: `${(0.875 * settings.subtitleSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    subtitleLg: {
+      fontSize: `${(1 * settings.subtitleSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    tip: {
+      fontSize: `${(1 * settings.tipSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    tipSm: {
+      fontSize: `${(0.875 * settings.tipSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    tipXs: {
+      fontSize: `${(0.75 * settings.tipSize / 100 * portraitScale).toFixed(2)}rem`,
+    },
+    badge: {
+      width: `${Math.round(24 * settings.badgeSize / 100)}px`,
+      height: `${Math.round(24 * settings.badgeSize / 100)}px`,
+      fontSize: `${(0.875 * settings.badgeSize / 100).toFixed(2)}rem`,
+    },
+    badgeLg: {
+      width: `${Math.round(32 * settings.badgeSize / 100)}px`,
+      height: `${Math.round(32 * settings.badgeSize / 100)}px`,
+      fontSize: `${(1 * settings.badgeSize / 100).toFixed(2)}rem`,
+    },
+    shapeScale: settings.shapeScale / 100,
+    isPortrait,
+    // Safe area padding for portrait mode (in percentage for responsiveness)
+    safeAreaTop: isPortrait ? '4%' : '0',
+    safeAreaBottom: isPortrait ? '8%' : '0',
+  };
+};

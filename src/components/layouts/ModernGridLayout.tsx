@@ -1,13 +1,19 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ModernGridLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const ModernGridLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
   
   return (
     <div 
-      className="w-full h-full p-5 flex flex-col"
-      style={{ backgroundColor: palette.background, color: palette.text }}
+      className="w-full h-full flex flex-col"
+      style={{ 
+        backgroundColor: palette.background, 
+        color: palette.text,
+        padding: styles.isPortrait ? '5% 6%' : '5%',
+        paddingTop: styles.isPortrait ? '8%' : '5%',
+        paddingBottom: styles.isPortrait ? '12%' : '5%',
+      }}
     >
       {/* Header */}
       <div className="flex items-center justify-between mb-3">

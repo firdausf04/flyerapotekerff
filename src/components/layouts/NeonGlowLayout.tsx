@@ -1,13 +1,19 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const NeonGlowLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const NeonGlowLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
   
   return (
     <div 
-      className="w-full h-full p-5 flex flex-col relative overflow-hidden"
-      style={{ backgroundColor: '#0A0A0F', color: '#FFFFFF' }}
+      className="w-full h-full flex flex-col relative overflow-hidden"
+      style={{ 
+        backgroundColor: '#0A0A0F', 
+        color: '#FFFFFF',
+        padding: styles.isPortrait ? '6%' : '5%',
+        paddingTop: styles.isPortrait ? '10%' : '5%',
+        paddingBottom: styles.isPortrait ? '14%' : '5%',
+      }}
     >
       {/* Glow effects */}
       <div 

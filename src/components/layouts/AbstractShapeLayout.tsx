@@ -12,13 +12,19 @@ const addAlpha = (color: string, opacity: number) => {
   return color;
 };
 
-export const AbstractShapeLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const AbstractShapeLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
   
   return (
     <div 
       className="w-full h-full relative overflow-hidden flex flex-col"
-      style={{ backgroundColor: palette.background, color: palette.text }}
+      style={{ 
+        backgroundColor: palette.background, 
+        color: palette.text,
+        padding: styles.isPortrait ? '6%' : '5%',
+        paddingTop: styles.isPortrait ? '10%' : '5%',
+        paddingBottom: styles.isPortrait ? '14%' : '5%',
+      }}
     >
       {/* Abstract shapes */}
       <svg 
@@ -33,7 +39,7 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName, styleSetti
       </svg>
 
       {/* Content Container */}
-      <div className="relative z-10 w-full h-full p-5 flex flex-col">
+      <div className="relative z-10 w-full h-full flex flex-col">
         
         {/* Header */}
         <div className="flex items-start justify-between mb-2">
@@ -69,7 +75,7 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName, styleSetti
         <p className="opacity-70 mb-4" style={styles.subtitle}>{topic.subtitle}</p>
 
         {/* Tips Section */}
-        <div className="flex flex-col gap-3">
+        <div className="flex-1 flex flex-col gap-3">
           {topic.tips.map((tip, index) => (
             <div 
               key={index}
