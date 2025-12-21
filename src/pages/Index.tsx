@@ -53,6 +53,11 @@ const Index = () => {
     setCustomTips([...originalTopic.tips]);
   }, [selectedTopic]);
 
+  // Debug: verify style settings updates
+  useEffect(() => {
+    console.log('[StyleSettings]', styleSettings);
+  }, [styleSettings]);
+
   // Create modified topic with custom content
   const currentTopic: Topic = {
     ...originalTopic,
@@ -288,9 +293,14 @@ const Index = () => {
           {/* Preview Area */}
           <div className="flex flex-col items-center">
             <div className="sticky top-24">
-              <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
-                <Sparkles className="w-4 h-4 text-primary" />
-                <span>Preview Flyer Instagram 600×600px (1:1)</span>
+              <div className="mb-4 flex items-center justify-between gap-2 text-sm text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-primary" />
+                  <span>Preview Flyer Instagram 600×600px (1:1)</span>
+                </div>
+                <span className="text-xs tabular-nums">
+                  T:{styleSettings.titleSize}% • S:{styleSettings.subtitleSize}% • Tips:{styleSettings.tipSize}%
+                </span>
               </div>
               <div className="overflow-auto max-w-full" ref={previewRef}>
                 <FlyerPreview
