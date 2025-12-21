@@ -1,12 +1,9 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const ModernGridLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
+  
   return (
     <div 
       className="w-full h-full p-5 flex flex-col"
@@ -15,8 +12,12 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div 
-          className="px-3 py-1 rounded-full text-sm font-semibold inline-block"
-          style={{ backgroundColor: palette.primary, color: palette.background }}
+          className="px-3 py-1 rounded-full font-semibold inline-block"
+          style={{ 
+            backgroundColor: palette.primary, 
+            color: palette.background,
+            fontSize: styles.tipSm.fontSize
+          }}
         >
           💊 Info Kesehatan
         </div>
@@ -25,12 +26,12 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
 
       {/* Main Title */}
       <h1 
-        className="text-2xl font-bold mb-1 leading-tight"
-        style={{ color: palette.primary }}
+        className="font-bold mb-1 leading-tight"
+        style={{ color: palette.primary, ...styles.title }}
       >
         {topic.title}
       </h1>
-      <p className="text-sm mb-3 opacity-80">{topic.subtitle}</p>
+      <p className="mb-3 opacity-80" style={styles.subtitle}>{topic.subtitle}</p>
 
       {/* Tips List */}
       <div className="flex-1 flex flex-col gap-2">
@@ -38,18 +39,23 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
           <div 
             key={index}
             className="flex-1 p-3 rounded-xl flex items-start gap-3"
-            style={{ backgroundColor: palette.accent }}
+            style={{ 
+              backgroundColor: palette.accent,
+              transform: `scale(${styles.shapeScale})`,
+              transformOrigin: 'center center'
+            }}
           >
             <div 
-              className="w-6 h-6 rounded-full text-sm font-bold flex-shrink-0 flex items-center justify-center"
+              className="rounded-full font-bold flex-shrink-0 flex items-center justify-center"
               style={{ 
                 backgroundColor: palette.primary, 
-                color: palette.background
+                color: palette.background,
+                ...styles.badge
               }}
             >
               {index + 1}
             </div>
-            <p className="text-base leading-snug">{tip}</p>
+            <p className="leading-snug" style={styles.tip}>{tip}</p>
           </div>
         ))}
       </div>
@@ -61,17 +67,18 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName }: LayoutProps
       >
         <div className="flex items-center gap-2">
           <div 
-            className="w-8 h-8 rounded-full text-sm flex items-center justify-center"
+            className="rounded-full flex items-center justify-center"
             style={{ 
               backgroundColor: palette.secondary, 
-              color: palette.background
+              color: palette.background,
+              ...styles.badgeLg
             }}
           >
             👨‍⚕️
           </div>
           <div>
             <p className="text-xs opacity-60">Apoteker</p>
-            <p className="text-sm font-semibold">{pharmacistName}</p>
+            <p className="font-semibold" style={styles.subtitle}>{pharmacistName}</p>
           </div>
         </div>
         <p className="text-xs opacity-60">Konsultasikan dengan ahli</p>

@@ -1,12 +1,8 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const ClaymorphismLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
   const clayStyle = {
     borderRadius: '24px',
     background: palette.accent,

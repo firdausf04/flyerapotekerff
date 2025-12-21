@@ -1,12 +1,9 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const AuroraGradientLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
+  
   return (
     <div 
       className="w-full h-full p-5 flex flex-col relative overflow-hidden"
@@ -18,11 +15,11 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
       {/* Aurora blobs */}
       <div 
         className="absolute top-0 right-0 w-36 h-36 rounded-full blur-3xl opacity-40"
-        style={{ backgroundColor: palette.primary }}
+        style={{ backgroundColor: palette.primary, transform: `scale(${styles.shapeScale})` }}
       />
       <div 
         className="absolute bottom-0 left-0 w-32 h-32 rounded-full blur-3xl opacity-30"
-        style={{ backgroundColor: palette.secondary }}
+        style={{ backgroundColor: palette.secondary, transform: `scale(${styles.shapeScale})` }}
       />
 
       {/* Content */}
@@ -36,8 +33,8 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
             {topic.icon}
           </div>
           <div 
-            className="px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm"
-            style={{ backgroundColor: `${palette.primary}20`, color: palette.primary }}
+            className="px-3 py-1 rounded-full font-semibold backdrop-blur-sm"
+            style={{ backgroundColor: `${palette.primary}20`, color: palette.primary, fontSize: styles.tipXs.fontSize }}
           >
             ✨ Tips Kesehatan
           </div>
@@ -45,12 +42,12 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
 
         {/* Title */}
         <h1 
-          className="text-2xl font-bold mb-1"
-          style={{ color: palette.primary }}
+          className="font-bold mb-1"
+          style={{ color: palette.primary, ...styles.title }}
         >
           {topic.title}
         </h1>
-        <p className="text-sm opacity-70 mb-3">{topic.subtitle}</p>
+        <p className="opacity-70 mb-3" style={styles.subtitle}>{topic.subtitle}</p>
 
         {/* Tips */}
         <div className="flex-1 flex flex-col gap-2">
@@ -58,18 +55,23 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
             <div 
               key={index}
               className="flex-1 flex items-start gap-3 p-3 rounded-xl backdrop-blur-md"
-              style={{ backgroundColor: `${palette.background}70` }}
+              style={{ 
+                backgroundColor: `${palette.background}70`,
+                transform: `scale(${styles.shapeScale})`,
+                transformOrigin: 'center center'
+              }}
             >
               <div 
-                className="w-6 h-6 rounded text-sm font-bold flex-shrink-0 flex items-center justify-center"
+                className="rounded font-bold flex-shrink-0 flex items-center justify-center"
                 style={{ 
                   background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary})`,
-                  color: palette.background
+                  color: palette.background,
+                  ...styles.badge
                 }}
               >
                 {index + 1}
               </div>
-              <p className="text-base leading-snug">{tip}</p>
+              <p className="leading-snug" style={styles.tip}>{tip}</p>
             </div>
           ))}
         </div>
@@ -88,7 +90,7 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName }: LayoutP
             </div>
             <div>
               <p className="text-xs opacity-50">Apoteker Anda</p>
-              <p className="text-sm font-bold">{pharmacistName}</p>
+              <p className="font-bold" style={styles.subtitle}>{pharmacistName}</p>
             </div>
           </div>
           <p className="text-xs opacity-60">Konsultasikan dengan ahli</p>

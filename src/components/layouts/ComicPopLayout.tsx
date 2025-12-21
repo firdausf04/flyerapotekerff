@@ -1,12 +1,9 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const ComicPopLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const ComicPopLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
+  
   return (
     <div 
       className="w-full h-full p-4 flex flex-col"
@@ -37,12 +34,12 @@ export const ComicPopLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
           }}
         >
           <h1 
-            className="text-lg font-black leading-tight"
-            style={{ color: palette.primary }}
+            className="font-black leading-tight"
+            style={{ color: palette.primary, fontSize: styles.title.fontSize }}
           >
             {topic.title}
           </h1>
-          <p className="text-sm opacity-70">{topic.subtitle}</p>
+          <p className="opacity-70" style={styles.subtitle}>{topic.subtitle}</p>
         </div>
       </div>
 
@@ -54,16 +51,18 @@ export const ComicPopLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
             className="flex-1 p-3 border-2 flex items-start gap-2"
             style={{ 
               backgroundColor: index % 2 === 0 ? palette.accent : palette.background,
-              borderColor: palette.text
+              borderColor: palette.text,
+              transform: `scale(${styles.shapeScale})`,
+              transformOrigin: 'center center'
             }}
           >
             <div 
-              className="text-lg font-black flex-shrink-0"
-              style={{ color: palette.primary }}
+              className="font-black flex-shrink-0"
+              style={{ color: palette.primary, fontSize: styles.title.fontSize }}
             >
               #{index + 1}
             </div>
-            <p className="text-base font-semibold leading-snug">{tip}</p>
+            <p className="font-semibold leading-snug" style={styles.tip}>{tip}</p>
           </div>
         ))}
       </div>
@@ -80,12 +79,12 @@ export const ComicPopLayout = ({ topic, palette, pharmacistName }: LayoutProps) 
           <span className="text-xl">💊</span>
           <div>
             <p className="text-xs opacity-80" style={{ color: palette.background }}>Apoteker</p>
-            <p className="text-sm font-black" style={{ color: palette.background }}>{pharmacistName}</p>
+            <p className="font-black" style={{ color: palette.background, ...styles.subtitle }}>{pharmacistName}</p>
           </div>
         </div>
         <div 
-          className="px-2 py-1 rounded text-sm font-black"
-          style={{ backgroundColor: palette.secondary, color: palette.text }}
+          className="px-2 py-1 rounded font-black"
+          style={{ backgroundColor: palette.secondary, color: palette.text, ...styles.subtitle }}
         >
           POW!
         </div>

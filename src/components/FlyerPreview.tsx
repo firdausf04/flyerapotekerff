@@ -1,4 +1,5 @@
 import { LayoutType, Topic, Palette } from '@/data/flyerData';
+import { StyleSettings, defaultStyleSettings } from './StyleEditor';
 import { ModernGridLayout } from './layouts/ModernGridLayout';
 import { ModernCardLayout } from './layouts/ModernCardLayout';
 import { AbstractShapeLayout } from './layouts/AbstractShapeLayout';
@@ -23,28 +24,35 @@ interface FlyerPreviewProps {
   topic: Topic;
   palette: Palette;
   pharmacistName: string;
+  styleSettings?: StyleSettings;
 }
 
-export const FlyerPreview = ({ layout, topic, palette, pharmacistName }: FlyerPreviewProps) => {
+export const FlyerPreview = ({ 
+  layout, 
+  topic, 
+  palette, 
+  pharmacistName, 
+  styleSettings = defaultStyleSettings 
+}: FlyerPreviewProps) => {
   const layoutComponents: Record<LayoutType, React.ReactNode> = {
-    'modern-grid': <ModernGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'modern-card': <ModernCardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'abstract-shape': <AbstractShapeLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'paper-note': <PaperNoteLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'neon-glow': <NeonGlowLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'minimalist': <MinimalistLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'comic-pop': <ComicPopLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'neo-brutalist': <NeoBrutalistLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'aurora-gradient': <AuroraGradientLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'split-screen': <SplitScreenLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'first-aid': <FirstAidLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'glassmorphism': <GlassmorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'duotone': <DuotoneLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'claymorphism': <ClaymorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'editorial': <EditorialLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'chat-bubble': <ChatBubbleLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'bento-grid': <BentoGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
-    'medical-blueprint': <MedicalBlueprintLayout topic={topic} palette={palette} pharmacistName={pharmacistName} />,
+    'modern-grid': <ModernGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'modern-card': <ModernCardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'abstract-shape': <AbstractShapeLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'paper-note': <PaperNoteLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'neon-glow': <NeonGlowLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'minimalist': <MinimalistLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'comic-pop': <ComicPopLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'neo-brutalist': <NeoBrutalistLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'aurora-gradient': <AuroraGradientLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'split-screen': <SplitScreenLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'first-aid': <FirstAidLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'glassmorphism': <GlassmorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'duotone': <DuotoneLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'claymorphism': <ClaymorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'editorial': <EditorialLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'chat-bubble': <ChatBubbleLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'bento-grid': <BentoGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
+    'medical-blueprint': <MedicalBlueprintLayout topic={topic} palette={palette} pharmacistName={pharmacistName} styleSettings={styleSettings} />,
   };
 
   return (
