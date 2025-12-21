@@ -49,14 +49,14 @@ export const GlassmorphismLayout = ({ topic, palette, pharmacistName, styleSetti
 
         {/* Title */}
         <h1 
-          className="text-2xl font-bold mb-1 leading-tight"
-          style={{ color: palette.text }}
+          className="font-bold mb-1 leading-tight"
+          style={{ color: palette.text, ...styles.title }}
         >
           {topic.title}
         </h1>
         <p 
-          className="text-sm mb-4 opacity-80"
-          style={{ color: palette.text }}
+          className="mb-4 opacity-80"
+          style={{ color: palette.text, ...styles.subtitle }}
         >
           {topic.subtitle}
         </p>
@@ -73,15 +73,16 @@ export const GlassmorphismLayout = ({ topic, palette, pharmacistName, styleSetti
               }}
             >
               <div 
-                className="w-6 h-6 rounded-lg text-xs font-bold flex-shrink-0 flex items-center justify-center"
+                className="rounded-lg font-bold flex-shrink-0 flex items-center justify-center"
                 style={{ 
                   backgroundColor: palette.primary, 
-                  color: palette.background
+                  color: palette.background,
+                  ...styles.badge
                 }}
               >
                 {index + 1}
               </div>
-              <p className="text-sm leading-snug" style={{ color: palette.text }}>{tip}</p>
+              <p className="leading-snug" style={{ color: palette.text, ...styles.tipSm }}>{tip}</p>
             </div>
           ))}
         </div>

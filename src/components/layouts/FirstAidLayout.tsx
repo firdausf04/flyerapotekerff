@@ -62,12 +62,12 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
           style={{ backgroundColor: palette.accent }}
         >
           <h1 
-            className="text-lg font-bold text-center"
-            style={{ color: palette.primary }}
+            className="font-bold text-center"
+            style={{ color: palette.primary, ...styles.title }}
           >
             {topic.title}
           </h1>
-          <p className="text-sm text-center opacity-70">{topic.subtitle}</p>
+          <p className="text-center opacity-70" style={styles.subtitle}>{topic.subtitle}</p>
         </div>
       </div>
 
@@ -80,8 +80,12 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
             style={{ backgroundColor: palette.accent }}
           >
             <div 
-              className="w-6 h-6 rounded flex-shrink-0 relative"
-              style={{ backgroundColor: palette.primary }}
+              className="rounded flex-shrink-0 relative"
+              style={{ 
+                backgroundColor: palette.primary,
+                width: styles.badge.width,
+                height: styles.badge.height
+              }}
             >
               <div 
                 className="absolute rounded"
@@ -106,7 +110,7 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
                 }}
               />
             </div>
-            <p className="text-base leading-snug">{tip}</p>
+            <p className="leading-snug" style={styles.tip}>{tip}</p>
           </div>
         ))}
       </div>
