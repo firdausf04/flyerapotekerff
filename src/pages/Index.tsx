@@ -5,6 +5,7 @@ import { PaletteSelector } from '@/components/PaletteSelector';
 import { FlyerPreview } from '@/components/FlyerPreview';
 import { ContentEditor } from '@/components/ContentEditor';
 import { CaptionGenerator } from '@/components/CaptionGenerator';
+import { StyleEditor, StyleSettings, defaultStyleSettings } from '@/components/StyleEditor';
 import { 
   LayoutType, 
   TopicType, 
@@ -28,6 +29,7 @@ const Index = () => {
   const [selectedTopic, setSelectedTopic] = useState<TopicType>('diabetes');
   const [selectedPalette, setSelectedPalette] = useState<PaletteType>('original-pharmacy');
   const [pharmacistName, setPharmacistName] = useState('Apt. Nama Anda');
+  const [styleSettings, setStyleSettings] = useState<StyleSettings>(defaultStyleSettings);
   const previewRef = useRef<HTMLDivElement>(null);
 
   // Preview modal state

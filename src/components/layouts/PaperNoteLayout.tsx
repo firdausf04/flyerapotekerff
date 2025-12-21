@@ -1,12 +1,9 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const PaperNoteLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const PaperNoteLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
+  
   return (
     <div 
       className="w-full h-full p-4"
@@ -35,7 +32,7 @@ export const PaperNoteLayout = ({ topic, palette, pharmacistName }: LayoutProps)
             style={{ borderColor: palette.primary, color: palette.primary }}
           >
             <span className="text-xl mr-1">{topic.icon}</span>
-            <span className="text-sm font-bold">CATATAN</span>
+            <span className="font-bold" style={styles.subtitle}>CATATAN</span>
           </div>
           <div 
             className="w-10 h-10 rounded-full text-lg border-2 flex items-center justify-center"
@@ -50,27 +47,37 @@ export const PaperNoteLayout = ({ topic, palette, pharmacistName }: LayoutProps)
 
         {/* Title */}
         <h1 
-          className="text-xl font-bold mb-0.5 underline decoration-wavy decoration-1"
-          style={{ color: palette.primary, textDecorationColor: palette.secondary }}
+          className="font-bold mb-0.5 underline decoration-wavy decoration-1"
+          style={{ color: palette.primary, textDecorationColor: palette.secondary, fontSize: styles.title.fontSize }}
         >
           {topic.title}
         </h1>
-        <p className="text-sm italic opacity-70 mb-3">{topic.subtitle}</p>
+        <p className="italic opacity-70 mb-3" style={styles.subtitle}>{topic.subtitle}</p>
 
         {/* Tips as checklist */}
         <div className="flex-1 flex flex-col gap-2">
           {topic.tips.map((tip, index) => (
-            <div key={index} className="flex-1 flex items-start gap-3">
+            <div 
+              key={index} 
+              className="flex-1 flex items-start gap-3"
+              style={{ 
+                transform: `scale(${styles.shapeScale})`,
+                transformOrigin: 'left center'
+              }}
+            >
               <div 
-                className="w-5 h-5 rounded border-2 text-xs flex-shrink-0 mt-0.5 flex items-center justify-center"
+                className="rounded border-2 flex-shrink-0 mt-0.5 flex items-center justify-center"
                 style={{ 
                   borderColor: palette.primary, 
-                  color: palette.primary
+                  color: palette.primary,
+                  width: styles.badge.width,
+                  height: styles.badge.height,
+                  fontSize: styles.tipXs.fontSize
                 }}
               >
                 ✓
               </div>
-              <p className="text-base leading-snug">{tip}</p>
+              <p className="leading-snug" style={styles.tip}>{tip}</p>
             </div>
           ))}
         </div>
@@ -84,8 +91,8 @@ export const PaperNoteLayout = ({ topic, palette, pharmacistName }: LayoutProps)
             <div>
               <p className="text-xs opacity-50">Dibuat oleh:</p>
               <p 
-                className="text-base font-bold italic"
-                style={{ fontFamily: 'cursive', color: palette.primary }}
+                className="font-bold italic"
+                style={{ fontFamily: 'cursive', color: palette.primary, ...styles.tip }}
               >
                 {pharmacistName}
               </p>

@@ -1,12 +1,8 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const ChatBubbleLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const ChatBubbleLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
   return (
     <div 
       className="w-full h-full p-4 flex flex-col"

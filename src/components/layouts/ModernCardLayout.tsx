@@ -1,12 +1,9 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const ModernCardLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
+  
   return (
     <div 
       className="w-full h-full p-4 flex flex-col"
@@ -27,12 +24,12 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
           </div>
           <div>
             <h1 
-              className="text-xl font-bold"
-              style={{ color: palette.primary }}
+              className="font-bold"
+              style={{ color: palette.primary, fontSize: styles.title.fontSize }}
             >
               {topic.title}
             </h1>
-            <p className="text-sm opacity-70">{topic.subtitle}</p>
+            <p className="opacity-70" style={styles.subtitle}>{topic.subtitle}</p>
           </div>
         </div>
 
@@ -42,18 +39,25 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
             <div 
               key={index}
               className="flex-1 flex items-start gap-2 p-2 rounded-lg"
-              style={{ backgroundColor: palette.accent + '40' }}
+              style={{ 
+                backgroundColor: palette.accent + '40',
+                transform: `scale(${styles.shapeScale})`,
+                transformOrigin: 'center center'
+              }}
             >
               <span 
-                className="w-5 h-5 rounded-full text-xs font-bold flex-shrink-0 mt-0.5 flex items-center justify-center"
+                className="rounded-full font-bold flex-shrink-0 mt-0.5 flex items-center justify-center"
                 style={{ 
                   backgroundColor: palette.primary, 
-                  color: palette.background
+                  color: palette.background,
+                  width: styles.badge.width,
+                  height: styles.badge.height,
+                  fontSize: styles.tipXs.fontSize
                 }}
               >
                 ✓
               </span>
-              <p className="text-base leading-snug">{tip}</p>
+              <p className="leading-snug" style={styles.tip}>{tip}</p>
             </div>
           ))}
         </div>
@@ -73,7 +77,7 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName }: LayoutProps
           </div>
           <div>
             <p className="text-xs opacity-60">Informasi dari</p>
-            <p className="text-sm font-bold">{pharmacistName}</p>
+            <p className="font-bold" style={styles.subtitle}>{pharmacistName}</p>
           </div>
         </div>
         <div 

@@ -1,12 +1,8 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const GlassmorphismLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const GlassmorphismLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
   return (
     <div 
       className="w-full h-full p-5 flex flex-col relative overflow-hidden"

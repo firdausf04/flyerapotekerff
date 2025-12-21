@@ -1,12 +1,9 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const MinimalistLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const MinimalistLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
+  
   return (
     <div 
       className="w-full h-full p-5 flex flex-col"
@@ -22,12 +19,12 @@ export const MinimalistLayout = ({ topic, palette, pharmacistName }: LayoutProps
         </div>
         <div>
           <h1 
-            className="text-2xl font-bold tracking-tight"
-            style={{ color: palette.primary }}
+            className="font-bold tracking-tight"
+            style={{ color: palette.primary, ...styles.title }}
           >
             {topic.title}
           </h1>
-          <p className="text-sm opacity-60">{topic.subtitle}</p>
+          <p className="opacity-60" style={styles.subtitle}>{topic.subtitle}</p>
         </div>
       </div>
 
@@ -43,14 +40,15 @@ export const MinimalistLayout = ({ topic, palette, pharmacistName }: LayoutProps
           <div 
             key={index}
             className="flex-1 flex items-start gap-3"
+            style={{ transform: `scale(${styles.shapeScale})`, transformOrigin: 'left center' }}
           >
             <span 
-              className="text-sm font-bold flex-shrink-0 w-6"
-              style={{ color: palette.primary }}
+              className="font-bold flex-shrink-0 w-6"
+              style={{ color: palette.primary, ...styles.subtitle }}
             >
               0{index + 1}
             </span>
-            <p className="text-base leading-snug">{tip}</p>
+            <p className="leading-snug" style={styles.tip}>{tip}</p>
           </div>
         ))}
       </div>
@@ -59,8 +57,8 @@ export const MinimalistLayout = ({ topic, palette, pharmacistName }: LayoutProps
       <div className="mt-3 pt-2 border-t" style={{ borderColor: palette.accent }}>
         <p className="text-xs opacity-40 mb-0.5">Informasi dari Apoteker</p>
         <p 
-          className="text-base font-semibold"
-          style={{ color: palette.primary }}
+          className="font-semibold"
+          style={{ color: palette.primary, ...styles.tip }}
         >
           {pharmacistName}
         </p>

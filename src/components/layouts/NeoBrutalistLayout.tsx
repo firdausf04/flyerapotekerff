@@ -1,12 +1,9 @@
-import { Topic, Palette } from '@/data/flyerData';
+import { LayoutProps, getLayoutStyles } from './types';
+import { defaultStyleSettings } from '@/components/StyleEditor';
 
-interface LayoutProps {
-  topic: Topic;
-  palette: Palette;
-  pharmacistName: string;
-}
-
-export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutProps) => {
+export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings);
+  
   return (
     <div 
       className="w-full h-full p-4 flex flex-col"
@@ -24,15 +21,15 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
         <div className="flex items-center justify-between">
           <span className="text-2xl">{topic.icon}</span>
           <span 
-            className="text-xs font-black px-2 py-0.5"
-            style={{ backgroundColor: palette.secondary, color: palette.text }}
+            className="font-black px-2 py-0.5"
+            style={{ backgroundColor: palette.secondary, color: palette.text, fontSize: styles.tipXs.fontSize }}
           >
             ⚠️ PENTING
           </span>
         </div>
         <h1 
-          className="text-xl font-black mt-1 uppercase tracking-tight"
-          style={{ color: palette.background }}
+          className="font-black mt-1 uppercase tracking-tight"
+          style={{ color: palette.background, fontSize: styles.title.fontSize }}
         >
           {topic.title}
         </h1>
@@ -43,7 +40,7 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
         className="px-3 py-1 mb-2 border-l-4"
         style={{ borderColor: palette.primary }}
       >
-        <p className="text-sm font-bold">{topic.subtitle}</p>
+        <p className="font-bold" style={styles.subtitle}>{topic.subtitle}</p>
       </div>
 
       {/* Tips - Brutal boxes */}
@@ -55,19 +52,22 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
             style={{ 
               backgroundColor: palette.background,
               borderColor: palette.text,
-              boxShadow: `3px 3px 0 ${palette.text}`
+              boxShadow: `3px 3px 0 ${palette.text}`,
+              transform: `scale(${styles.shapeScale})`,
+              transformOrigin: 'center center'
             }}
           >
             <div 
-              className="w-7 h-7 font-black text-base flex-shrink-0 border-2 flex items-center justify-center"
+              className="font-black flex-shrink-0 border-2 flex items-center justify-center"
               style={{ 
                 backgroundColor: palette.secondary,
-                borderColor: palette.text
+                borderColor: palette.text,
+                ...styles.badgeLg
               }}
             >
               {index + 1}
             </div>
-            <p className="text-base font-semibold leading-snug">{tip}</p>
+            <p className="font-semibold leading-snug" style={styles.tip}>{tip}</p>
           </div>
         ))}
       </div>
@@ -92,7 +92,7 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName }: LayoutPro
           </div>
           <div style={{ color: palette.background }}>
             <p className="text-xs font-bold opacity-80">APOTEKER</p>
-            <p className="text-sm font-black">{pharmacistName}</p>
+            <p className="font-black" style={styles.subtitle}>{pharmacistName}</p>
           </div>
         </div>
         <div 
