@@ -1,6 +1,7 @@
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Settings2 } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 export interface StyleSettings {
   titleSize: number;
@@ -8,6 +9,10 @@ export interface StyleSettings {
   tipSize: number;
   badgeSize: number;
   shapeScale: number;
+  headerFontSize: number;
+  headerShapeScale: number;
+  footerFontSize: number;
+  footerShapeScale: number;
 }
 
 export const defaultStyleSettings: StyleSettings = {
@@ -16,6 +21,10 @@ export const defaultStyleSettings: StyleSettings = {
   tipSize: 100,
   badgeSize: 100,
   shapeScale: 100,
+  headerFontSize: 100,
+  headerShapeScale: 100,
+  footerFontSize: 100,
+  footerShapeScale: 100,
 };
 
 interface StyleEditorProps {
@@ -44,8 +53,44 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
         </button>
       </div>
 
-      <div className="space-y-4">
-        {/* Title Size */}
+      {/* Header Section */}
+      <div className="space-y-3">
+        <Label className="text-xs font-medium text-primary">Header</Label>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Ukuran Font</Label>
+            <span className="text-xs font-medium">{settings.headerFontSize}%</span>
+          </div>
+          <Slider
+            value={[settings.headerFontSize]}
+            onValueChange={(v) => handleChange('headerFontSize', v)}
+            min={50}
+            max={150}
+            step={5}
+            className="w-full"
+          />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Skala Shape</Label>
+            <span className="text-xs font-medium">{settings.headerShapeScale}%</span>
+          </div>
+          <Slider
+            value={[settings.headerShapeScale]}
+            onValueChange={(v) => handleChange('headerShapeScale', v)}
+            min={50}
+            max={150}
+            step={5}
+            className="w-full"
+          />
+        </div>
+      </div>
+
+      <Separator className="my-2" />
+
+      {/* Content Section */}
+      <div className="space-y-3">
+        <Label className="text-xs font-medium text-primary">Konten</Label>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label className="text-xs text-muted-foreground">Ukuran Judul</Label>
@@ -61,7 +106,6 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
           />
         </div>
 
-        {/* Subtitle Size */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label className="text-xs text-muted-foreground">Ukuran Subjudul</Label>
@@ -77,7 +121,6 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
           />
         </div>
 
-        {/* Tip Size */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label className="text-xs text-muted-foreground">Ukuran Tips</Label>
@@ -93,7 +136,6 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
           />
         </div>
 
-        {/* Badge/Number Size */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label className="text-xs text-muted-foreground">Ukuran Badge</Label>
@@ -109,7 +151,6 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
           />
         </div>
 
-        {/* Shape Scale */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label className="text-xs text-muted-foreground">Skala Shape/Konten</Label>
@@ -120,6 +161,41 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
             onValueChange={(v) => handleChange('shapeScale', v)}
             min={70}
             max={130}
+            step={5}
+            className="w-full"
+          />
+        </div>
+      </div>
+
+      <Separator className="my-2" />
+
+      {/* Footer Section */}
+      <div className="space-y-3">
+        <Label className="text-xs font-medium text-primary">Footer</Label>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Ukuran Font</Label>
+            <span className="text-xs font-medium">{settings.footerFontSize}%</span>
+          </div>
+          <Slider
+            value={[settings.footerFontSize]}
+            onValueChange={(v) => handleChange('footerFontSize', v)}
+            min={50}
+            max={150}
+            step={5}
+            className="w-full"
+          />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Skala Shape</Label>
+            <span className="text-xs font-medium">{settings.footerShapeScale}%</span>
+          </div>
+          <Slider
+            value={[settings.footerShapeScale]}
+            onValueChange={(v) => handleChange('footerShapeScale', v)}
+            min={50}
+            max={150}
             step={5}
             className="w-full"
           />
