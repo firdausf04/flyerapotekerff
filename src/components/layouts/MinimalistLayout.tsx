@@ -1,8 +1,30 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const MinimalistLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const MinimalistLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
+  
+  const renderPharmacyLogo = () => {
+    if (!showPharmacyLogo) return null;
+    if (pharmacyLogo) {
+      return (
+        <img 
+          src={pharmacyLogo} 
+          alt="Logo Apotek" 
+          className="rounded-full object-cover"
+          style={{ ...styles.footerIcon }}
+        />
+      );
+    }
+    return (
+      <div 
+        className="rounded flex items-center justify-center"
+        style={{ backgroundColor: palette.primary, color: palette.background, ...styles.footerIcon }}
+      >
+        💊
+      </div>
+    );
+  };
   
   return (
     <div 
@@ -60,14 +82,17 @@ export const MinimalistLayout = ({ topic, palette, pharmacistName, headerLabel =
       </div>
 
       {/* Footer */}
-      <div className="mt-3 pt-2 border-t" style={{ borderColor: palette.accent, ...styles.footerShape }}>
-        <p style={{ opacity: 0.4, marginBottom: '0.125rem', ...styles.footerText }}>Informasi dari Apoteker</p>
-        <p 
-          className="font-semibold"
-          style={{ color: palette.primary, ...styles.footerTextLg }}
-        >
-          {pharmacistName}
-        </p>
+      <div className="mt-3 pt-2 border-t flex items-center gap-2" style={{ borderColor: palette.accent, ...styles.footerShape }}>
+        {renderPharmacyLogo()}
+        <div>
+          <p style={{ opacity: 0.4, marginBottom: '0.125rem', ...styles.footerText }}>Informasi dari Apoteker</p>
+          <p 
+            className="font-semibold"
+            style={{ color: palette.primary, ...styles.footerTextLg }}
+          >
+            {pharmacistName}
+          </p>
+        </div>
       </div>
     </div>
   );

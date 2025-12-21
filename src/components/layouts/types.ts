@@ -6,6 +6,8 @@ export interface LayoutProps {
   palette: Palette;
   pharmacistName: string;
   headerLabel?: string;
+  pharmacyLogo?: string | null;
+  showPharmacyLogo?: boolean;
   styleSettings?: StyleSettings;
   format?: OutputFormatType;
 }

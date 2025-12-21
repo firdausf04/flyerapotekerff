@@ -12,8 +12,23 @@ const addAlpha = (color: string, opacity: number) => {
   return color;
 };
 
-export const AbstractShapeLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const AbstractShapeLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
+  
+  const renderPharmacyLogo = () => {
+    if (!showPharmacyLogo) return null;
+    if (pharmacyLogo) {
+      return (
+        <img 
+          src={pharmacyLogo} 
+          alt="Logo Apotek" 
+          className="rounded-full object-cover"
+          style={{ ...styles.footerIcon }}
+        />
+      );
+    }
+    return null;
+  };
   
   return (
     <div 
@@ -62,7 +77,7 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName, headerLabe
               ...styles.headerText
             }}
           >
-            Tips Kesehatan
+            {headerLabel}
           </div>
         </div>
 
@@ -108,9 +123,12 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName, headerLabe
             className="p-3 rounded-xl flex items-center justify-between shadow-sm"
             style={{ backgroundColor: palette.accent }}
           >
-            <div>
-              <p style={{ textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.6, ...styles.footerText }}>Apoteker</p>
-              <p className="font-bold leading-none" style={styles.footerTextLg}>{pharmacistName}</p>
+            <div className="flex items-center gap-2">
+              {renderPharmacyLogo()}
+              <div>
+                <p style={{ textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+                <p className="font-bold leading-none" style={styles.footerTextLg}>{pharmacistName}</p>
+              </div>
             </div>
             <p style={{ opacity: 0.7, fontStyle: 'italic', ...styles.footerText }}>Konsultasikan dengan ahli ✨</p>
           </div>

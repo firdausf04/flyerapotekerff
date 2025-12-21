@@ -1,8 +1,30 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
+  
+  const renderPharmacyLogo = () => {
+    if (!showPharmacyLogo) return null;
+    if (pharmacyLogo) {
+      return (
+        <img 
+          src={pharmacyLogo} 
+          alt="Logo Apotek" 
+          className="rounded-full object-cover"
+          style={{ ...styles.footerIcon }}
+        />
+      );
+    }
+    return (
+      <div 
+        className="rounded-full flex items-center justify-center"
+        style={{ backgroundColor: `${palette.primary}20`, ...styles.footerIcon }}
+      >
+        💊
+      </div>
+    );
+  };
   
   // For portrait mode, stack vertically instead of side by side
   if (styles.isPortrait) {
@@ -65,12 +87,7 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel 
 
           <div className="mt-3 flex items-center justify-between" style={styles.footerShape}>
             <div className="flex items-center gap-2">
-              <div 
-                className="rounded-full flex items-center justify-center"
-                style={{ backgroundColor: `${palette.primary}20`, ...styles.footerIcon }}
-              >
-                💊
-              </div>
+              {renderPharmacyLogo()}
               <div>
                 <p style={{ opacity: 0.6, ...styles.footerText }}>Apoteker</p>
                 <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
@@ -107,12 +124,21 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel 
         </div>
 
         <div style={styles.footerShape}>
-          <div 
-            className="rounded-full mb-2 flex items-center justify-center"
-            style={{ backgroundColor: `${palette.background}20`, ...styles.footerIcon }}
-          >
-            💊
-          </div>
+          {showPharmacyLogo && pharmacyLogo ? (
+            <img 
+              src={pharmacyLogo} 
+              alt="Logo Apotek" 
+              className="rounded-full object-cover mb-2"
+              style={{ ...styles.footerIcon }}
+            />
+          ) : showPharmacyLogo ? (
+            <div 
+              className="rounded-full mb-2 flex items-center justify-center"
+              style={{ backgroundColor: `${palette.background}20`, ...styles.footerIcon }}
+            >
+              💊
+            </div>
+          ) : null}
           <p style={{ opacity: 0.6, ...styles.footerText }}>Apoteker</p>
           <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
         </div>
@@ -127,7 +153,7 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel 
           className="px-3 py-1 rounded-full text-xs font-semibold self-start mb-3"
           style={{ backgroundColor: palette.accent, color: palette.primary }}
         >
-          Tips Penting
+          {headerLabel}
         </div>
 
         <div className="flex-1 flex flex-col gap-2">
