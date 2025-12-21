@@ -15,11 +15,12 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, styleSetting
             backgroundColor: palette.primary, 
             color: palette.background,
             padding: '8% 6%',
-            paddingTop: '10%',
-          }}
-        >
+          paddingTop: '10%',
+          ...styles.headerShape
+        }}
+      >
           <div>
-            <div className="text-4xl mb-3">{topic.icon}</div>
+            <div style={styles.headerIcon}>{topic.icon}</div>
             <h1 className="font-bold leading-tight mb-2" style={styles.title}>
               {topic.title}
             </h1>
@@ -62,24 +63,24 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, styleSetting
             ))}
           </div>
 
-          <div className="mt-3 flex items-center justify-between">
+          <div className="mt-3 flex items-center justify-between" style={styles.footerShape}>
             <div className="flex items-center gap-2">
               <div 
-                className="w-9 h-9 rounded-full text-lg flex items-center justify-center"
-                style={{ backgroundColor: `${palette.primary}20` }}
+                className="rounded-full flex items-center justify-center"
+                style={{ backgroundColor: `${palette.primary}20`, ...styles.footerIcon }}
               >
                 💊
               </div>
               <div>
-                <p className="text-xs opacity-60">Apoteker</p>
-                <p className="font-bold" style={styles.subtitle}>{pharmacistName}</p>
+                <p style={{ opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+                <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
               </div>
             </div>
             <div 
               className="p-2 rounded-lg text-center"
               style={{ backgroundColor: palette.accent }}
             >
-              <p className="text-xs" style={{ color: palette.primary }}>
+              <p style={{ color: palette.primary, ...styles.footerText }}>
                 Konsultasikan ✨
               </p>
             </div>
@@ -95,25 +96,25 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, styleSetting
       {/* Left side */}
       <div 
         className="w-2/5 p-5 flex flex-col justify-between"
-        style={{ backgroundColor: palette.primary, color: palette.background }}
+        style={{ backgroundColor: palette.primary, color: palette.background, ...styles.headerShape }}
       >
         <div>
-          <div className="text-4xl mb-3">{topic.icon}</div>
+          <div style={styles.headerIcon}>{topic.icon}</div>
           <h1 className="font-bold leading-tight mb-2" style={styles.title}>
             {topic.title}
           </h1>
           <p className="opacity-80" style={styles.subtitle}>{topic.subtitle}</p>
         </div>
 
-        <div>
+        <div style={styles.footerShape}>
           <div 
-            className="w-11 h-11 rounded-full text-2xl mb-2 flex items-center justify-center"
-            style={{ backgroundColor: `${palette.background}20` }}
+            className="rounded-full mb-2 flex items-center justify-center"
+            style={{ backgroundColor: `${palette.background}20`, ...styles.footerIcon }}
           >
             💊
           </div>
-          <p className="text-xs opacity-60">Apoteker</p>
-          <p className="font-bold" style={styles.subtitle}>{pharmacistName}</p>
+          <p style={{ opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+          <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
         </div>
       </div>
 

@@ -37,13 +37,14 @@ export const GlassmorphismLayout = ({ topic, palette, pharmacistName, styleSetti
         }}
       >
         {/* Header */}
-        <div className="flex items-center gap-3 mb-4">
-          <span className={isPortrait ? "text-4xl" : "text-3xl"}>{topic.icon}</span>
+        <div className="flex items-center gap-3 mb-4" style={styles.headerShape}>
+          <span style={styles.headerIcon}>{topic.icon}</span>
           <div 
-            className="px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm"
+            className="px-3 py-1 rounded-full font-semibold backdrop-blur-sm"
             style={{ 
               backgroundColor: 'rgba(255,255,255,0.25)',
-              color: palette.text 
+              color: palette.text,
+              ...styles.headerText
             }}
           >
             💊 Info Kesehatan
@@ -93,18 +94,18 @@ export const GlassmorphismLayout = ({ topic, palette, pharmacistName, styleSetti
         {/* Footer */}
         <div 
           className="mt-4 pt-3 flex items-center justify-between border-t"
-          style={{ borderColor: 'rgba(255,255,255,0.2)' }}
+          style={{ borderColor: 'rgba(255,255,255,0.2)', ...styles.footerShape }}
         >
           <div className="flex items-center gap-2">
             <div 
-              className="w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm"
-              style={{ backgroundColor: 'rgba(255,255,255,0.3)' }}
+              className="rounded-full flex items-center justify-center backdrop-blur-sm"
+              style={{ backgroundColor: 'rgba(255,255,255,0.3)', ...styles.footerIcon }}
             >
               👨‍⚕️
             </div>
             <div>
-              <p className="text-xs opacity-70" style={{ color: palette.text }}>Apoteker</p>
-              <p className="text-sm font-semibold" style={{ color: palette.text }}>{pharmacistName}</p>
+              <p style={{ color: palette.text, opacity: 0.7, ...styles.footerText }}>Apoteker</p>
+              <p className="font-semibold" style={{ color: palette.text, ...styles.footerTextLg }}>{pharmacistName}</p>
             </div>
           </div>
         </div>

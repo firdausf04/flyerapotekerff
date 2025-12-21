@@ -18,12 +18,13 @@ export const ComicPopLayout = ({ topic, palette, pharmacistName, styleSettings =
       }}
     >
       {/* Comic header */}
-      <div className="flex items-start gap-3 mb-2">
+      <div className="flex items-start gap-3 mb-2" style={styles.headerShape}>
         <div 
-          className="w-14 h-14 rounded-full text-3xl border-3 flex-shrink-0 flex items-center justify-center"
+          className="rounded-full border-3 flex-shrink-0 flex items-center justify-center"
           style={{ 
             backgroundColor: palette.accent,
-            borderColor: palette.text
+            borderColor: palette.text,
+            ...styles.headerIcon
           }}
         >
           {topic.icon}
@@ -75,19 +76,20 @@ export const ComicPopLayout = ({ topic, palette, pharmacistName, styleSettings =
         className="mt-2 p-2 border-2 flex items-center justify-between"
         style={{ 
           backgroundColor: palette.primary,
-          borderColor: palette.text
+          borderColor: palette.text,
+          ...styles.footerShape
         }}
       >
         <div className="flex items-center gap-2">
-          <span className="text-xl">💊</span>
+          <span style={styles.footerIcon}>💊</span>
           <div>
-            <p className="text-xs opacity-80" style={{ color: palette.background }}>Apoteker</p>
-            <p className="font-black" style={{ color: palette.background, ...styles.subtitle }}>{pharmacistName}</p>
+            <p style={{ color: palette.background, opacity: 0.8, ...styles.footerText }}>Apoteker</p>
+            <p className="font-black" style={{ color: palette.background, ...styles.footerTextLg }}>{pharmacistName}</p>
           </div>
         </div>
         <div 
           className="px-2 py-1 rounded font-black"
-          style={{ backgroundColor: palette.secondary, color: palette.text, ...styles.subtitle }}
+          style={{ backgroundColor: palette.secondary, color: palette.text, ...styles.footerTextLg }}
         >
           POW!
         </div>

@@ -24,19 +24,19 @@ export const DuotoneLayout = ({ topic, palette, pharmacistName, styleSettings = 
         style={{ padding: isPortrait ? `${styles.safeAreaTop} 5% ${styles.safeAreaBottom} 5%` : '5%' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center justify-between mb-3" style={styles.headerShape}>
           <div 
-            className="px-3 py-1 rounded-full text-xs font-bold"
+            className="px-3 py-1 rounded-full font-bold"
             style={{ 
               backgroundColor: palette.background, 
-              color: palette.primary 
+              color: palette.primary,
+              ...styles.headerText
             }}
           >
             💊 Info Kesehatan
           </div>
           <span 
-            className={`${isPortrait ? 'text-5xl' : 'text-4xl'} drop-shadow-lg`}
-            style={{ filter: 'drop-shadow(2px 2px 0px rgba(0,0,0,0.2))' }}
+            style={{ filter: 'drop-shadow(2px 2px 0px rgba(0,0,0,0.2))', ...styles.headerIcon }}
           >
             {topic.icon}
           </span>
@@ -91,25 +91,26 @@ export const DuotoneLayout = ({ topic, palette, pharmacistName, styleSettings = 
         {/* Footer */}
         <div 
           className="mt-3 pt-3 flex items-center justify-between border-t"
-          style={{ borderColor: `${palette.background}30` }}
+          style={{ borderColor: `${palette.background}30`, ...styles.footerShape }}
         >
           <div className="flex items-center gap-2">
             <div 
-              className="w-9 h-9 rounded-full flex items-center justify-center text-lg"
-              style={{ backgroundColor: palette.background }}
+              className="rounded-full flex items-center justify-center"
+              style={{ backgroundColor: palette.background, ...styles.footerIcon }}
             >
               👨‍⚕️
             </div>
             <div>
-              <p className="text-xs opacity-70" style={{ color: palette.background }}>Apoteker</p>
-              <p className="text-sm font-bold" style={{ color: palette.background }}>{pharmacistName}</p>
+              <p style={{ color: palette.background, opacity: 0.7, ...styles.footerText }}>Apoteker</p>
+              <p className="font-bold" style={{ color: palette.background, ...styles.footerTextLg }}>{pharmacistName}</p>
             </div>
           </div>
           <div 
-            className="text-xs font-semibold px-2 py-1 rounded"
+            className="font-semibold px-2 py-1 rounded"
             style={{ 
               backgroundColor: `${palette.background}20`,
-              color: palette.background
+              color: palette.background,
+              ...styles.footerText
             }}
           >
             Konsultasikan

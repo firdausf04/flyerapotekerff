@@ -16,18 +16,18 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName, styleSettings
       }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center justify-between mb-3" style={styles.headerShape}>
         <div 
           className="px-3 py-1 rounded-full font-semibold inline-block"
           style={{ 
             backgroundColor: palette.primary, 
             color: palette.background,
-            fontSize: styles.tipSm.fontSize
+            ...styles.headerText
           }}
         >
           💊 Info Kesehatan
         </div>
-        <span className="text-2xl leading-none">{topic.icon}</span>
+        <span style={styles.headerIcon}>{topic.icon}</span>
       </div>
 
       {/* Main Title */}
@@ -68,7 +68,7 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName, styleSettings
       {/* Footer */}
       <div 
         className="mt-3 pt-2 border-t flex items-center justify-between"
-        style={{ borderColor: palette.accent }}
+        style={{ borderColor: palette.accent, ...styles.footerShape }}
       >
         <div className="flex items-center gap-2">
           <div 
@@ -76,17 +76,17 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName, styleSettings
             style={{ 
               backgroundColor: palette.secondary, 
               color: palette.background,
-              ...styles.badgeLg
+              ...styles.footerIcon
             }}
           >
             👨‍⚕️
           </div>
           <div>
-            <p className="text-xs opacity-60">Apoteker</p>
-            <p className="font-semibold" style={styles.subtitle}>{pharmacistName}</p>
+            <p style={{ opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+            <p className="font-semibold" style={styles.footerTextLg}>{pharmacistName}</p>
           </div>
         </div>
-        <p className="text-xs opacity-60">Konsultasikan dengan ahli</p>
+        <p style={{ opacity: 0.6, ...styles.footerText }}>Konsultasikan dengan ahli</p>
       </div>
     </div>
   );

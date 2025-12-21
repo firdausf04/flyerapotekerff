@@ -16,10 +16,10 @@ export const MinimalistLayout = ({ topic, palette, pharmacistName, styleSettings
       }}
     >
       {/* Header with Icon */}
-      <div className="flex items-center gap-3 mb-3">
+      <div className="flex items-center gap-3 mb-3" style={styles.headerShape}>
         <div 
-          className="w-14 h-14 rounded-full text-3xl flex items-center justify-center"
-          style={{ backgroundColor: palette.accent }}
+          className="rounded-full flex items-center justify-center"
+          style={{ backgroundColor: palette.accent, ...styles.headerIcon }}
         >
           {topic.icon}
         </div>
@@ -60,11 +60,11 @@ export const MinimalistLayout = ({ topic, palette, pharmacistName, styleSettings
       </div>
 
       {/* Footer */}
-      <div className="mt-3 pt-2 border-t" style={{ borderColor: palette.accent }}>
-        <p className="text-xs opacity-40 mb-0.5">Informasi dari Apoteker</p>
+      <div className="mt-3 pt-2 border-t" style={{ borderColor: palette.accent, ...styles.footerShape }}>
+        <p style={{ opacity: 0.4, marginBottom: '0.125rem', ...styles.footerText }}>Informasi dari Apoteker</p>
         <p 
           className="font-semibold"
-          style={{ color: palette.primary, ...styles.tip }}
+          style={{ color: palette.primary, ...styles.footerTextLg }}
         >
           {pharmacistName}
         </p>

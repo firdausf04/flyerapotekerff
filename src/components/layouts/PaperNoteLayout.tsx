@@ -31,19 +31,20 @@ export const PaperNoteLayout = ({ topic, palette, pharmacistName, styleSettings 
         />
 
         {/* Header stamp */}
-        <div className="flex items-start justify-between mb-2">
+        <div className="flex items-start justify-between mb-2" style={styles.headerShape}>
           <div 
             className="px-3 py-1 rounded border-2 border-dashed transform -rotate-2"
             style={{ borderColor: palette.primary, color: palette.primary }}
           >
-            <span className="text-xl mr-1">{topic.icon}</span>
-            <span className="font-bold" style={styles.subtitle}>CATATAN</span>
+            <span style={{ marginRight: '0.25rem', ...styles.headerIcon }}>{topic.icon}</span>
+            <span className="font-bold" style={styles.headerText}>CATATAN</span>
           </div>
           <div 
-            className="w-10 h-10 rounded-full text-lg border-2 flex items-center justify-center"
+            className="rounded-full border-2 flex items-center justify-center"
             style={{ 
               borderColor: palette.secondary, 
-              color: palette.secondary
+              color: palette.secondary,
+              ...styles.headerIcon
             }}
           >
             Rx
@@ -90,21 +91,21 @@ export const PaperNoteLayout = ({ topic, palette, pharmacistName, styleSettings 
         {/* Signature area */}
         <div 
           className="mt-3 pt-2 border-t-2 border-dashed"
-          style={{ borderColor: palette.accent }}
+          style={{ borderColor: palette.accent, ...styles.footerShape }}
         >
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-xs opacity-50">Dibuat oleh:</p>
+              <p style={{ opacity: 0.5, ...styles.footerText }}>Dibuat oleh:</p>
               <p 
                 className="font-bold italic"
-                style={{ fontFamily: 'cursive', color: palette.primary, ...styles.tip }}
+                style={{ fontFamily: 'cursive', color: palette.primary, ...styles.footerTextLg }}
               >
                 {pharmacistName}
               </p>
             </div>
             <div 
-              className="px-3 py-1 rounded text-xs font-bold"
-              style={{ backgroundColor: palette.secondary, color: palette.background }}
+              className="px-3 py-1 rounded font-bold"
+              style={{ backgroundColor: palette.secondary, color: palette.background, ...styles.footerText }}
             >
               💊 APOTEK
             </div>

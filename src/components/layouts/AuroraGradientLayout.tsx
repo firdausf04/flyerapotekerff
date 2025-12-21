@@ -28,16 +28,16 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName, styleSett
       {/* Content */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Header */}
-        <div className="flex items-center gap-3 mb-2">
+        <div className="flex items-center gap-3 mb-2" style={styles.headerShape}>
           <div 
-            className="w-12 h-12 rounded-xl text-2xl backdrop-blur-md flex items-center justify-center"
-            style={{ backgroundColor: `${palette.background}90` }}
+            className="rounded-xl backdrop-blur-md flex items-center justify-center"
+            style={{ backgroundColor: `${palette.background}90`, ...styles.headerIcon }}
           >
             {topic.icon}
           </div>
           <div 
             className="px-3 py-1 rounded-full font-semibold backdrop-blur-sm"
-            style={{ backgroundColor: `${palette.primary}20`, color: palette.primary, fontSize: styles.tipXs.fontSize }}
+            style={{ backgroundColor: `${palette.primary}20`, color: palette.primary, ...styles.headerText }}
           >
             ✨ Tips Kesehatan
           </div>
@@ -82,21 +82,21 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName, styleSett
         {/* Footer */}
         <div 
           className="mt-3 p-3 rounded-xl backdrop-blur-md flex items-center justify-between"
-          style={{ backgroundColor: `${palette.background}80` }}
+          style={{ backgroundColor: `${palette.background}80`, ...styles.footerShape }}
         >
           <div className="flex items-center gap-2">
             <div 
-              className="w-9 h-9 rounded-lg text-lg flex items-center justify-center"
-              style={{ background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary})` }}
+              className="rounded-lg flex items-center justify-center"
+              style={{ background: `linear-gradient(135deg, ${palette.primary}, ${palette.secondary})`, ...styles.footerIcon }}
             >
               💊
             </div>
             <div>
-              <p className="text-xs opacity-50">Apoteker Anda</p>
-              <p className="font-bold" style={styles.subtitle}>{pharmacistName}</p>
+              <p style={{ opacity: 0.5, ...styles.footerText }}>Apoteker Anda</p>
+              <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
             </div>
           </div>
-          <p className="text-xs opacity-60">Konsultasikan dengan ahli</p>
+          <p style={{ opacity: 0.6, ...styles.footerText }}>Konsultasikan dengan ahli</p>
         </div>
       </div>
     </div>
