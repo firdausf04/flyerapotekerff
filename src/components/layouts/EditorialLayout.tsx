@@ -35,10 +35,11 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings 
             Info Kesehatan
           </p>
           <h1 
-            className="text-3xl font-serif font-bold leading-tight mb-2"
+            className="font-serif font-bold leading-tight mb-2"
             style={{ 
               color: palette.primary,
-              fontFamily: 'Georgia, serif'
+              fontFamily: 'Georgia, serif',
+              ...styles.titleLg
             }}
           >
             {topic.title}
@@ -48,8 +49,8 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings 
             style={{ backgroundColor: palette.secondary }}
           />
           <p 
-            className="text-sm italic"
-            style={{ color: palette.text + 'CC' }}
+            className="italic"
+            style={{ color: palette.text + 'CC', ...styles.subtitle }}
           >
             {topic.subtitle}
           </p>
@@ -64,17 +65,18 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings 
               style={{ borderColor: palette.text + '15' }}
             >
               <span 
-                className="text-3xl font-serif font-bold leading-none"
+                className="font-serif font-bold leading-none"
                 style={{ 
                   color: palette.primary,
-                  fontFamily: 'Georgia, serif'
+                  fontFamily: 'Georgia, serif',
+                  ...styles.titleLg
                 }}
               >
                 {index + 1}
               </span>
               <p 
-                className="text-sm leading-snug flex-1"
-                style={{ color: palette.text }}
+                className="leading-snug flex-1"
+                style={{ color: palette.text, ...styles.tipSm }}
               >
                 {tip}
               </p>

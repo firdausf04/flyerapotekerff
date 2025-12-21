@@ -19,8 +19,8 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
             💊 INFO KESEHATAN
           </p>
           <h1 
-            className="text-xl font-bold leading-tight"
-            style={{ color: palette.background }}
+            className="font-bold leading-tight"
+            style={{ color: palette.background, ...styles.title }}
           >
             {topic.title}
           </h1>
@@ -39,7 +39,7 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
         className="px-4 py-2 rounded-xl"
         style={{ backgroundColor: palette.secondary + '20' }}
       >
-        <p className="text-sm text-center font-medium" style={{ color: palette.text }}>
+        <p className="text-center font-medium" style={{ color: palette.text, ...styles.subtitle }}>
           {topic.subtitle}
         </p>
       </div>
@@ -52,12 +52,12 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
           style={{ backgroundColor: palette.accent }}
         >
           <div 
-            className="w-7 h-7 rounded-lg text-sm font-bold flex items-center justify-center mb-2"
-            style={{ backgroundColor: palette.primary, color: palette.background }}
+            className="rounded-lg font-bold flex items-center justify-center mb-2"
+            style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badgeLg }}
           >
             1
           </div>
-          <p className="text-sm leading-snug flex-1" style={{ color: palette.text }}>
+          <p className="leading-snug flex-1" style={{ color: palette.text, ...styles.tipSm }}>
             {topic.tips[0]}
           </p>
         </div>
@@ -68,12 +68,12 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
           style={{ backgroundColor: palette.primary + '15' }}
         >
           <div 
-            className="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center mb-1"
-            style={{ backgroundColor: palette.primary, color: palette.background }}
+            className="rounded-lg font-bold flex items-center justify-center mb-1"
+            style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badge }}
           >
             2
           </div>
-          <p className="text-xs leading-snug" style={{ color: palette.text }}>
+          <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
             {topic.tips[1]}
           </p>
         </div>
@@ -84,12 +84,12 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
           style={{ backgroundColor: palette.secondary + '20' }}
         >
           <div 
-            className="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center mb-1"
-            style={{ backgroundColor: palette.secondary, color: palette.background }}
+            className="rounded-lg font-bold flex items-center justify-center mb-1"
+            style={{ backgroundColor: palette.secondary, color: palette.background, ...styles.badge }}
           >
             3
           </div>
-          <p className="text-xs leading-snug" style={{ color: palette.text }}>
+          <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
             {topic.tips[2]}
           </p>
         </div>
@@ -100,12 +100,12 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
           style={{ backgroundColor: palette.accent }}
         >
           <div 
-            className="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center mb-1"
-            style={{ backgroundColor: palette.primary, color: palette.background }}
+            className="rounded-lg font-bold flex items-center justify-center mb-1"
+            style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badge }}
           >
             4
           </div>
-          <p className="text-xs leading-snug" style={{ color: palette.text }}>
+          <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
             {topic.tips[3]}
           </p>
         </div>
@@ -115,12 +115,12 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
           style={{ backgroundColor: palette.primary + '10' }}
         >
           <div 
-            className="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center mb-1"
-            style={{ backgroundColor: palette.primary, color: palette.background }}
+            className="rounded-lg font-bold flex items-center justify-center mb-1"
+            style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badge }}
           >
             5
           </div>
-          <p className="text-xs leading-snug" style={{ color: palette.text }}>
+          <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
             {topic.tips[4]}
           </p>
         </div>

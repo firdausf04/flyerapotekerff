@@ -71,14 +71,14 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
           </span>
           <div>
             <h1 
-              className="text-xl font-mono font-bold leading-tight uppercase"
-              style={{ color: palette.primary }}
+              className="font-mono font-bold leading-tight uppercase"
+              style={{ color: palette.primary, ...styles.title }}
             >
               {topic.title}
             </h1>
             <p 
-              className="text-xs font-mono mt-1"
-              style={{ color: palette.secondary }}
+              className="font-mono mt-1"
+              style={{ color: palette.secondary, ...styles.tipXs }}
             >
               {topic.subtitle}
             </p>
@@ -99,8 +99,8 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
           >
             <div className="flex flex-col items-center">
               <span 
-                className="text-xs font-mono font-bold"
-                style={{ color: palette.secondary }}
+                className="font-mono font-bold"
+                style={{ color: palette.secondary, ...styles.tipXs }}
               >
                 [{String(index + 1).padStart(2, '0')}]
               </span>
@@ -110,8 +110,8 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
               />
             </div>
             <p 
-              className="text-sm font-mono leading-snug"
-              style={{ color: '#E2E8F0' }}
+              className="font-mono leading-snug"
+              style={{ color: '#E2E8F0', ...styles.tipSm }}
             >
               {tip}
             </p>

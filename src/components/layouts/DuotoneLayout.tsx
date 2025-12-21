@@ -39,14 +39,14 @@ export const DuotoneLayout = ({ topic, palette, pharmacistName, styleSettings = 
 
         {/* Title */}
         <h1 
-          className="text-3xl font-black mb-2 leading-tight uppercase tracking-tight"
-          style={{ color: palette.background }}
+          className="font-black mb-2 leading-tight uppercase tracking-tight"
+          style={{ color: palette.background, ...styles.titleLg }}
         >
           {topic.title}
         </h1>
         <p 
-          className="text-sm mb-4 font-medium"
-          style={{ color: palette.accent }}
+          className="mb-4 font-medium"
+          style={{ color: palette.accent, ...styles.subtitle }}
         >
           {topic.subtitle}
         </p>
@@ -64,17 +64,18 @@ export const DuotoneLayout = ({ topic, palette, pharmacistName, styleSettings = 
               }}
             >
               <div 
-                className="w-7 h-7 rounded-full text-sm font-black flex-shrink-0 flex items-center justify-center"
+                className="rounded-full font-black flex-shrink-0 flex items-center justify-center"
                 style={{ 
                   backgroundColor: palette.background, 
-                  color: palette.primary
+                  color: palette.primary,
+                  ...styles.badgeLg
                 }}
               >
                 {index + 1}
               </div>
               <p 
-                className="text-sm leading-snug font-medium"
-                style={{ color: palette.background }}
+                className="leading-snug font-medium"
+                style={{ color: palette.background, ...styles.tipSm }}
               >
                 {tip}
               </p>

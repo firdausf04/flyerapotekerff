@@ -31,7 +31,7 @@ export const ChatBubbleLayout = ({ topic, palette, pharmacistName, styleSettings
             className="max-w-[80%] p-3 rounded-2xl rounded-br-sm"
             style={{ backgroundColor: palette.primary, color: palette.background }}
           >
-            <p className="text-sm font-medium">{topic.title}?</p>
+            <p className="font-medium" style={styles.tipSm}>{topic.title}?</p>
           </div>
         </div>
 
@@ -41,7 +41,7 @@ export const ChatBubbleLayout = ({ topic, palette, pharmacistName, styleSettings
             className="max-w-[90%] p-3 rounded-2xl rounded-bl-sm"
             style={{ backgroundColor: palette.accent }}
           >
-            <p className="text-sm mb-2 font-medium" style={{ color: palette.primary }}>
+            <p className="mb-2 font-medium" style={{ color: palette.primary, ...styles.subtitle }}>
               {topic.subtitle}
             </p>
           </div>
@@ -55,12 +55,18 @@ export const ChatBubbleLayout = ({ topic, palette, pharmacistName, styleSettings
               style={{ backgroundColor: palette.accent }}
             >
               <span 
-                className="w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold"
-                style={{ backgroundColor: palette.primary, color: palette.background }}
+                className="rounded-full flex-shrink-0 flex items-center justify-center font-bold"
+                style={{ 
+                  backgroundColor: palette.primary, 
+                  color: palette.background,
+                  width: styles.badge.width,
+                  height: styles.badge.height,
+                  fontSize: styles.badge.fontSize
+                }}
               >
                 {index + 1}
               </span>
-              <p className="text-sm leading-snug" style={{ color: palette.text }}>
+              <p className="leading-snug" style={{ color: palette.text, ...styles.tipSm }}>
                 {tip}
               </p>
             </div>

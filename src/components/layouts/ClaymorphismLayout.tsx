@@ -42,12 +42,12 @@ export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettin
         style={clayStyle}
       >
         <h1 
-          className="text-2xl font-bold mb-1 leading-tight"
-          style={{ color: palette.primary }}
+          className="font-bold mb-1 leading-tight"
+          style={{ color: palette.primary, ...styles.title }}
         >
           {topic.title}
         </h1>
-        <p className="text-sm opacity-70" style={{ color: palette.text }}>
+        <p className="opacity-70" style={{ color: palette.text, ...styles.subtitle }}>
           {topic.subtitle}
         </p>
       </div>
@@ -64,16 +64,17 @@ export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettin
             }}
           >
             <div 
-              className="w-8 h-8 flex-shrink-0 flex items-center justify-center text-sm font-bold"
+              className="flex-shrink-0 flex items-center justify-center font-bold"
               style={{ 
                 ...buttonClayStyle, 
                 color: palette.background,
-                borderRadius: '12px'
+                borderRadius: '12px',
+                ...styles.badgeLg
               }}
             >
               {index + 1}
             </div>
-            <p className="text-sm leading-snug" style={{ color: palette.text }}>
+            <p className="leading-snug" style={{ color: palette.text, ...styles.tipSm }}>
               {tip}
             </p>
           </div>

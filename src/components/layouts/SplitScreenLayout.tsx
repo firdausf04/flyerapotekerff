@@ -12,10 +12,10 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, styleSetting
       >
         <div>
           <div className="text-4xl mb-3">{topic.icon}</div>
-          <h1 className="text-xl font-bold leading-tight mb-2">
+          <h1 className="font-bold leading-tight mb-2" style={styles.title}>
             {topic.title}
           </h1>
-          <p className="text-sm opacity-80">{topic.subtitle}</p>
+          <p className="opacity-80" style={styles.subtitle}>{topic.subtitle}</p>
         </div>
 
         <div>
@@ -26,7 +26,7 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, styleSetting
             💊
           </div>
           <p className="text-xs opacity-60">Apoteker</p>
-          <p className="text-sm font-bold">{pharmacistName}</p>
+          <p className="font-bold" style={styles.subtitle}>{pharmacistName}</p>
         </div>
       </div>
 
@@ -46,15 +46,16 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, styleSetting
           {topic.tips.map((tip, index) => (
             <div key={index} className="flex-1 flex gap-3">
               <div 
-                className="w-6 h-6 rounded-full text-sm font-bold flex-shrink-0 flex items-center justify-center"
+                className="rounded-full font-bold flex-shrink-0 flex items-center justify-center"
                 style={{ 
                   backgroundColor: palette.accent, 
-                  color: palette.primary
+                  color: palette.primary,
+                  ...styles.badge
                 }}
               >
                 {index + 1}
               </div>
-              <p className="text-base leading-snug">{tip}</p>
+              <p className="leading-snug" style={styles.tip}>{tip}</p>
             </div>
           ))}
         </div>
