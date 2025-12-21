@@ -1,20 +1,22 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
   const gridColor = palette.primary + '20';
   
   return (
     <div 
-      className="w-full h-full p-5 flex flex-col relative overflow-hidden"
+      className="w-full h-full flex flex-col relative overflow-hidden"
       style={{ 
         backgroundColor: '#0A1628',
         backgroundImage: `
           linear-gradient(${gridColor} 1px, transparent 1px),
           linear-gradient(90deg, ${gridColor} 1px, transparent 1px)
         `,
-        backgroundSize: '20px 20px'
+        backgroundSize: '20px 20px',
+        padding: isPortrait ? `${styles.safeAreaTop} 5% ${styles.safeAreaBottom} 5%` : '5%',
       }}
     >
       {/* Corner decorations */}
@@ -64,7 +66,7 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
       >
         <div className="flex items-start gap-3">
           <span 
-            className="text-4xl p-2 border"
+            className={`${isPortrait ? 'text-5xl' : 'text-4xl'} p-2 border`}
             style={{ borderColor: palette.primary + '60' }}
           >
             {topic.icon}
@@ -87,7 +89,7 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
       </div>
 
       {/* Tips as technical specs */}
-      <div className="flex-1 flex flex-col gap-2 relative z-10">
+      <div className={`flex-1 flex flex-col ${isPortrait ? 'gap-3' : 'gap-2'} relative z-10`}>
         {topic.tips.map((tip, index) => (
           <div 
             key={index}

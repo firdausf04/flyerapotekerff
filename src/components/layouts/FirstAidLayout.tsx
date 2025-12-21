@@ -1,12 +1,18 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
+  
   return (
     <div 
-      className="w-full h-full p-4 flex flex-col"
-      style={{ backgroundColor: palette.background, color: palette.text }}
+      className="w-full h-full flex flex-col"
+      style={{ 
+        backgroundColor: palette.background, 
+        color: palette.text,
+        padding: isPortrait ? `${styles.safeAreaTop} 4% ${styles.safeAreaBottom} 4%` : '4%',
+      }}
     >
       {/* First Aid Kit Visual - Compact */}
       <div className="relative mb-3">
@@ -24,15 +30,15 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
           {/* Cross symbol */}
           <div className="flex items-center justify-center py-1">
             <div 
-              className="w-12 h-12 rounded-lg relative"
+              className={`${isPortrait ? 'w-16 h-16' : 'w-12 h-12'} rounded-lg relative`}
               style={{ backgroundColor: palette.background }}
             >
               <div 
                 className="absolute rounded"
                 style={{ 
                   backgroundColor: palette.primary,
-                  width: '32px',
-                  height: '12px',
+                  width: isPortrait ? '40px' : '32px',
+                  height: isPortrait ? '14px' : '12px',
                   top: '50%',
                   left: '50%',
                   transform: 'translate(-50%, -50%)'
@@ -42,8 +48,8 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
                 className="absolute rounded"
                 style={{ 
                   backgroundColor: palette.primary,
-                  width: '12px',
-                  height: '32px',
+                  width: isPortrait ? '14px' : '12px',
+                  height: isPortrait ? '40px' : '32px',
                   top: '50%',
                   left: '50%',
                   transform: 'translate(-50%, -50%)'
@@ -53,7 +59,7 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
           </div>
 
           {/* Icon */}
-          <div className="absolute top-2 right-3 text-xl">{topic.icon}</div>
+          <div className={`absolute top-2 right-3 ${isPortrait ? 'text-2xl' : 'text-xl'}`}>{topic.icon}</div>
         </div>
 
         {/* Kit label */}
@@ -72,7 +78,7 @@ export const FirstAidLayout = ({ topic, palette, pharmacistName, styleSettings =
       </div>
 
       {/* Medical items / Tips */}
-      <div className="flex-1 flex flex-col gap-2">
+      <div className={`flex-1 flex flex-col ${isPortrait ? 'gap-3' : 'gap-2'}`}>
         {topic.tips.map((tip, index) => (
           <div 
             key={index}

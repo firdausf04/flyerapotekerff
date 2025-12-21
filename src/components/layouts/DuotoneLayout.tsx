@@ -1,8 +1,10 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const DuotoneLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const DuotoneLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
+  
   return (
     <div 
       className="w-full h-full flex flex-col relative overflow-hidden"
@@ -17,7 +19,10 @@ export const DuotoneLayout = ({ topic, palette, pharmacistName, styleSettings = 
       />
 
       {/* Content */}
-      <div className="relative z-10 flex-1 flex flex-col p-5">
+      <div 
+        className="relative z-10 flex-1 flex flex-col"
+        style={{ padding: isPortrait ? `${styles.safeAreaTop} 5% ${styles.safeAreaBottom} 5%` : '5%' }}
+      >
         {/* Header */}
         <div className="flex items-center justify-between mb-3">
           <div 
@@ -30,7 +35,7 @@ export const DuotoneLayout = ({ topic, palette, pharmacistName, styleSettings = 
             💊 Info Kesehatan
           </div>
           <span 
-            className="text-4xl drop-shadow-lg"
+            className={`${isPortrait ? 'text-5xl' : 'text-4xl'} drop-shadow-lg`}
             style={{ filter: 'drop-shadow(2px 2px 0px rgba(0,0,0,0.2))' }}
           >
             {topic.icon}
@@ -52,7 +57,7 @@ export const DuotoneLayout = ({ topic, palette, pharmacistName, styleSettings = 
         </p>
 
         {/* Tips */}
-        <div className="flex-1 flex flex-col gap-2">
+        <div className={`flex-1 flex flex-col ${isPortrait ? 'gap-3' : 'gap-2'}`}>
           {topic.tips.map((tip, index) => (
             <div 
               key={index}
