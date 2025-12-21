@@ -41,8 +41,7 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName, styleSettings
             className="flex-1 p-3 rounded-xl flex items-start gap-3"
             style={{ 
               backgroundColor: palette.accent,
-              transform: `scale(${styles.shapeScale})`,
-              transformOrigin: 'center center'
+              padding: `${12 * styles.shapeScale}px`
             }}
           >
             <div 
