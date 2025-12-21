@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ModernGridLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const ModernGridLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   return (
@@ -25,7 +25,7 @@ export const ModernGridLayout = ({ topic, palette, pharmacistName, styleSettings
             ...styles.headerText
           }}
         >
-          💊 Info Kesehatan
+          💊 {headerLabel}
         </div>
         <span style={styles.headerIcon}>{topic.icon}</span>
       </div>

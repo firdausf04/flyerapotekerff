@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   const gridColor = palette.primary + '20';
@@ -55,7 +55,7 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, styleSe
           className="px-3 py-1 border font-mono"
           style={{ borderColor: palette.primary, color: palette.primary, ...styles.headerText }}
         >
-          💊 PROTOCOL
+          💊 {headerLabel.toUpperCase()}
         </div>
       </div>
 

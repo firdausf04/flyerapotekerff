@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const PaperNoteLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const PaperNoteLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   return (
@@ -37,7 +37,7 @@ export const PaperNoteLayout = ({ topic, palette, pharmacistName, styleSettings 
             style={{ borderColor: palette.primary, color: palette.primary }}
           >
             <span style={{ marginRight: '0.25rem', ...styles.headerIcon }}>{topic.icon}</span>
-            <span className="font-bold" style={styles.headerText}>CATATAN</span>
+            <span className="font-bold" style={styles.headerText}>{headerLabel.toUpperCase()}</span>
           </div>
           <div 
             className="rounded-full border-2 flex items-center justify-center"
