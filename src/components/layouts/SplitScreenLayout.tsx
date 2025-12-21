@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const SplitScreenLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   // For portrait mode, stack vertically instead of side by side
@@ -42,7 +42,7 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, styleSetting
             className="px-3 py-1 rounded-full text-xs font-semibold self-start mb-3"
             style={{ backgroundColor: palette.accent, color: palette.primary }}
           >
-            Tips Penting
+            {headerLabel}
           </div>
 
           <div className="flex-1 flex flex-col gap-2">

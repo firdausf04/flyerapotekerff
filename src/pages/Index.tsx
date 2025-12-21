@@ -22,10 +22,18 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Download, Shuffle, Sparkles, Eye, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { toPng } from 'html-to-image';
+
+const headerLabelOptions = [
+  'Info Kesehatan',
+  'Edukasi Kesehatan', 
+  'Promosi Kesehatan',
+  'Tips Kesehatan'
+];
 
 const Index = () => {
   const [selectedLayout, setSelectedLayout] = useState<LayoutType>('modern-grid');
@@ -33,6 +41,7 @@ const Index = () => {
   const [selectedPalette, setSelectedPalette] = useState<PaletteType>('original-pharmacy');
   const [selectedFormat, setSelectedFormat] = useState<OutputFormatType>('instagram-feed');
   const [pharmacistName, setPharmacistName] = useState('Apt. Nama Anda');
+  const [headerLabel, setHeaderLabel] = useState('Info Kesehatan');
   const [styleSettings, setStyleSettings] = useState<StyleSettings>(defaultStyleSettings);
   const previewRef = useRef<HTMLDivElement>(null);
 
@@ -237,6 +246,25 @@ const Index = () => {
               />
             </div>
 
+            {/* Header Label Selector */}
+            <div className="p-4 rounded-xl border border-border bg-card shadow-card">
+              <Label className="text-sm font-semibold mb-2 block">
+                Label Header
+              </Label>
+              <Select value={headerLabel} onValueChange={setHeaderLabel}>
+                <SelectTrigger className="bg-background">
+                  <SelectValue placeholder="Pilih label header" />
+                </SelectTrigger>
+                <SelectContent>
+                  {headerLabelOptions.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {option}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
             {/* Format Selector */}
             <div className="p-4 rounded-xl border border-border bg-card shadow-card">
               <FormatSelector 
@@ -313,6 +341,7 @@ const Index = () => {
                   topic={currentTopic}
                   palette={currentPalette}
                   pharmacistName={pharmacistName}
+                  headerLabel={headerLabel}
                   styleSettings={styleSettings}
                   format={selectedFormat}
                 />

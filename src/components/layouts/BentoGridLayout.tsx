@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const BentoGridLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -20,8 +20,8 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
           className="flex-[2] p-4 rounded-2xl flex flex-col justify-center"
           style={{ backgroundColor: palette.primary }}
         >
-          <p className="font-semibold mb-1" style={{ color: palette.accent, ...styles.headerText }}>
-            💊 INFO KESEHATAN
+          <p className="font-semibold mb-1 uppercase" style={{ color: palette.accent, ...styles.headerText }}>
+            💊 {headerLabel}
           </p>
           <h1 
             className="font-bold leading-tight"

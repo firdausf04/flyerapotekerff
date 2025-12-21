@@ -5,6 +5,7 @@ export interface LayoutProps {
   topic: Topic;
   palette: Palette;
   pharmacistName: string;
+  headerLabel?: string;
   styleSettings?: StyleSettings;
   format?: OutputFormatType;
 }

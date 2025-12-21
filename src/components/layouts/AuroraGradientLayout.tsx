@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const AuroraGradientLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const AuroraGradientLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   return (
@@ -39,7 +39,7 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName, styleSett
             className="px-3 py-1 rounded-full font-semibold backdrop-blur-sm"
             style={{ backgroundColor: `${palette.primary}20`, color: palette.primary, ...styles.headerText }}
           >
-            ✨ Tips Kesehatan
+            ✨ {headerLabel}
           </div>
         </div>
 

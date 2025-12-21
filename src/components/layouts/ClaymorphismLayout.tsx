@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const ClaymorphismLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -31,7 +31,7 @@ export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettin
           className="px-4 py-2 font-bold"
           style={{ ...buttonClayStyle, color: palette.background, ...styles.headerText }}
         >
-          💊 Info Kesehatan
+          💊 {headerLabel}
         </div>
         <div 
           className="flex items-center justify-center"

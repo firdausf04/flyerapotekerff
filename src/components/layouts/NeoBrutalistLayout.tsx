@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   return (
@@ -31,7 +31,7 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, styleSettin
             className="font-black px-2 py-0.5"
             style={{ backgroundColor: palette.secondary, color: palette.text, ...styles.headerText }}
           >
-            ⚠️ PENTING
+            ⚠️ {headerLabel}
           </span>
         </div>
         <h1 
