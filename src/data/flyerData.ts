@@ -76,7 +76,12 @@ export type PaletteType =
   | 'ocean-breeze' 
   | 'retro-vibe' 
   | 'sunset' 
-  | 'mint-leaf';
+  | 'mint-leaf'
+  | 'emerald-gold'
+  | 'aqua-marine'
+  | 'slate-teal'
+  | 'royal-purple'
+  | 'sky-cream';
 
 export interface Layout {
   id: LayoutType;
@@ -717,6 +722,11 @@ export const palettes: Palette[] = [
   { id: 'retro-vibe', name: 'Retro Vibe', primary: '#14B8A6', secondary: '#F59E0B', accent: '#CCFBF1', background: '#FFFBEB', text: '#134E4A' },
   { id: 'sunset', name: 'Sunset', primary: '#EA580C', secondary: '#FDBA74', accent: '#FFEDD5', background: '#FFF7ED', text: '#7C2D12' },
   { id: 'mint-leaf', name: 'Mint Leaf', primary: '#10B981', secondary: '#6EE7B7', accent: '#D1FAE5', background: '#ECFDF5', text: '#065F46' },
+  { id: 'emerald-gold', name: 'Emerald Gold', primary: '#1F6F50', secondary: '#2E8B57', accent: '#F4C430', background: '#F4EAD5', text: '#1B1B1B' },
+  { id: 'aqua-marine', name: 'Aqua Marine', primary: '#289FB7', secondary: '#6ECBD3', accent: '#9FE7E7', background: '#E8FBFF', text: '#0F1A1B' },
+  { id: 'slate-teal', name: 'Slate Teal', primary: '#2F404F', secondary: '#3894A1', accent: '#C7DAD3', background: '#F0F1EE', text: '#2F404F' },
+  { id: 'royal-purple', name: 'Royal Purple', primary: '#102B53', secondary: '#4E7AB1', accent: '#CEB5D4', background: '#7D9FC0', text: '#102B53' },
+  { id: 'sky-cream', name: 'Sky Cream', primary: '#3E88B0', secondary: '#6DA5CA', accent: '#ECDCB7', background: '#F4F2ED', text: '#3E88B0' },
 ];
 
 export const getRandomTopic = (): Topic => {
