@@ -1,30 +1,35 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ChatBubbleLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const ChatBubbleLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
+  
   return (
     <div 
-      className="w-full h-full p-4 flex flex-col"
-      style={{ backgroundColor: palette.background }}
+      className="w-full h-full flex flex-col"
+      style={{ 
+        backgroundColor: palette.background,
+        padding: isPortrait ? `${styles.safeAreaTop} 4% ${styles.safeAreaBottom} 4%` : '4%',
+      }}
     >
       {/* Chat header */}
       <div 
         className="flex items-center gap-3 p-3 rounded-xl mb-3"
         style={{ backgroundColor: palette.primary }}
       >
-        <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
+        <div className={`${isPortrait ? 'w-12 h-12 text-2xl' : 'w-10 h-10 text-xl'} rounded-full bg-white/20 flex items-center justify-center`}>
           👨‍⚕️
         </div>
         <div className="flex-1">
           <p className="text-sm font-bold" style={{ color: palette.background }}>{pharmacistName}</p>
           <p className="text-xs opacity-80" style={{ color: palette.background }}>Apoteker • Online</p>
         </div>
-        <span className="text-2xl">{topic.icon}</span>
+        <span className={isPortrait ? "text-3xl" : "text-2xl"}>{topic.icon}</span>
       </div>
 
       {/* Chat messages */}
-      <div className="flex-1 flex flex-col gap-2 overflow-hidden">
+      <div className={`flex-1 flex flex-col ${isPortrait ? 'gap-3' : 'gap-2'} overflow-hidden`}>
         {/* User question bubble */}
         <div className="flex justify-end">
           <div 

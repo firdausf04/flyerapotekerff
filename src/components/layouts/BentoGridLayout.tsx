@@ -1,15 +1,20 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
+  
   return (
     <div 
-      className="w-full h-full p-4 flex flex-col gap-3"
-      style={{ backgroundColor: palette.background }}
+      className="w-full h-full flex flex-col gap-3"
+      style={{ 
+        backgroundColor: palette.background,
+        padding: isPortrait ? `${styles.safeAreaTop} 4% ${styles.safeAreaBottom} 4%` : '4%',
+      }}
     >
       {/* Top row: Title + Icon */}
-      <div className="flex gap-3" style={{ height: '25%' }}>
+      <div className="flex gap-3" style={{ height: isPortrait ? '18%' : '25%' }}>
         {/* Title box */}
         <div 
           className="flex-[2] p-4 rounded-2xl flex flex-col justify-center"
@@ -30,7 +35,7 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
           className="flex-1 rounded-2xl flex items-center justify-center"
           style={{ backgroundColor: palette.accent }}
         >
-          <span className="text-5xl">{topic.icon}</span>
+          <span className={isPortrait ? "text-6xl" : "text-5xl"}>{topic.icon}</span>
         </div>
       </div>
 
@@ -45,85 +50,109 @@ export const BentoGridLayout = ({ topic, palette, pharmacistName, styleSettings 
       </div>
 
       {/* Tips grid - asymmetric bento style */}
-      <div className="flex-1 grid grid-cols-2 gap-3">
-        {/* Large tip 1 */}
-        <div 
-          className="row-span-2 p-3 rounded-2xl flex flex-col"
-          style={{ backgroundColor: palette.accent }}
-        >
-          <div 
-            className="rounded-lg font-bold flex items-center justify-center mb-2"
-            style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badgeLg }}
-          >
-            1
-          </div>
-          <p className="leading-snug flex-1" style={{ color: palette.text, ...styles.tipSm }}>
-            {topic.tips[0]}
-          </p>
-        </div>
+      <div className={`flex-1 grid ${isPortrait ? 'grid-cols-1' : 'grid-cols-2'} gap-3`}>
+        {isPortrait ? (
+          // Portrait: vertical stack
+          topic.tips.map((tip, index) => (
+            <div 
+              key={index}
+              className="flex-1 p-3 rounded-2xl flex items-start gap-3"
+              style={{ backgroundColor: index % 2 === 0 ? palette.accent : palette.primary + '15' }}
+            >
+              <div 
+                className="rounded-lg font-bold flex items-center justify-center"
+                style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badgeLg }}
+              >
+                {index + 1}
+              </div>
+              <p className="leading-snug flex-1" style={{ color: palette.text, ...styles.tipSm }}>
+                {tip}
+              </p>
+            </div>
+          ))
+        ) : (
+          // Square: bento grid
+          <>
+            {/* Large tip 1 */}
+            <div 
+              className="row-span-2 p-3 rounded-2xl flex flex-col"
+              style={{ backgroundColor: palette.accent }}
+            >
+              <div 
+                className="rounded-lg font-bold flex items-center justify-center mb-2"
+                style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badgeLg }}
+              >
+                1
+              </div>
+              <p className="leading-snug flex-1" style={{ color: palette.text, ...styles.tipSm }}>
+                {topic.tips[0]}
+              </p>
+            </div>
 
-        {/* Small tip 2 */}
-        <div 
-          className="p-3 rounded-2xl flex flex-col"
-          style={{ backgroundColor: palette.primary + '15' }}
-        >
-          <div 
-            className="rounded-lg font-bold flex items-center justify-center mb-1"
-            style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badge }}
-          >
-            2
-          </div>
-          <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
-            {topic.tips[1]}
-          </p>
-        </div>
+            {/* Small tip 2 */}
+            <div 
+              className="p-3 rounded-2xl flex flex-col"
+              style={{ backgroundColor: palette.primary + '15' }}
+            >
+              <div 
+                className="rounded-lg font-bold flex items-center justify-center mb-1"
+                style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badge }}
+              >
+                2
+              </div>
+              <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
+                {topic.tips[1]}
+              </p>
+            </div>
 
-        {/* Small tip 3 */}
-        <div 
-          className="p-3 rounded-2xl flex flex-col"
-          style={{ backgroundColor: palette.secondary + '20' }}
-        >
-          <div 
-            className="rounded-lg font-bold flex items-center justify-center mb-1"
-            style={{ backgroundColor: palette.secondary, color: palette.background, ...styles.badge }}
-          >
-            3
-          </div>
-          <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
-            {topic.tips[2]}
-          </p>
-        </div>
+            {/* Small tip 3 */}
+            <div 
+              className="p-3 rounded-2xl flex flex-col"
+              style={{ backgroundColor: palette.secondary + '20' }}
+            >
+              <div 
+                className="rounded-lg font-bold flex items-center justify-center mb-1"
+                style={{ backgroundColor: palette.secondary, color: palette.background, ...styles.badge }}
+              >
+                3
+              </div>
+              <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
+                {topic.tips[2]}
+              </p>
+            </div>
 
-        {/* Tips 4 & 5 row */}
-        <div 
-          className="p-3 rounded-2xl flex flex-col"
-          style={{ backgroundColor: palette.accent }}
-        >
-          <div 
-            className="rounded-lg font-bold flex items-center justify-center mb-1"
-            style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badge }}
-          >
-            4
-          </div>
-          <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
-            {topic.tips[3]}
-          </p>
-        </div>
+            {/* Tips 4 & 5 row */}
+            <div 
+              className="p-3 rounded-2xl flex flex-col"
+              style={{ backgroundColor: palette.accent }}
+            >
+              <div 
+                className="rounded-lg font-bold flex items-center justify-center mb-1"
+                style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badge }}
+              >
+                4
+              </div>
+              <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
+                {topic.tips[3]}
+              </p>
+            </div>
 
-        <div 
-          className="p-3 rounded-2xl flex flex-col"
-          style={{ backgroundColor: palette.primary + '10' }}
-        >
-          <div 
-            className="rounded-lg font-bold flex items-center justify-center mb-1"
-            style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badge }}
-          >
-            5
-          </div>
-          <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
-            {topic.tips[4]}
-          </p>
-        </div>
+            <div 
+              className="p-3 rounded-2xl flex flex-col"
+              style={{ backgroundColor: palette.primary + '10' }}
+            >
+              <div 
+                className="rounded-lg font-bold flex items-center justify-center mb-1"
+                style={{ backgroundColor: palette.primary, color: palette.background, ...styles.badge }}
+              >
+                5
+              </div>
+              <p className="leading-snug" style={{ color: palette.text, ...styles.tipXs }}>
+                {topic.tips[4]}
+              </p>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Footer */}

@@ -1,8 +1,10 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
+  
   return (
     <div 
       className="w-full h-full flex flex-col relative"
@@ -11,7 +13,10 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings 
       {/* Top bar */}
       <div 
         className="flex items-center justify-between px-5 py-2 border-b"
-        style={{ borderColor: palette.text + '20' }}
+        style={{ 
+          borderColor: palette.text + '20',
+          marginTop: isPortrait ? styles.safeAreaTop : '0',
+        }}
       >
         <span className="text-xs font-light tracking-[0.3em] uppercase" style={{ color: palette.text }}>
           HEALTH JOURNAL
@@ -20,10 +25,13 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings 
       </div>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col p-5">
+      <div 
+        className="flex-1 flex flex-col px-5 py-4"
+        style={{ paddingBottom: isPortrait ? styles.safeAreaBottom : '1rem' }}
+      >
         {/* Feature icon */}
         <div className="flex justify-center mb-3">
-          <span className="text-5xl">{topic.icon}</span>
+          <span className={isPortrait ? "text-6xl" : "text-5xl"}>{topic.icon}</span>
         </div>
 
         {/* Headline */}
@@ -57,7 +65,7 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, styleSettings 
         </div>
 
         {/* Tips as columns */}
-        <div className="flex-1 flex flex-col gap-2">
+        <div className={`flex-1 flex flex-col ${isPortrait ? 'gap-3' : 'gap-2'}`}>
           {topic.tips.map((tip, index) => (
             <div 
               key={index}

@@ -1,13 +1,16 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const GlassmorphismLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const GlassmorphismLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
+  
   return (
     <div 
-      className="w-full h-full p-5 flex flex-col relative overflow-hidden"
+      className="w-full h-full flex flex-col relative overflow-hidden"
       style={{ 
         background: `linear-gradient(135deg, ${palette.primary}40, ${palette.secondary}60, ${palette.accent})`,
+        padding: isPortrait ? `${styles.safeAreaTop} 5% ${styles.safeAreaBottom} 5%` : '5%',
       }}
     >
       {/* Floating circles for glass effect */}
@@ -35,7 +38,7 @@ export const GlassmorphismLayout = ({ topic, palette, pharmacistName, styleSetti
       >
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
-          <span className="text-3xl">{topic.icon}</span>
+          <span className={isPortrait ? "text-4xl" : "text-3xl"}>{topic.icon}</span>
           <div 
             className="px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm"
             style={{ 
@@ -62,7 +65,7 @@ export const GlassmorphismLayout = ({ topic, palette, pharmacistName, styleSetti
         </p>
 
         {/* Tips */}
-        <div className="flex-1 flex flex-col gap-2">
+        <div className={`flex-1 flex flex-col ${isPortrait ? 'gap-3' : 'gap-2'}`}>
           {topic.tips.map((tip, index) => (
             <div 
               key={index}

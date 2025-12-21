@@ -1,8 +1,10 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings }: LayoutProps) => {
-  const styles = getLayoutStyles(styleSettings);
+export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+  const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
+  
   const clayStyle = {
     borderRadius: '24px',
     background: palette.accent,
@@ -17,8 +19,11 @@ export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettin
 
   return (
     <div 
-      className="w-full h-full p-5 flex flex-col"
-      style={{ backgroundColor: palette.background }}
+      className="w-full h-full flex flex-col"
+      style={{ 
+        backgroundColor: palette.background,
+        padding: isPortrait ? `${styles.safeAreaTop} 5% ${styles.safeAreaBottom} 5%` : '5%',
+      }}
     >
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
@@ -29,7 +34,7 @@ export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettin
           💊 Info Kesehatan
         </div>
         <div 
-          className="w-14 h-14 flex items-center justify-center text-3xl"
+          className={`${isPortrait ? 'w-16 h-16 text-4xl' : 'w-14 h-14 text-3xl'} flex items-center justify-center`}
           style={clayStyle}
         >
           {topic.icon}
@@ -53,7 +58,7 @@ export const ClaymorphismLayout = ({ topic, palette, pharmacistName, styleSettin
       </div>
 
       {/* Tips */}
-      <div className="flex-1 flex flex-col gap-3">
+      <div className={`flex-1 flex flex-col ${isPortrait ? 'gap-4' : 'gap-3'}`}>
         {topic.tips.map((tip, index) => (
           <div 
             key={index}
