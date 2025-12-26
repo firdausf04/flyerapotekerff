@@ -6,6 +6,7 @@ import { FormatSelector } from '@/components/FormatSelector';
 import { FlyerPreview } from '@/components/FlyerPreview';
 import { ContentEditor } from '@/components/ContentEditor';
 import { CaptionGenerator } from '@/components/CaptionGenerator';
+import { ImageGenerator } from '@/components/ImageGenerator';
 import { StyleEditor, StyleSettings, defaultStyleSettings } from '@/components/StyleEditor';
 import { 
   LayoutType, 
@@ -418,6 +419,11 @@ const Index = () => {
             {/* Caption Generator */}
             <div className="p-4 rounded-xl border border-border bg-card shadow-card">
               <CaptionGenerator topic={currentTopic} />
+            </div>
+
+            {/* Image Generator */}
+            <div className="p-4 rounded-xl border border-border bg-card shadow-card">
+              <ImageGenerator topic={currentTopic} />
             </div>
           </aside>
 
