@@ -63,7 +63,8 @@ export type LayoutType =
   | 'qa-card'
   | 'comparison-card'
   | 'corporate-clean'
-  | 'gradient-mesh';
+  | 'gradient-mesh'
+  | 'consultation-split';
 
 export type TopicType = 
   | 'random' 
@@ -182,6 +183,7 @@ export const layouts: Layout[] = [
   { id: 'comparison-card', name: 'Comparison Card', description: 'Tabel perbandingan literasi obat' },
   { id: 'corporate-clean', name: 'Corporate Clean', description: 'Warna biru/abu formal institusional' },
   { id: 'gradient-mesh', name: 'Gradient Mesh', description: 'Gradasi kompleks modern premium' },
+  { id: 'consultation-split', name: 'Consultation Split', description: 'Dua kolom konsultasi apoteker profesional' },
 ];
 
 export const topics: Topic[] = [

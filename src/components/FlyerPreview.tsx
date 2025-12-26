@@ -26,6 +26,7 @@ import { QACardLayout } from './layouts/QACardLayout';
 import { ComparisonCardLayout } from './layouts/ComparisonCardLayout';
 import { CorporateCleanLayout } from './layouts/CorporateCleanLayout';
 import { GradientMeshLayout } from './layouts/GradientMeshLayout';
+import { ConsultationSplitLayout } from './layouts/ConsultationSplitLayout';
 
 interface FlyerPreviewProps {
   layout: LayoutType;
@@ -83,6 +84,7 @@ export const FlyerPreview = ({
     'comparison-card': <ComparisonCardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
     'corporate-clean': <CorporateCleanLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
     'gradient-mesh': <GradientMeshLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'consultation-split': <ConsultationSplitLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
   };
   return (
     <div 
