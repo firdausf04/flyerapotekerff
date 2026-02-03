@@ -160,6 +160,11 @@ const Index = () => {
       height,
       pixelRatio: scaleFactor,
       cacheBust: true,
+      skipFonts: true, // Skip font embedding to avoid font-related errors
+      style: {
+        // Ensure fonts are applied inline
+        fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      },
     });
 
     return dataUrl;
