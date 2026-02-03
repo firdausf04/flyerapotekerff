@@ -107,7 +107,11 @@ export type TopicType =
   | 'self-medication-risk'
   | 'pharmacist-consultation'
   | 'hidden-dehydration'
-  | 'body-immunity';
+  | 'body-immunity'
+  | 'ramadan-medication'
+  | 'drug-myths-facts'
+  | 'iron-supplement-stunting'
+  | 'wise-supplement-herbal';
 
 export type PaletteType = 
   | 'original-pharmacy' 
@@ -758,7 +762,63 @@ export const topics: Topic[] = [
       'Suplemen imun: tidak semua klaim terbukti secara ilmiah, pilih yang sudah teruji',
       'Imun kuat bukan berarti tidak pernah sakit: respons imun normal melawan patogen',
       'Vitamin C setiap hari tidak selalu diperlukan jika asupan buah dan sayur sudah cukup',
-      'Pola hidup sehat lebih efektif menjaga imunitas daripada suplemen berlebihan'
+    'Pola hidup sehat lebih efektif menjaga imunitas daripada suplemen berlebihan'
+    ] 
+  },
+  { 
+    id: 'ramadan-medication', 
+    name: 'Obat Saat Puasa Ramadan', 
+    icon: '🌙', 
+    title: 'Minum Obat Saat Puasa', 
+    subtitle: 'Panduan aman berobat selama Ramadan', 
+    tips: [
+      'Obat 1x sehari: minum saat sahur atau berbuka, pilih waktu yang paling sesuai dengan jenis obat',
+      'Obat 2x sehari: minum saat sahur dan berbuka, jarak minimal 8 jam antar dosis',
+      'Obat 3x sehari: konsultasikan ke dokter/apoteker untuk penyesuaian dosis selama puasa',
+      'Insulin & obat diabetes: perlu penyesuaian dosis untuk mencegah hipoglikemia saat puasa',
+      'Obat yang tidak membatalkan puasa: tetes mata, tetes telinga, inhaler asma, suntikan non-nutrisi'
+    ] 
+  },
+  { 
+    id: 'drug-myths-facts', 
+    name: 'Mitos vs Fakta Obat', 
+    icon: '🔍', 
+    title: 'Mitos vs Fakta Obat', 
+    subtitle: 'Luruskan kesalahpahaman tentang obat', 
+    tips: [
+      'MITOS: Obat herbal selalu aman. FAKTA: Herbal juga bisa berinteraksi dengan obat lain',
+      'MITOS: Antibiotik untuk semua infeksi. FAKTA: Antibiotik hanya untuk infeksi bakteri, bukan virus',
+      'MITOS: Obat mahal pasti lebih bagus. FAKTA: Obat generik sama efektifnya dengan obat paten',
+      'MITOS: Sudah enakan, boleh stop obat. FAKTA: Hentikan obat harus sesuai anjuran dokter/apoteker',
+      'MITOS: Vitamin dosis tinggi lebih sehat. FAKTA: Kelebihan vitamin bisa berbahaya bagi tubuh'
+    ] 
+  },
+  { 
+    id: 'iron-supplement-stunting', 
+    name: 'TTD Cegah Stunting', 
+    icon: '🩺', 
+    title: 'Tablet Tambah Darah Cegah Stunting', 
+    subtitle: 'Peran TTD untuk remaja putri dan ibu hamil', 
+    tips: [
+      'Remaja putri wajib minum TTD 1 tablet/minggu untuk mencegah anemia yang berdampak pada kualitas kehamilan kelak',
+      'Ibu hamil membutuhkan TTD 1 tablet/hari mulai trimester 2 hingga 3 bulan pasca persalinan (minimal 90 tablet)',
+      'Anemia pada ibu hamil meningkatkan risiko BBLR dan stunting pada bayi yang dilahirkan',
+      'Minum TTD dengan air jeruk atau vitamin C untuk meningkatkan penyerapan zat besi',
+      'Hindari minum TTD bersamaan dengan teh, kopi, atau susu karena menghambat penyerapan zat besi'
+    ] 
+  },
+  { 
+    id: 'wise-supplement-herbal', 
+    name: 'Bijak Pakai Suplemen/Herbal', 
+    icon: '🌿', 
+    title: 'Bijak Menggunakan Suplemen & Herbal', 
+    subtitle: 'Panduan aman konsumsi suplemen dan herbal', 
+    tips: [
+      'Pastikan suplemen/herbal terdaftar BPOM: cek nomor registrasi di kemasan sebelum membeli',
+      'Suplemen bukan pengganti obat: tidak bisa menyembuhkan penyakit, hanya membantu memenuhi kebutuhan nutrisi',
+      'Herbal bisa berinteraksi dengan obat: jahe, bawang putih, ginkgo bisa meningkatkan risiko perdarahan',
+      'Dosis lebih tinggi tidak berarti lebih baik: ikuti aturan pakai yang tertera pada kemasan',
+      'Konsultasikan ke apoteker sebelum menggunakan suplemen/herbal bersamaan dengan obat resep'
     ] 
   },
 ];
