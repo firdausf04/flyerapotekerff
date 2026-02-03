@@ -8,6 +8,8 @@ export interface LayoutProps {
   headerLabel?: string;
   pharmacyLogo?: string | null;
   showPharmacyLogo?: boolean;
+  professionTitle?: string;
+  showProfession?: boolean;
   styleSettings?: StyleSettings;
   format?: OutputFormatType;
 }

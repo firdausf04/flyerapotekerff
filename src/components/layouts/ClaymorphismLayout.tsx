@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ClaymorphismLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const ClaymorphismLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -99,7 +99,7 @@ export const ClaymorphismLayout = ({ topic, palette, pharmacistName, headerLabel
             👨‍⚕️
           </div>
           <div>
-            <p style={{ color: palette.text, opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+            {showProfession && <p style={{ color: palette.text, opacity: 0.6, ...styles.footerText }}>{professionTitle}</p>}
             <p className="font-bold" style={{ color: palette.primary, ...styles.footerTextLg }}>{pharmacistName}</p>
           </div>
         </div>

@@ -12,7 +12,7 @@ const addAlpha = (color: string, opacity: number) => {
   return color;
 };
 
-export const AbstractShapeLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const AbstractShapeLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   const renderPharmacyLogo = () => {
@@ -126,7 +126,7 @@ export const AbstractShapeLayout = ({ topic, palette, pharmacistName, headerLabe
             <div className="flex items-center gap-2">
               {renderPharmacyLogo()}
               <div>
-                <p style={{ textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+                {showProfession && <p style={{ textTransform: 'uppercase', letterSpacing: '0.05em', opacity: 0.6, ...styles.footerText }}>{professionTitle}</p>}
                 <p className="font-bold leading-none" style={styles.footerTextLg}>{pharmacistName}</p>
               </div>
             </div>

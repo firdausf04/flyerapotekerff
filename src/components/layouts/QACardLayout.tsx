@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const QACardLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const QACardLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -56,7 +56,7 @@ export const QACardLayout = ({ topic, palette, pharmacistName, headerLabel = 'In
       <div className="flex-1 flex flex-col">
         <div className="flex items-center gap-2 mb-3">
           <span className="text-2xl">💬</span>
-          <h2 className="font-bold" style={{ color: palette.primary, ...styles.subtitle }}>Jawaban Apoteker:</h2>
+          <h2 className="font-bold" style={{ color: palette.primary, ...styles.subtitle }}>Jawaban {showProfession ? professionTitle : 'Ahli'}:</h2>
         </div>
         
         <div className={`flex-1 flex flex-col ${isPortrait ? 'gap-3' : 'gap-2'}`}>
@@ -96,7 +96,7 @@ export const QACardLayout = ({ topic, palette, pharmacistName, headerLabel = 'In
         )}
         <div>
           <p className="font-semibold" style={{ color: palette.text, ...styles.footerTextLg }}>{pharmacistName}</p>
-          <p style={{ color: palette.text, opacity: 0.7, ...styles.footerText }}>Apoteker</p>
+          {showProfession && <p style={{ color: palette.text, opacity: 0.7, ...styles.footerText }}>{professionTitle}</p>}
         </div>
       </div>
     </div>

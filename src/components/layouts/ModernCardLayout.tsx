@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const ModernCardLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const ModernCardLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   return (
@@ -91,7 +91,7 @@ export const ModernCardLayout = ({ topic, palette, pharmacistName, headerLabel =
           className="px-3 py-1 rounded-full font-semibold"
           style={{ backgroundColor: palette.primary, color: palette.background, ...styles.footerText }}
         >
-          Apoteker Anda
+          {showProfession ? professionTitle : 'Farmasi'}
         </div>
       </div>
     </div>

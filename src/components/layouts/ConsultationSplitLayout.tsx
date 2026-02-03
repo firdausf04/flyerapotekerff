@@ -9,6 +9,8 @@ export const ConsultationSplitLayout = ({
   headerLabel = 'Info Kesehatan',
   pharmacyLogo,
   showPharmacyLogo = true,
+  professionTitle = 'Apoteker',
+  showProfession = true,
   styleSettings = defaultStyleSettings,
   format = 'instagram-feed'
 }: LayoutProps) => {
@@ -283,6 +285,18 @@ export const ConsultationSplitLayout = ({
         >
           {pharmacistName}
         </span>
+        {showProfession && (
+          <span 
+            className="uppercase tracking-wider"
+            style={{ 
+              color: palette.text,
+              opacity: 0.6,
+              fontSize: `${0.55 * (styleSettings?.footerFontSize || 100) / 100}rem`,
+            }}
+          >
+            • {professionTitle}
+          </span>
+        )}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   const renderPharmacyLogo = () => {
@@ -89,7 +89,7 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel 
             <div className="flex items-center gap-2">
               {renderPharmacyLogo()}
               <div>
-                <p style={{ opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+                {showProfession && <p style={{ opacity: 0.6, ...styles.footerText }}>{professionTitle}</p>}
                 <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
               </div>
             </div>
@@ -139,7 +139,7 @@ export const SplitScreenLayout = ({ topic, palette, pharmacistName, headerLabel 
               💊
             </div>
           ) : null}
-          <p style={{ opacity: 0.6, ...styles.footerText }}>Apoteker</p>
+          {showProfession && <p style={{ opacity: 0.6, ...styles.footerText }}>{professionTitle}</p>}
           <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
         </div>
       </div>

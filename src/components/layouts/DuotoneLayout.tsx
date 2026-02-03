@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const DuotoneLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const DuotoneLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -101,7 +101,7 @@ export const DuotoneLayout = ({ topic, palette, pharmacistName, headerLabel = 'I
               👨‍⚕️
             </div>
             <div>
-              <p style={{ color: palette.background, opacity: 0.7, ...styles.footerText }}>Apoteker</p>
+              {showProfession && <p style={{ color: palette.background, opacity: 0.7, ...styles.footerText }}>{professionTitle}</p>}
               <p className="font-bold" style={{ color: palette.background, ...styles.footerTextLg }}>{pharmacistName}</p>
             </div>
           </div>

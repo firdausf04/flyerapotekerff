@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   const gridColor = palette.primary + '20';
@@ -138,7 +138,7 @@ export const MedicalBlueprintLayout = ({ topic, palette, pharmacistName, headerL
               className="font-mono uppercase"
               style={{ color: palette.primary + '80', ...styles.footerText }}
             >
-              Authorized By
+              {showProfession ? `Authorized ${professionTitle}` : 'Authorized By'}
             </p>
             <p 
               className="font-mono font-bold"

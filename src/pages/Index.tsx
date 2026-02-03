@@ -37,6 +37,14 @@ const headerLabelOptions = [
   'Tips Kesehatan'
 ];
 
+const professionOptions = [
+  'Apoteker',
+  'Tenaga Teknis Kefarmasian',
+  'TTK',
+  'Asisten Apoteker',
+  'Farmasis',
+];
+
 const Index = () => {
   const [selectedLayout, setSelectedLayout] = useState<LayoutType>('modern-grid');
   const [selectedTopic, setSelectedTopic] = useState<TopicType>('diabetes');
@@ -46,6 +54,8 @@ const Index = () => {
   const [headerLabel, setHeaderLabel] = useState('Info Kesehatan');
   const [pharmacyLogo, setPharmacyLogo] = useState<string | null>(null);
   const [showPharmacyLogo, setShowPharmacyLogo] = useState(true);
+  const [professionTitle, setProfessionTitle] = useState('Apoteker');
+  const [showProfession, setShowProfession] = useState(true);
   const [styleSettings, setStyleSettings] = useState<StyleSettings>(defaultStyleSettings);
   const previewRef = useRef<HTMLDivElement>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
@@ -264,7 +274,7 @@ const Index = () => {
             {/* Name Input */}
             <div className="p-4 rounded-xl border border-border bg-card shadow-card">
               <Label htmlFor="name" className="text-sm font-semibold mb-2 block">
-                Nama Apoteker
+                Nama
               </Label>
               <Input
                 id="name"
@@ -272,6 +282,42 @@ const Index = () => {
                 onChange={(e) => setPharmacistName(e.target.value)}
                 placeholder="Apt. Nama Anda"
                 className="bg-background"
+              />
+            </div>
+
+            {/* Profession Selector */}
+            <div className="p-4 rounded-xl border border-border bg-card shadow-card">
+              <div className="flex items-center justify-between mb-2">
+                <Label className="text-sm font-semibold">Profesi</Label>
+                <div className="flex items-center gap-2">
+                  <Label htmlFor="show-profession" className="text-xs text-muted-foreground">Tampilkan</Label>
+                  <Switch
+                    id="show-profession"
+                    checked={showProfession}
+                    onCheckedChange={setShowProfession}
+                  />
+                </div>
+              </div>
+              <Select value={professionTitle} onValueChange={setProfessionTitle}>
+                <SelectTrigger className="bg-background">
+                  <SelectValue placeholder="Pilih profesi" />
+                </SelectTrigger>
+                <SelectContent>
+                  {professionOptions.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {option}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground mt-2">
+                Atau ketik profesi custom:
+              </p>
+              <Input
+                value={professionTitle}
+                onChange={(e) => setProfessionTitle(e.target.value)}
+                placeholder="Profesi custom..."
+                className="bg-background mt-1"
               />
             </div>
 
@@ -445,6 +491,8 @@ const Index = () => {
                   headerLabel={headerLabel}
                   pharmacyLogo={pharmacyLogo}
                   showPharmacyLogo={showPharmacyLogo}
+                  professionTitle={professionTitle}
+                  showProfession={showProfession}
                   styleSettings={styleSettings}
                   format={selectedFormat}
                 />

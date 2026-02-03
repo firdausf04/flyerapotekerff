@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const MinimalistLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const MinimalistLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   const renderPharmacyLogo = () => {
@@ -85,7 +85,7 @@ export const MinimalistLayout = ({ topic, palette, pharmacistName, headerLabel =
       <div className="mt-3 pt-2 border-t flex items-center gap-2" style={{ borderColor: palette.accent, ...styles.footerShape }}>
         {renderPharmacyLogo()}
         <div>
-          <p style={{ opacity: 0.4, marginBottom: '0.125rem', ...styles.footerText }}>Informasi dari Apoteker</p>
+          {showProfession && <p style={{ opacity: 0.4, marginBottom: '0.125rem', ...styles.footerText }}>Informasi dari {professionTitle}</p>}
           <p 
             className="font-semibold"
             style={{ color: palette.primary, ...styles.footerTextLg }}
