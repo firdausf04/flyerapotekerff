@@ -36,6 +36,8 @@ interface FlyerPreviewProps {
   headerLabel?: string;
   pharmacyLogo?: string | null;
   showPharmacyLogo?: boolean;
+  professionTitle?: string;
+  showProfession?: boolean;
   styleSettings?: StyleSettings;
   format?: OutputFormatType;
 }
@@ -48,6 +50,8 @@ export const FlyerPreview = ({
   headerLabel = 'Info Kesehatan',
   pharmacyLogo = null,
   showPharmacyLogo = true,
+  professionTitle = 'Apoteker',
+  showProfession = true,
   styleSettings = defaultStyleSettings,
   format = 'instagram-feed'
 }: FlyerPreviewProps) => {
@@ -58,33 +62,33 @@ export const FlyerPreview = ({
   const previewHeight = isPortrait ? 600 : 600;
 
   const layoutComponents: Record<LayoutType, React.ReactNode> = {
-    'modern-grid': <ModernGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'modern-card': <ModernCardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'abstract-shape': <AbstractShapeLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'paper-note': <PaperNoteLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'neon-glow': <NeonGlowLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'minimalist': <MinimalistLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'comic-pop': <ComicPopLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'neo-brutalist': <NeoBrutalistLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'aurora-gradient': <AuroraGradientLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'split-screen': <SplitScreenLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'first-aid': <FirstAidLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'glassmorphism': <GlassmorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'duotone': <DuotoneLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'claymorphism': <ClaymorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'editorial': <EditorialLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'chat-bubble': <ChatBubbleLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'bento-grid': <BentoGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'medical-blueprint': <MedicalBlueprintLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'do-dont': <DoDontLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'problem-solution': <ProblemSolutionLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'icon-matrix': <IconMatrixLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'timeline': <TimelineLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'qa-card': <QACardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'comparison-card': <ComparisonCardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'corporate-clean': <CorporateCleanLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'gradient-mesh': <GradientMeshLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
-    'consultation-split': <ConsultationSplitLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} styleSettings={styleSettings} format={format} />,
+    'modern-grid': <ModernGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'modern-card': <ModernCardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'abstract-shape': <AbstractShapeLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'paper-note': <PaperNoteLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'neon-glow': <NeonGlowLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'minimalist': <MinimalistLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'comic-pop': <ComicPopLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'neo-brutalist': <NeoBrutalistLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'aurora-gradient': <AuroraGradientLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'split-screen': <SplitScreenLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'first-aid': <FirstAidLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'glassmorphism': <GlassmorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'duotone': <DuotoneLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'claymorphism': <ClaymorphismLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'editorial': <EditorialLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'chat-bubble': <ChatBubbleLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'bento-grid': <BentoGridLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'medical-blueprint': <MedicalBlueprintLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'do-dont': <DoDontLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'problem-solution': <ProblemSolutionLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'icon-matrix': <IconMatrixLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'timeline': <TimelineLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'qa-card': <QACardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'comparison-card': <ComparisonCardLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'corporate-clean': <CorporateCleanLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'gradient-mesh': <GradientMeshLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'consultation-split': <ConsultationSplitLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
   };
   return (
     <div 

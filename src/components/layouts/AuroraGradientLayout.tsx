@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const AuroraGradientLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const AuroraGradientLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   return (
@@ -92,7 +92,7 @@ export const AuroraGradientLayout = ({ topic, palette, pharmacistName, headerLab
               💊
             </div>
             <div>
-              <p style={{ opacity: 0.5, ...styles.footerText }}>Apoteker Anda</p>
+              {showProfession && <p style={{ opacity: 0.5, ...styles.footerText }}>{professionTitle}</p>}
               <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
             </div>
           </div>

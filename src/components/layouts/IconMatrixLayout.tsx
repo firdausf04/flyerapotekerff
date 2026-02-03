@@ -3,7 +3,7 @@ import { defaultStyleSettings } from '@/components/StyleEditor';
 
 const tipIcons = ['💊', '🏥', '⏰', '📋', '✅'];
 
-export const IconMatrixLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const IconMatrixLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -90,7 +90,7 @@ export const IconMatrixLayout = ({ topic, palette, pharmacistName, headerLabel =
         )}
         <div className="text-center">
           <p className="font-semibold" style={{ color: palette.text, ...styles.footerTextLg }}>{pharmacistName}</p>
-          <p style={{ color: palette.text, opacity: 0.7, ...styles.footerText }}>Apoteker</p>
+          {showProfession && <p style={{ color: palette.text, opacity: 0.7, ...styles.footerText }}>{professionTitle}</p>}
         </div>
       </div>
     </div>

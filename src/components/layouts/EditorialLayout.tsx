@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const EditorialLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const EditorialLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -109,7 +109,7 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, headerLabel = 
                 className="uppercase tracking-wider"
                 style={{ color: palette.text + '80', ...styles.footerText }}
               >
-                Kolom Apoteker
+                {showProfession ? `Kolom ${professionTitle}` : 'Kolom Kesehatan'}
               </p>
               <p 
                 className="font-serif font-semibold"

@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const PaperNoteLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const PaperNoteLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   return (
@@ -107,7 +107,7 @@ export const PaperNoteLayout = ({ topic, palette, pharmacistName, headerLabel = 
               className="px-3 py-1 rounded font-bold"
               style={{ backgroundColor: palette.secondary, color: palette.background, ...styles.footerText }}
             >
-              💊 APOTEK
+              💊 {showProfession ? professionTitle.toUpperCase() : 'FARMASI'}
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const NeonGlowLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const NeonGlowLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   return (
@@ -95,7 +95,7 @@ export const NeonGlowLayout = ({ topic, palette, pharmacistName, headerLabel = '
           style={{ borderColor: `${palette.secondary}40`, ...styles.footerShape }}
         >
           <div>
-            <p style={{ opacity: 0.4, ...styles.footerText }}>YOUR PHARMACIST</p>
+            {showProfession && <p style={{ opacity: 0.4, ...styles.footerText }}>{professionTitle.toUpperCase()}</p>}
             <p 
               className="font-bold"
               style={{ color: palette.secondary, textShadow: `0 0 8px ${palette.secondary}60`, ...styles.footerTextLg }}

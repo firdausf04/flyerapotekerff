@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   
   return (
@@ -100,7 +100,7 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, headerLabel
             💊
           </div>
           <div style={{ color: palette.background }}>
-            <p className="font-bold" style={{ opacity: 0.8, ...styles.footerText }}>APOTEKER</p>
+            {showProfession && <p className="font-bold" style={{ opacity: 0.8, ...styles.footerText }}>{professionTitle.toUpperCase()}</p>}
             <p className="font-black" style={styles.footerTextLg}>{pharmacistName}</p>
           </div>
         </div>
