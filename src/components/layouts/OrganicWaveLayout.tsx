@@ -43,10 +43,7 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
         >
           <div 
             className="inline-block px-3 py-1 rounded-full mb-2"
-            style={{ 
-              backgroundColor: palette.secondary,
-              transform: `scale(${headerIconScale})`
-            }}
+            style={{ backgroundColor: palette.secondary }}
           >
             <p 
               className="text-[10px] font-bold uppercase tracking-widest"
@@ -77,8 +74,11 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
         
         {/* Wave SVG bottom */}
         <svg 
-          className="absolute bottom-0 left-0 w-full h-12 fill-current" 
-          style={{ color: palette.background }} 
+          className="absolute bottom-0 left-0 w-full fill-current" 
+          style={{ 
+            color: palette.background,
+            height: `${48 * headerIconScale}px`
+          }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
         >
@@ -224,8 +224,12 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
       >
         {/* Wave SVG top */}
         <svg 
-          className="absolute -top-5 left-0 w-full h-6 fill-current" 
-          style={{ color: palette.primary }} 
+          className="absolute left-0 w-full fill-current" 
+          style={{ 
+            color: palette.primary,
+            height: `${24 * headerIconScale}px`,
+            top: `${-20 * headerIconScale}px`
+          }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
         >
