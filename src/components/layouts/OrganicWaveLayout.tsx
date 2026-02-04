@@ -1,147 +1,252 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
+import { CheckCircle2 } from 'lucide-react';
+
+// Helper function to get contrast color
+const getContrastColor = (hexColor: string): string => {
+  // Remove # if present
+  const hex = hexColor.replace('#', '');
+  const r = parseInt(hex.substr(0, 2), 16);
+  const g = parseInt(hex.substr(2, 2), 16);
+  const b = parseInt(hex.substr(4, 2), 16);
+  // Calculate luminance
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance > 0.5 ? '#1a1a2e' : '#ffffff';
+};
 
 export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
   
-  const renderPharmacyLogo = () => {
-    if (!showPharmacyLogo) return null;
-    if (pharmacyLogo) {
-      return (
-        <img 
-          src={pharmacyLogo} 
-          alt="Logo Apotek" 
-          className="rounded-full object-cover"
-          style={{ ...styles.footerIcon }}
-        />
-      );
-    }
-    return (
-      <div 
-        className="rounded-full flex items-center justify-center"
-        style={{ backgroundColor: palette.background, ...styles.footerIcon }}
-      >
-        💊
-      </div>
-    );
-  };
+  // Split tips for two cards
+  const halfIndex = Math.ceil(topic.tips.length / 2);
+  const leftTips = topic.tips.slice(0, halfIndex);
+  const rightTips = topic.tips.slice(halfIndex);
   
   return (
     <div 
       className="w-full h-full flex flex-col relative overflow-hidden"
-      style={{ 
-        backgroundColor: palette.background, 
-        color: palette.text,
-        padding: styles.isPortrait ? '6%' : '5%',
-        paddingTop: styles.isPortrait ? '10%' : '5%',
-        paddingBottom: styles.isPortrait ? '14%' : '5%',
-      }}
+      style={{ backgroundColor: palette.background }}
     >
-      {/* Organic Wave Background Elements */}
-      <svg 
-        className="absolute top-0 left-0 w-full h-32 opacity-60"
-        viewBox="0 0 400 100" 
-        preserveAspectRatio="none"
-        style={{ transform: `scale(${styles.shapeScale})`, transformOrigin: 'top left' }}
+      {/* Wave Header */}
+      <div 
+        className="absolute top-0 left-0 w-full z-10"
+        style={{ 
+          backgroundColor: palette.primary,
+          height: isPortrait ? '22%' : '28%'
+        }}
       >
-        <path 
-          d="M0,50 C100,80 200,20 300,60 C350,75 400,45 400,45 L400,0 L0,0 Z" 
-          fill={palette.primary}
-        />
-        <path 
-          d="M0,40 C80,70 180,30 280,55 C340,68 400,38 400,38 L400,0 L0,0 Z" 
-          fill={palette.secondary}
-          opacity="0.5"
-        />
-      </svg>
-
-      <svg 
-        className="absolute bottom-0 right-0 w-full h-28 opacity-50"
-        viewBox="0 0 400 80" 
-        preserveAspectRatio="none"
-        style={{ transform: `scale(${styles.shapeScale}) rotate(180deg)`, transformOrigin: 'center' }}
-      >
-        <path 
-          d="M0,40 C100,60 200,20 300,50 C350,60 400,35 400,35 L400,0 L0,0 Z" 
-          fill={palette.accent}
-        />
-      </svg>
-
-      {/* Content */}
-      <div className="relative z-10 flex flex-col h-full">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-3" style={styles.headerShape}>
+        <div 
+          className="p-4 relative z-10 text-center"
+          style={{ paddingTop: isPortrait ? '8%' : '4%' }}
+        >
           <div 
-            className="rounded-2xl flex items-center justify-center"
-            style={{ backgroundColor: palette.background, boxShadow: `0 4px 15px ${palette.primary}30`, ...styles.headerIcon }}
+            className="inline-block px-3 py-1 rounded-full mb-2"
+            style={{ backgroundColor: palette.secondary }}
           >
-            {topic.icon}
-          </div>
-          <div>
             <p 
-              className="font-medium opacity-70"
-              style={styles.headerText}
+              className="text-[10px] font-bold uppercase tracking-widest"
+              style={{ color: getContrastColor(palette.secondary) }}
             >
-              {headerLabel}
+              💊 Info Farmasi
             </p>
           </div>
+          <h1 
+            className="font-black uppercase leading-none"
+            style={{ 
+              color: getContrastColor(palette.primary), 
+              fontSize: `${1.875 * (styleSettings.titleSize / 100)}rem` 
+            }}
+          >
+            {topic.title}
+          </h1>
+          <p 
+            className="font-bold mt-1"
+            style={{ 
+              color: palette.background, 
+              fontSize: `${0.875 * (styleSettings.subtitleSize / 100)}rem` 
+            }}
+          >
+            {topic.subtitle}
+          </p>
         </div>
-
-        {/* Title */}
-        <h1 
-          className="font-bold mb-1 leading-tight"
-          style={{ color: palette.primary, ...styles.title }}
+        
+        {/* Wave SVG bottom */}
+        <svg 
+          className="absolute bottom-0 left-0 w-full h-12 fill-current" 
+          style={{ color: palette.background }} 
+          viewBox="0 0 1440 320" 
+          preserveAspectRatio="none"
         >
-          {topic.title}
-        </h1>
-        <p className="opacity-70 mb-3" style={styles.subtitle}>{topic.subtitle}</p>
+          <path d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192V320H1392C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320H0Z"></path>
+        </svg>
+      </div>
 
-        {/* Tips with organic shapes */}
-        <div className="flex-1 flex flex-col gap-2">
-          {topic.tips.map((tip, index) => (
+      {/* Content Cards */}
+      <div 
+        className="flex-1 relative z-0 flex flex-col gap-3 px-4"
+        style={{ 
+          marginTop: isPortrait ? '26%' : '30%',
+          paddingBottom: isPortrait ? '18%' : '16%'
+        }}
+      >
+        {/* Left Card - White */}
+        <div 
+          className="bg-white rounded-[1.5rem] p-4 shadow-sm border-2 relative overflow-hidden flex-1"
+          style={{ borderColor: palette.background }}
+        >
+          <div className="flex items-start gap-3 relative z-10">
             <div 
-              key={index}
-              className="flex-1 flex items-start gap-3 p-3 relative"
-              style={{ 
-                backgroundColor: `${palette.accent}40`,
-                borderRadius: index % 2 === 0 ? '20px 8px 20px 8px' : '8px 20px 8px 20px',
-                transform: `scale(${styles.shapeScale})`,
-                transformOrigin: 'center center'
-              }}
+              className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+              style={{ backgroundColor: palette.background }}
             >
-              <div 
-                className="rounded-full font-bold flex-shrink-0 flex items-center justify-center"
+              <span 
+                className="text-2xl"
+                style={{ transform: `scale(${styleSettings.shapeScale / 100})` }}
+              >
+                {topic.icon}
+              </span>
+            </div>
+            <div>
+              <h3 
+                className="font-black uppercase"
                 style={{ 
-                  backgroundColor: palette.primary, 
-                  color: palette.background,
-                  ...styles.badge
+                  color: palette.primary, 
+                  fontSize: `${1.25 * (styleSettings.tipSize / 100)}rem` 
                 }}
               >
-                {index + 1}
-              </div>
-              <p className="leading-snug" style={styles.tip}>{tip}</p>
+                Tips Utama
+              </h3>
+              <p 
+                className="font-bold inline-block px-2 py-0.5 rounded mt-1"
+                style={{ 
+                  backgroundColor: palette.background, 
+                  color: palette.secondary, 
+                  fontSize: `${0.75 * (styleSettings.tipSize / 100)}rem` 
+                }}
+              >
+                Langkah penting
+              </p>
             </div>
-          ))}
+          </div>
+          
+          <div className="mt-3 relative z-10">
+            <ul className="font-medium space-y-1.5">
+              {leftTips.map((tip, index) => (
+                <li 
+                  key={index} 
+                  className="flex gap-2 items-start"
+                  style={{ 
+                    color: palette.primary, 
+                    fontSize: `${0.875 * (styleSettings.tipSize / 100)}rem` 
+                  }}
+                >
+                  <CheckCircle2 size={14} className="shrink-0 mt-0.5" style={{ color: palette.accent }} />
+                  <span className="leading-snug">{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          
+          {/* Decorative circle */}
+          <div 
+            className="absolute -right-8 -bottom-8 w-24 h-24 rounded-full opacity-50"
+            style={{ backgroundColor: palette.background }}
+          />
         </div>
 
-        {/* Footer */}
+        {/* Right Card - Secondary color */}
         <div 
-          className="mt-3 p-3 rounded-2xl flex items-center justify-between"
-          style={{ backgroundColor: palette.primary, ...styles.footerShape }}
+          className="rounded-[1.5rem] p-4 shadow-lg relative overflow-hidden flex-1"
+          style={{ 
+            backgroundColor: palette.secondary, 
+            color: getContrastColor(palette.secondary) 
+          }}
         >
-          <div className="flex items-center gap-2">
-            {renderPharmacyLogo()}
-            <div style={{ color: palette.background }}>
-              {showProfession && <p style={{ opacity: 0.8, ...styles.footerText }}>{professionTitle}</p>}
-              <p className="font-bold" style={styles.footerTextLg}>{pharmacistName}</p>
+          <div className="flex items-start gap-3 relative z-10 flex-row-reverse text-right">
+            <div 
+              className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center shrink-0 backdrop-blur-sm"
+            >
+              <span className="text-2xl">{topic.icon}</span>
+            </div>
+            <div>
+              <h3 
+                className="font-black uppercase"
+                style={{ fontSize: `${1.25 * (styleSettings.tipSize / 100)}rem` }}
+              >
+                Perhatikan
+              </h3>
+              <p 
+                className="font-bold inline-block px-2 py-0.5 rounded mt-1"
+                style={{ 
+                  backgroundColor: palette.accent, 
+                  color: getContrastColor(palette.accent), 
+                  fontSize: `${0.75 * (styleSettings.tipSize / 100)}rem` 
+                }}
+              >
+                Hal penting
+              </p>
             </div>
           </div>
-          <div 
-            className="px-3 py-1 rounded-full font-medium"
-            style={{ backgroundColor: palette.background, color: palette.primary, ...styles.footerText }}
-          >
-            ✨ Sehat
+          
+          <div className="mt-3 relative z-10">
+            <ul 
+              className="font-medium space-y-1.5 text-right"
+              style={{ 
+                color: getContrastColor(palette.secondary), 
+                fontSize: `${0.875 * (styleSettings.tipSize / 100)}rem` 
+              }}
+            >
+              {rightTips.map((tip, index) => (
+                <li key={index} className="flex gap-2 items-start justify-end">
+                  <span className="leading-snug">{tip}</span>
+                  <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center mt-0.5 shrink-0">
+                    <div className="w-1.5 h-1.5 bg-white rounded-full" />
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
+          
+          {/* Decorative circle */}
+          <div className="absolute -left-8 -top-8 w-24 h-24 bg-white rounded-full opacity-10" />
+        </div>
+      </div>
+
+      {/* Wave Footer */}
+      <div 
+        className="relative mt-auto"
+        style={{ backgroundColor: palette.primary }}
+      >
+        {/* Wave SVG top */}
+        <svg 
+          className="absolute -top-5 left-0 w-full h-6 fill-current" 
+          style={{ color: palette.primary }} 
+          viewBox="0 0 1440 320" 
+          preserveAspectRatio="none"
+        >
+          <path d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128V320H1392C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320H0Z"></path>
+        </svg>
+        
+        <div 
+          className="p-3 text-center relative z-10"
+          style={{ paddingBottom: isPortrait ? '8%' : '3%' }}
+        >
+          <p 
+            className="text-xs font-bold italic"
+            style={{ color: getContrastColor(palette.primary) }}
+          >
+            "Konsultasikan dengan apoteker untuk informasi lengkap"
+          </p>
+          <p 
+            className="font-black uppercase mt-1 tracking-widest"
+            style={{ 
+              color: palette.accent, 
+              fontSize: `${0.625 * (styleSettings.footerFontSize / 100)}rem` 
+            }}
+          >
+            {showProfession ? `${professionTitle} • ` : ''}{pharmacistName}
+          </p>
         </div>
       </div>
     </div>
