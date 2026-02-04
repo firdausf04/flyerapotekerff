@@ -1,15 +1,17 @@
-import { LayoutProps, getLayoutStyles } from './types';
+import { LayoutProps, getLayoutStyles, getContrastColor } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 import { CheckCircle2 } from 'lucide-react';
 
-// Helper function to get contrast color
-const getContrastColor = (hexColor: string): string => {
-  const hex = hexColor.replace('#', '');
-  const r = parseInt(hex.substr(0, 2), 16);
-  const g = parseInt(hex.substr(2, 2), 16);
-  const b = parseInt(hex.substr(4, 2), 16);
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.5 ? '#1a1a2e' : '#ffffff';
+// Wave path constants for reusability
+const WAVE_PATHS = {
+  header: "M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192V320H1392C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320H0Z",
+  footer: "M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128V320H1392C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320H0Z"
+};
+
+// Calculate wave intensity from scale setting
+const getWaveIntensity = (scalePercent: number) => {
+  const rawScale = scalePercent / 100;
+  return 0.6 + rawScale * 0.9; // Range: 1.05 to 1.95
 };
 
 export const OrganicWaveLayout = ({ 
@@ -29,126 +31,151 @@ export const OrganicWaveLayout = ({
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
-  // Wave scaling - more noticeable effect
-  const rawWaveScale = (styleSettings.headerShapeScale ?? 100) / 100;
-  const waveIntensity = 0.6 + rawWaveScale * 0.9; // 1.05 .. 1.95
-
-  const baseHeaderHeight = isPortrait ? 22 : 28;
-  const headerHeightPercent = baseHeaderHeight;
-
-  const baseWaveHeight = 56;
-  const waveHeight = Math.round(baseWaveHeight * waveIntensity);
-
-  const baseContentMargin = isPortrait ? 26 : 30;
-  const contentMarginPercent = baseContentMargin + (waveIntensity - 1) * 4;
-
-  // Footer wave scaling
-  const footerScale = (styleSettings.footerShapeScale ?? 100) / 100;
-  const footerWaveIntensity = 0.6 + footerScale * 0.9;
-  const footerWaveHeight = Math.round(32 * footerWaveIntensity);
-  const footerWaveTop = Math.round(-26 * footerWaveIntensity);
+  // === LAYOUT CALCULATIONS ===
+  const headerWaveIntensity = getWaveIntensity(styleSettings.headerShapeScale ?? 100);
+  const footerWaveIntensity = getWaveIntensity(styleSettings.footerShapeScale ?? 100);
   
-  // Offset values for each section
-  const headerOffsetX = styleSettings.headerShapeOffsetX ?? 0;
-  const headerOffsetY = styleSettings.headerShapeOffsetY ?? 0;
-  const contentOffsetX = styleSettings.contentShapeOffsetX ?? 0;
-  const contentOffsetY = styleSettings.contentShapeOffsetY ?? 0;
-  const footerOffsetX = styleSettings.footerShapeOffsetX ?? 0;
-  const footerOffsetY = styleSettings.footerShapeOffsetY ?? 0;
+  // Header dimensions - responsive to format
+  const headerHeight = isPortrait ? 20 : 26;
+  const headerWaveHeight = Math.round(48 * headerWaveIntensity);
   
-  // Split tips for two cards
-  const halfIndex = Math.ceil(topic.tips.length / 2);
-  const leftTips = topic.tips.slice(0, halfIndex);
-  const rightTips = topic.tips.slice(halfIndex);
+  // Content margins - responsive spacing
+  const contentTopMargin = isPortrait ? 24 : 28;
+  const contentBottomPadding = isPortrait ? 14 : 12;
+  
+  // Footer dimensions
+  const footerWaveHeight = Math.round(28 * footerWaveIntensity);
+  const footerWaveOffset = Math.round(-22 * footerWaveIntensity);
+  
+  // Offset values from style settings
+  const headerOffset = {
+    x: styleSettings.headerShapeOffsetX ?? 0,
+    y: styleSettings.headerShapeOffsetY ?? 0
+  };
+  const contentOffset = {
+    x: styleSettings.contentShapeOffsetX ?? 0,
+    y: styleSettings.contentShapeOffsetY ?? 0
+  };
+  const footerOffset = {
+    x: styleSettings.footerShapeOffsetX ?? 0,
+    y: styleSettings.footerShapeOffsetY ?? 0
+  };
+  
+  // Split tips evenly between two cards
+  const midpoint = Math.ceil(topic.tips.length / 2);
+  const primaryTips = topic.tips.slice(0, midpoint);
+  const secondaryTips = topic.tips.slice(midpoint);
+  
+  // Font size calculations with minimum readability
+  const titleFontSize = Math.max(1.5, 1.75 * (styleSettings.titleSize / 100));
+  const subtitleFontSize = Math.max(0.75, 0.875 * (styleSettings.subtitleSize / 100));
+  const tipHeadingSize = Math.max(1, 1.125 * (styleSettings.tipSize / 100));
+  const tipTextSize = Math.max(0.875, 1 * (styleSettings.tipSize / 100)); // Min 14px equivalent
+  const tipBadgeSize = Math.max(0.625, 0.75 * (styleSettings.tipSize / 100));
+  const footerTextSize = Math.max(0.625, 0.75 * (styleSettings.footerFontSize / 100));
   
   return (
     <div 
       className="w-full h-full flex flex-col relative overflow-hidden"
       style={{ backgroundColor: palette.background }}
     >
-      {/* Wave Header - ENTIRE SECTION moves with offset */}
+      {/* ===== HEADER SECTION ===== */}
       <div 
         className="absolute top-0 left-0 w-full z-10"
         style={{ 
           backgroundColor: palette.primary,
-          height: `${headerHeightPercent}%`,
-          transform: `translate(${headerOffsetX}px, ${headerOffsetY}px)`,
+          height: `${headerHeight}%`,
+          transform: `translate(${headerOffset.x}px, ${headerOffset.y}px)`,
         }}
       >
+        {/* Header Content */}
         <div 
-          className="p-4 relative z-10 text-center"
-          style={{ paddingTop: isPortrait ? '8%' : '4%' }}
+          className="px-5 relative z-10 text-center flex flex-col items-center justify-center h-full"
+          style={{ paddingTop: isPortrait ? '6%' : '2%' }}
         >
+          {/* Badge/Label */}
           <div 
-            className="inline-block px-3 py-1 rounded-full mb-2"
-            style={{ backgroundColor: palette.secondary }}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-2"
+            style={{ backgroundColor: `${palette.secondary}` }}
           >
-            <p 
-              className="text-[10px] font-bold uppercase tracking-widest"
+            {showPharmacyLogo && pharmacyLogo ? (
+              <img src={pharmacyLogo} alt="Logo" className="w-4 h-4 object-contain rounded-sm" />
+            ) : (
+              <span className="text-xs">💊</span>
+            )}
+            <span 
+              className="text-[10px] font-bold uppercase tracking-wider"
               style={{ color: getContrastColor(palette.secondary) }}
             >
-              💊 Info Farmasi
-            </p>
+              {headerLabel}
+            </span>
           </div>
+          
+          {/* Title */}
           <h1 
-            className="font-black uppercase leading-none"
+            className="font-black uppercase leading-tight tracking-tight"
             style={{ 
               color: getContrastColor(palette.primary), 
-              fontSize: `${1.875 * (styleSettings.titleSize / 100)}rem` 
+              fontSize: `${titleFontSize}rem`,
+              textShadow: '0 1px 2px rgba(0,0,0,0.1)'
             }}
           >
             {topic.title}
           </h1>
+          
+          {/* Subtitle */}
           <p 
-            className="font-bold mt-1"
+            className="font-semibold mt-1 opacity-90"
             style={{ 
-              color: palette.background, 
-              fontSize: `${0.875 * (styleSettings.subtitleSize / 100)}rem` 
+              color: getContrastColor(palette.primary), 
+              fontSize: `${subtitleFontSize}rem` 
             }}
           >
             {topic.subtitle}
           </p>
         </div>
         
-        {/* Wave SVG bottom - scales with header */}
+        {/* Header Wave */}
         <svg 
-          className="absolute bottom-0 left-0 w-full fill-current" 
+          className="absolute bottom-0 left-0 w-full" 
           style={{ 
-            color: palette.background,
-            height: `${waveHeight}px`,
+            fill: palette.background,
+            height: `${headerWaveHeight}px`,
             transformOrigin: 'bottom center',
-            transform: `scaleY(${waveIntensity})`
+            transform: `scaleY(${headerWaveIntensity})`
           }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
         >
-          <path d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192V320H1392C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320H0Z"></path>
+          <path d={WAVE_PATHS.header} />
         </svg>
       </div>
 
-      {/* Content Cards - CARD CONTAINERS move with offset */}
+      {/* ===== CONTENT SECTION ===== */}
       <div 
         className="flex-1 relative z-0 flex flex-col gap-3 px-4"
         style={{ 
-          marginTop: `${contentMarginPercent}%`,
-          paddingBottom: isPortrait ? '18%' : '16%'
+          marginTop: `${contentTopMargin}%`,
+          paddingBottom: `${contentBottomPadding}%`
         }}
       >
-        {/* Left Card - White - MOVES WITH CONTENT OFFSET */}
+        {/* Primary Tips Card */}
         <div 
-          className="bg-white rounded-[1.5rem] p-4 shadow-sm border-2 relative overflow-hidden flex-1"
+          className="rounded-2xl p-4 shadow-sm relative overflow-hidden flex-1"
           style={{ 
-            borderColor: palette.background,
-            transform: `translate(${contentOffsetX}px, ${contentOffsetY}px)`
+            backgroundColor: '#ffffff',
+            border: `2px solid ${palette.background}`,
+            transform: `translate(${contentOffset.x}px, ${contentOffset.y}px)`
           }}
         >
-          <div className="flex items-start gap-3 relative z-10">
+          {/* Card Header */}
+          <div className="flex items-center gap-3 relative z-10">
             <div 
-              className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+              className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
               style={{ backgroundColor: palette.background }}
             >
               <span 
-                className="text-2xl"
+                className="text-xl"
                 style={{ transform: `scale(${styleSettings.shapeScale / 100})` }}
               >
                 {topic.icon}
@@ -156,153 +183,163 @@ export const OrganicWaveLayout = ({
             </div>
             <div>
               <h3 
-                className="font-black uppercase"
+                className="font-bold uppercase tracking-wide"
                 style={{ 
                   color: palette.primary, 
-                  fontSize: `${1.25 * (styleSettings.tipSize / 100)}rem` 
+                  fontSize: `${tipHeadingSize}rem` 
                 }}
               >
                 Tips Utama
               </h3>
-              <p 
-                className="font-bold inline-block px-2 py-0.5 rounded mt-1"
+              <span 
+                className="font-semibold inline-block px-2 py-0.5 rounded text-xs"
                 style={{ 
                   backgroundColor: palette.background, 
                   color: palette.secondary, 
-                  fontSize: `${0.75 * (styleSettings.tipSize / 100)}rem` 
+                  fontSize: `${tipBadgeSize}rem` 
                 }}
               >
                 Langkah penting
-              </p>
+              </span>
             </div>
           </div>
           
-          <div className="mt-3 relative z-10">
-            <ul className="font-medium space-y-1.5">
-              {leftTips.map((tip, index) => (
-                <li 
-                  key={index} 
-                  className="flex gap-2 items-start"
-                  style={{ 
-                    color: palette.primary, 
-                    fontSize: `${0.875 * (styleSettings.tipSize / 100)}rem` 
-                  }}
+          {/* Tips List */}
+          <ul className="mt-3 space-y-2 relative z-10">
+            {primaryTips.map((tip, index) => (
+              <li 
+                key={index} 
+                className="flex gap-2 items-start"
+                style={{ color: palette.primary }}
+              >
+                <CheckCircle2 
+                  size={16} 
+                  className="shrink-0 mt-0.5" 
+                  style={{ color: palette.accent }} 
+                />
+                <span 
+                  className="leading-snug font-medium"
+                  style={{ fontSize: `${tipTextSize}rem` }}
                 >
-                  <CheckCircle2 size={14} className="shrink-0 mt-0.5" style={{ color: palette.accent }} />
-                  <span className="leading-snug">{tip}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  {tip}
+                </span>
+              </li>
+            ))}
+          </ul>
           
-          {/* Decorative circle - static, doesn't move */}
+          {/* Decorative Element */}
           <div 
-            className="absolute -right-8 -bottom-8 w-24 h-24 rounded-full opacity-50"
+            className="absolute -right-6 -bottom-6 w-20 h-20 rounded-full opacity-40"
             style={{ backgroundColor: palette.background }}
           />
         </div>
 
-        {/* Right Card - Secondary color - MOVES WITH CONTENT OFFSET */}
+        {/* Secondary Tips Card */}
         <div 
-          className="rounded-[1.5rem] p-4 shadow-lg relative overflow-hidden flex-1"
+          className="rounded-2xl p-4 shadow-lg relative overflow-hidden flex-1"
           style={{ 
-            backgroundColor: palette.secondary, 
-            color: getContrastColor(palette.secondary),
-            transform: `translate(${contentOffsetX}px, ${contentOffsetY}px)`
+            backgroundColor: palette.secondary,
+            transform: `translate(${contentOffset.x}px, ${contentOffset.y}px)`
           }}
         >
-          <div className="flex items-start gap-3 relative z-10 flex-row-reverse text-right">
-            <div 
-              className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center shrink-0 backdrop-blur-sm"
-            >
-              <span className="text-2xl">{topic.icon}</span>
+          {/* Card Header - Reversed */}
+          <div className="flex items-center gap-3 relative z-10 flex-row-reverse text-right">
+            <div className="w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center shrink-0 backdrop-blur-sm">
+              <span className="text-xl">{topic.icon}</span>
             </div>
             <div>
               <h3 
-                className="font-black uppercase"
-                style={{ fontSize: `${1.25 * (styleSettings.tipSize / 100)}rem` }}
+                className="font-bold uppercase tracking-wide"
+                style={{ 
+                  color: getContrastColor(palette.secondary),
+                  fontSize: `${tipHeadingSize}rem` 
+                }}
               >
                 {secondColumnTitle}
               </h3>
-              <p 
-                className="font-bold inline-block px-2 py-0.5 rounded mt-1"
+              <span 
+                className="font-semibold inline-block px-2 py-0.5 rounded text-xs"
                 style={{ 
                   backgroundColor: palette.accent, 
                   color: getContrastColor(palette.accent), 
-                  fontSize: `${0.75 * (styleSettings.tipSize / 100)}rem` 
+                  fontSize: `${tipBadgeSize}rem` 
                 }}
               >
                 {secondColumnSubtitle}
-              </p>
+              </span>
             </div>
           </div>
           
-          <div className="mt-3 relative z-10">
-            <ul 
-              className="font-medium space-y-1.5 text-right"
-              style={{ 
-                color: getContrastColor(palette.secondary), 
-                fontSize: `${0.875 * (styleSettings.tipSize / 100)}rem` 
-              }}
-            >
-              {rightTips.map((tip, index) => (
-                <li key={index} className="flex gap-2 items-start justify-end">
-                  <span className="leading-snug">{tip}</span>
-                  <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center mt-0.5 shrink-0">
-                    <div className="w-1.5 h-1.5 bg-white rounded-full" />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Tips List - Right Aligned */}
+          <ul className="mt-3 space-y-2 relative z-10 text-right">
+            {secondaryTips.map((tip, index) => (
+              <li 
+                key={index} 
+                className="flex gap-2 items-start justify-end"
+                style={{ color: getContrastColor(palette.secondary) }}
+              >
+                <span 
+                  className="leading-snug font-medium"
+                  style={{ fontSize: `${tipTextSize}rem` }}
+                >
+                  {tip}
+                </span>
+                <div className="w-4 h-4 rounded-full bg-white/25 flex items-center justify-center mt-0.5 shrink-0">
+                  <div className="w-1.5 h-1.5 bg-white rounded-full" />
+                </div>
+              </li>
+            ))}
+          </ul>
           
-          {/* Decorative circle - static */}
-          <div className="absolute -left-8 -top-8 w-24 h-24 bg-white rounded-full opacity-10" />
+          {/* Decorative Element */}
+          <div className="absolute -left-6 -top-6 w-20 h-20 bg-white rounded-full opacity-10" />
         </div>
       </div>
 
-      {/* Wave Footer - ENTIRE SECTION moves with offset */}
+      {/* ===== FOOTER SECTION ===== */}
       <div 
-        className="relative mt-auto"
+        className="relative"
         style={{ 
           backgroundColor: palette.primary,
-          transform: `translate(${footerOffsetX}px, ${footerOffsetY - 6}px)`,
-          marginTop: '-6%'
+          transform: `translate(${footerOffset.x}px, ${footerOffset.y}px)`,
+          marginTop: '-4%'
         }}
       >
-        {/* Wave SVG top - scales with footer */}
+        {/* Footer Wave */}
         <svg 
-          className="absolute left-0 w-full fill-current" 
+          className="absolute left-0 w-full" 
           style={{ 
-            color: palette.primary,
+            fill: palette.primary,
             height: `${footerWaveHeight}px`,
-            top: `${footerWaveTop}px`,
+            top: `${footerWaveOffset}px`,
             transformOrigin: 'top center',
             transform: `scaleY(${footerWaveIntensity})`
           }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
         >
-          <path d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128V320H1392C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320H0Z"></path>
+          <path d={WAVE_PATHS.footer} />
         </svg>
         
+        {/* Footer Content */}
         <div 
-          className="p-3 text-center relative z-10"
+          className="py-3 px-4 text-center relative z-10"
+          style={{ paddingBottom: isPortrait ? '6%' : '3%' }}
         >
           <p 
-            className="text-xs font-bold italic"
+            className="text-xs font-semibold italic opacity-90"
             style={{ color: getContrastColor(palette.primary) }}
           >
             "Konsultasikan dengan apoteker untuk informasi lengkap"
           </p>
           <p 
-            className="font-black uppercase mt-1 tracking-widest"
+            className="font-bold uppercase mt-1 tracking-widest"
             style={{ 
               color: palette.accent, 
-              fontSize: `${0.625 * (styleSettings.footerFontSize / 100)}rem` 
+              fontSize: `${footerTextSize}rem` 
             }}
           >
-            {showProfession ? `${professionTitle} • ` : ''}{pharmacistName}
+            {showProfession && `${professionTitle} • `}{pharmacistName}
           </p>
         </div>
       </div>
