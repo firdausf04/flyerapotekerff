@@ -3,114 +3,147 @@ import { defaultStyleSettings } from '@/components/StyleEditor';
 
 export const PaperNoteLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
+  
+  // Split tips for two notes
+  const halfIndex = Math.ceil(topic.tips.length / 2);
+  const leftTips = topic.tips.slice(0, halfIndex);
+  const rightTips = topic.tips.slice(halfIndex);
   
   return (
     <div 
-      className="w-full h-full"
+      className="w-full h-full flex flex-col p-4 relative font-serif"
       style={{ 
         backgroundColor: palette.accent,
-        padding: styles.isPortrait ? '4%' : '4%',
-        paddingTop: styles.isPortrait ? '6%' : '4%',
-        paddingBottom: styles.isPortrait ? '10%' : '4%',
+        paddingTop: isPortrait ? '10%' : '4%',
+        paddingBottom: isPortrait ? '12%' : '4%'
       }}
     >
-      {/* Paper effect */}
-      <div 
-        className="w-full h-full rounded-lg p-5 flex flex-col relative"
-        style={{ 
-          backgroundColor: '#FFFEF5',
-          color: palette.text,
-          boxShadow: '3px 3px 0 rgba(0,0,0,0.1)',
-          backgroundImage: 'repeating-linear-gradient(transparent, transparent 27px, #E5E5E5 28px)'
-        }}
-      >
-        {/* Clip decoration */}
+      {/* Header - Sticky Note Title */}
+      <div className="text-center mb-4">
         <div 
-          className="absolute -top-1 left-6 w-6 h-7 rounded-b-full"
-          style={{ backgroundColor: palette.primary }}
-        />
-
-        {/* Header stamp */}
-        <div className="flex items-start justify-between mb-2" style={styles.headerShape}>
-          <div 
-            className="px-3 py-1 rounded border-2 border-dashed transform -rotate-2"
-            style={{ borderColor: palette.primary, color: palette.primary }}
-          >
-            <span style={{ marginRight: '0.25rem', ...styles.headerIcon }}>{topic.icon}</span>
-            <span className="font-bold" style={styles.headerText}>{headerLabel.toUpperCase()}</span>
-          </div>
-          <div 
-            className="rounded-full border-2 flex items-center justify-center"
+          className="inline-block px-4 py-2 shadow-sm transform -rotate-2"
+          style={{ backgroundColor: palette.secondary }}
+        >
+          <h1 
+            className="font-bold"
             style={{ 
-              borderColor: palette.secondary, 
-              color: palette.secondary,
-              ...styles.headerIcon
+              color: palette.text, 
+              fontSize: `${1.5 * (styleSettings.titleSize / 100)}rem` 
             }}
           >
-            Rx
-          </div>
+            {topic.icon} {topic.title}
+          </h1>
         </div>
-
-        {/* Title */}
-        <h1 
-          className="font-bold mb-0.5 underline decoration-wavy decoration-1"
-          style={{ color: palette.primary, textDecorationColor: palette.secondary, fontSize: styles.title.fontSize }}
+        <p 
+          className="mt-2 italic opacity-70"
+          style={{ 
+            color: palette.text, 
+            fontSize: `${0.75 * (styleSettings.subtitleSize / 100)}rem` 
+          }}
         >
-          {topic.title}
-        </h1>
-        <p className="italic opacity-70 mb-3" style={styles.subtitle}>{topic.subtitle}</p>
+          {topic.subtitle}
+        </p>
+      </div>
 
-        {/* Tips as checklist */}
-        <div className="flex-1 flex flex-col gap-2">
-          {topic.tips.map((tip, index) => (
-            <div 
-              key={index} 
-              className="flex-1 flex items-start gap-3"
-              style={{ 
-                transform: `scale(${styles.shapeScale})`,
-                transformOrigin: 'left center'
-              }}
-            >
-              <div 
-                className="rounded border-2 flex-shrink-0 mt-0.5 flex items-center justify-center"
-                style={{ 
-                  borderColor: palette.primary, 
-                  color: palette.primary,
-                  width: styles.badge.width,
-                  height: styles.badge.height,
-                  fontSize: styles.tipXs.fontSize
-                }}
-              >
-                ✓
-              </div>
-              <p className="leading-snug" style={styles.tip}>{tip}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Signature area */}
+      {/* Two Paper Notes */}
+      <div className="flex-1 grid grid-rows-2 gap-3">
+        {/* Top Note - Yellow tint */}
         <div 
-          className="mt-3 pt-2 border-t-2 border-dashed"
-          style={{ borderColor: palette.accent, ...styles.footerShape }}
+          className="p-4 shadow-md transform rotate-1 relative"
+          style={{ backgroundColor: '#FFFEF0' }}
         >
-          <div className="flex items-end justify-between">
-            <div>
-              <p style={{ opacity: 0.5, ...styles.footerText }}>Dibuat oleh:</p>
-              <p 
-                className="font-bold italic"
-                style={{ fontFamily: 'cursive', color: palette.primary, ...styles.footerTextLg }}
-              >
-                {pharmacistName}
-              </p>
-            </div>
-            <div 
-              className="px-3 py-1 rounded font-bold"
-              style={{ backgroundColor: palette.secondary, color: palette.background, ...styles.footerText }}
-            >
-              💊 {showProfession ? professionTitle.toUpperCase() : 'FARMASI'}
-            </div>
-          </div>
+          {/* Pushpin */}
+          <div 
+            className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full shadow-sm"
+            style={{ backgroundColor: palette.primary }}
+          />
+          
+          <h3 
+            className="font-bold border-b pb-1 mb-2"
+            style={{ 
+              borderColor: palette.accent,
+              color: palette.text,
+              fontSize: `${1 * (styleSettings.tipSize / 100)}rem` 
+            }}
+          >
+            ✓ Langkah Penting
+          </h3>
+          <p 
+            className="mb-2 opacity-80"
+            style={{ 
+              color: palette.text,
+              fontSize: `${0.875 * (styleSettings.tipSize / 100)}rem` 
+            }}
+          >
+            Yang harus dilakukan:
+          </p>
+          <ul 
+            className="list-disc ml-4 space-y-1"
+            style={{ 
+              color: palette.text,
+              fontSize: `${0.75 * (styleSettings.tipSize / 100)}rem` 
+            }}
+          >
+            {leftTips.map((tip, i) => (
+              <li key={i} className="leading-snug">{tip}</li>
+            ))}
+          </ul>
         </div>
+
+        {/* Bottom Note - Blue tint */}
+        <div 
+          className="p-4 shadow-md transform -rotate-1 relative"
+          style={{ backgroundColor: '#F0F8FF' }}
+        >
+          {/* Pushpin */}
+          <div 
+            className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full shadow-sm"
+            style={{ backgroundColor: palette.secondary }}
+          />
+          
+          <h3 
+            className="font-bold border-b pb-1 mb-2"
+            style={{ 
+              borderColor: palette.accent,
+              color: palette.text,
+              fontSize: `${1 * (styleSettings.tipSize / 100)}rem` 
+            }}
+          >
+            📌 Perlu Diingat
+          </h3>
+          <p 
+            className="mb-2 opacity-80"
+            style={{ 
+              color: palette.text,
+              fontSize: `${0.875 * (styleSettings.tipSize / 100)}rem` 
+            }}
+          >
+            Hal penting lainnya:
+          </p>
+          <ul 
+            className="list-disc ml-4 space-y-1"
+            style={{ 
+              color: palette.text,
+              fontSize: `${0.75 * (styleSettings.tipSize / 100)}rem` 
+            }}
+          >
+            {rightTips.map((tip, i) => (
+              <li key={i} className="leading-snug">{tip}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div 
+        className="mt-3 text-center font-bold opacity-70"
+        style={{ 
+          color: palette.text,
+          fontSize: `${0.75 * (styleSettings.footerFontSize / 100)}rem` 
+        }}
+      >
+        {showProfession ? `${professionTitle} • ` : ''}{pharmacistName}
       </div>
     </div>
   );
