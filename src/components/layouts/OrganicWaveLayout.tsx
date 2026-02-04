@@ -287,7 +287,7 @@ export const OrganicWaveLayout = ({
         
         <div 
           className="p-3 text-center relative z-10"
-          style={{ paddingBottom: isPortrait ? '4%' : '1%' }}
+          style={{ marginTop: '-4%' }}
         >
           <p 
             className="text-xs font-bold italic"
