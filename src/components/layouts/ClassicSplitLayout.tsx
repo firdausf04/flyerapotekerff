@@ -1,147 +1,151 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
+// Helper function to get contrast color
+const getContrastColor = (hexColor: string): string => {
+  const hex = hexColor.replace('#', '');
+  const r = parseInt(hex.substr(0, 2), 16);
+  const g = parseInt(hex.substr(2, 2), 16);
+  const b = parseInt(hex.substr(4, 2), 16);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance > 0.5 ? '#1a1a2e' : '#ffffff';
+};
+
 export const ClassicSplitLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
+  const isPortrait = format === 'tiktok-story';
   
+  // Split tips for two columns
   const halfIndex = Math.ceil(topic.tips.length / 2);
   const leftTips = topic.tips.slice(0, halfIndex);
   const rightTips = topic.tips.slice(halfIndex);
   
-  const renderPharmacyLogo = () => {
-    if (!showPharmacyLogo) return null;
-    if (pharmacyLogo) {
-      return (
-        <img 
-          src={pharmacyLogo} 
-          alt="Logo Apotek" 
-          className="rounded-full object-cover"
-          style={{ ...styles.footerIcon }}
-        />
-      );
+  const sections = [
+    { 
+      title: 'Langkah Tepat', 
+      guidelineTitle: '✓',
+      guidelineText: 'Yang Harus Dilakukan',
+      tips: leftTips,
+      isLeft: true
+    },
+    { 
+      title: 'Perlu Diperhatikan', 
+      guidelineTitle: '!',
+      guidelineText: 'Hal Penting',
+      tips: rightTips,
+      isLeft: false
     }
-    return (
-      <div 
-        className="rounded-full flex items-center justify-center"
-        style={{ backgroundColor: palette.primary, color: palette.background, ...styles.footerIcon }}
-      >
-        💊
-      </div>
-    );
-  };
+  ];
   
   return (
     <div 
       className="w-full h-full flex flex-col"
-      style={{ 
-        backgroundColor: palette.background, 
-        color: palette.text,
-        padding: styles.isPortrait ? '6%' : '5%',
-        paddingTop: styles.isPortrait ? '10%' : '5%',
-        paddingBottom: styles.isPortrait ? '14%' : '5%',
-      }}
+      style={{ backgroundColor: palette.accent }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between mb-3" style={styles.headerShape}>
-        <div className="flex items-center gap-2">
-          <span style={styles.headerIcon}>{topic.icon}</span>
-          <div 
-            className="px-3 py-1 rounded font-semibold border-2"
-            style={{ 
-              borderColor: palette.primary, 
-              color: palette.primary,
-              ...styles.headerText
-            }}
-          >
-            {headerLabel}
-          </div>
-        </div>
-      </div>
-
-      {/* Title Section */}
-      <div className="mb-3 pb-2 border-b-2" style={{ borderColor: palette.accent }}>
+      <div 
+        className="text-center border-b-4 py-3 px-4"
+        style={{ 
+          borderColor: palette.accent,
+          paddingTop: isPortrait ? '10%' : '3%'
+        }}
+      >
+        <span 
+          className="px-3 py-1 rounded-full text-xs font-bold uppercase"
+          style={{ 
+            backgroundColor: palette.background, 
+            color: getContrastColor(palette.background) 
+          }}
+        >
+          💊 Edukasi Farmasi
+        </span>
         <h1 
-          className="font-bold leading-tight"
-          style={{ color: palette.primary, ...styles.title }}
+          className="font-extrabold leading-tight uppercase mt-2"
+          style={{ 
+            color: palette.primary, 
+            fontSize: `${2.25 * (styleSettings.titleSize / 100)}rem` 
+          }}
         >
           {topic.title}
         </h1>
-        <p className="opacity-70 mt-1" style={styles.subtitle}>{topic.subtitle}</p>
+        <p 
+          className="font-bold"
+          style={{ 
+            color: getContrastColor(palette.accent), 
+            fontSize: `${1.1 * (styleSettings.subtitleSize / 100)}rem` 
+          }}
+        >
+          {topic.subtitle}
+        </p>
       </div>
 
-      {/* Two Column Tips */}
-      <div className="flex-1 grid grid-cols-2 gap-3">
-        {/* Left Column */}
-        <div 
-          className="rounded-lg p-3 flex flex-col gap-2"
-          style={{ backgroundColor: palette.primary, color: palette.background }}
-        >
-          {leftTips.map((tip, index) => (
-            <div 
-              key={index}
-              className="flex-1 flex items-start gap-2"
-              style={{ transform: `scale(${styles.shapeScale})`, transformOrigin: 'top left' }}
+      {/* Two Column Content */}
+      <div className="flex-1 grid grid-cols-2 gap-1 p-1">
+        {sections.map((section, idx) => (
+          <div 
+            key={idx} 
+            className={`flex flex-col h-full p-3 relative overflow-hidden ${
+              idx === 0 ? 'rounded-tl-xl rounded-bl-xl' : 'rounded-tr-xl rounded-br-xl'
+            }`}
+            style={{ 
+              backgroundColor: idx === 0 ? palette.secondary : palette.background, 
+              color: idx === 0 ? '#FFFFFF' : palette.text 
+            }}
+          >
+            {/* Section Title */}
+            <h2 
+              className="font-bold uppercase mb-2 relative z-10"
+              style={{ fontSize: `${1.25 * (styleSettings.tipSize / 100)}rem` }}
             >
-              <div 
-                className="rounded-full font-bold flex-shrink-0 flex items-center justify-center"
-                style={{ 
-                  backgroundColor: palette.background, 
-                  color: palette.primary,
-                  ...styles.badge
-                }}
-              >
-                {index + 1}
-              </div>
-              <p className="leading-snug" style={styles.tipSm}>{tip}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Right Column */}
-        <div 
-          className="rounded-lg p-3 flex flex-col gap-2"
-          style={{ backgroundColor: palette.accent }}
-        >
-          {rightTips.map((tip, index) => (
+              {section.title}
+            </h2>
+            
+            {/* Background Icon */}
             <div 
-              key={index}
-              className="flex-1 flex items-start gap-2"
-              style={{ transform: `scale(${styles.shapeScale})`, transformOrigin: 'top left' }}
+              className="absolute bottom-[-10px] right-[-10px] opacity-20 pointer-events-none text-6xl"
+              style={{ 
+                width: `${8 * (styleSettings.shapeScale / 100)}rem`, 
+                height: `${8 * (styleSettings.shapeScale / 100)}rem`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}
             >
-              <div 
-                className="rounded-full font-bold flex-shrink-0 flex items-center justify-center"
-                style={{ 
-                  backgroundColor: palette.primary, 
-                  color: palette.background,
-                  ...styles.badge
-                }}
-              >
-                {halfIndex + index + 1}
-              </div>
-              <p className="leading-snug" style={styles.tipSm}>{tip}</p>
+              {topic.icon}
             </div>
-          ))}
-        </div>
+            
+            {/* Guideline Box */}
+            <div 
+              className="p-2 rounded mb-2 relative z-10 font-bold shadow-sm bg-white/90 text-black"
+              style={{ fontSize: `${0.9 * (styleSettings.tipSize / 100)}rem` }}
+            >
+              {section.guidelineTitle} {section.guidelineText}
+            </div>
+            
+            {/* Tips List */}
+            <ul 
+              className="list-disc ml-4 font-semibold relative z-10 space-y-1"
+              style={{ fontSize: `${0.9 * (styleSettings.tipSize / 100)}rem` }}
+            >
+              {section.tips.map((tip, i) => (
+                <li key={i} className="leading-snug">{tip}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
       {/* Footer */}
       <div 
-        className="mt-3 pt-2 border-t-2 flex items-center justify-between"
-        style={{ borderColor: palette.accent, ...styles.footerShape }}
+        className="text-center font-black uppercase py-2 px-4"
+        style={{ 
+          backgroundColor: palette.primary, 
+          color: palette.background, 
+          fontSize: `${0.9 * (styleSettings.footerFontSize / 100)}rem`,
+          paddingBottom: isPortrait ? '10%' : '2%'
+        }}
       >
-        <div className="flex items-center gap-2">
-          {renderPharmacyLogo()}
-          <div>
-            {showProfession && <p style={{ opacity: 0.6, ...styles.footerText }}>{professionTitle}</p>}
-            <p className="font-bold" style={{ color: palette.primary, ...styles.footerTextLg }}>{pharmacistName}</p>
-          </div>
-        </div>
-        <div 
-          className="px-3 py-1 rounded font-semibold border-2"
-          style={{ borderColor: palette.primary, color: palette.primary, ...styles.footerText }}
-        >
-          Konsultasi
-        </div>
+        {showProfession ? `${professionTitle} • ` : ''}{pharmacistName}
       </div>
     </div>
   );
