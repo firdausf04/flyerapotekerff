@@ -50,31 +50,31 @@ export const NeoBrutalistLayout = ({ topic, palette, pharmacistName, headerLabel
         <p className="font-bold" style={styles.subtitle}>{topic.subtitle}</p>
       </div>
 
-      {/* Tips - Brutal boxes */}
-      <div className="flex-1 flex flex-col gap-2">
+      {/* Tips - Brutal boxes - 2 columns */}
+      <div className="flex-1 grid grid-cols-2 gap-2">
         {topic.tips.map((tip, index) => (
           <div 
             key={index}
-            className="flex-1 flex items-start gap-3 p-3 border-2"
+            className="p-2 border-2 flex flex-col gap-1"
             style={{ 
               backgroundColor: palette.background,
               borderColor: palette.text,
-              boxShadow: `3px 3px 0 ${palette.text}`,
+              boxShadow: `2px 2px 0 ${palette.text}`,
               transform: `scale(${styles.shapeScale})`,
               transformOrigin: 'center center'
             }}
           >
             <div 
-              className="font-black flex-shrink-0 border-2 flex items-center justify-center"
+              className="font-black border-2 flex items-center justify-center self-start"
               style={{ 
                 backgroundColor: palette.secondary,
                 borderColor: palette.text,
-                ...styles.badgeLg
+                ...styles.badge
               }}
             >
               {index + 1}
             </div>
-            <p className="font-semibold leading-snug" style={styles.tip}>{tip}</p>
+            <p className="font-semibold leading-snug" style={styles.tipSm}>{tip}</p>
           </div>
         ))}
       </div>

@@ -64,12 +64,12 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, headerLabel = 
           </p>
         </div>
 
-        {/* Tips as columns */}
-        <div className={`flex-1 flex flex-col ${isPortrait ? 'gap-3' : 'gap-2'}`}>
+        {/* Tips as 2 columns */}
+        <div className={`flex-1 grid grid-cols-2 ${isPortrait ? 'gap-3' : 'gap-2'}`}>
           {topic.tips.map((tip, index) => (
             <div 
               key={index}
-              className="flex-1 flex gap-3 pb-2 border-b"
+              className="flex flex-col gap-1 pb-2 border-b"
               style={{ borderColor: palette.text + '15' }}
             >
               <span 
@@ -77,13 +77,13 @@ export const EditorialLayout = ({ topic, palette, pharmacistName, headerLabel = 
                 style={{ 
                   color: palette.primary,
                   fontFamily: 'Georgia, serif',
-                  ...styles.titleLg
+                  ...styles.badge
                 }}
               >
                 {index + 1}
               </span>
               <p 
-                className="leading-snug flex-1"
+                className="leading-snug"
                 style={{ color: palette.text, ...styles.tipSm }}
               >
                 {tip}

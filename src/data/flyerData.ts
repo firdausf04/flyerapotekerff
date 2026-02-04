@@ -171,7 +171,7 @@ export const layouts: Layout[] = [
   { id: 'neon-glow', name: 'Neon Glow', description: 'Latar gelap dengan aksen neon', columns: 1 },
   { id: 'minimalist', name: 'Minimalist', description: 'Bersih, font besar, ilustrasi tengah', columns: 1 },
   { id: 'comic-pop', name: 'Comic Pop', description: 'Gaya komik dengan panel & bubble', columns: 2 },
-  { id: 'neo-brutalist', name: 'Neo-Brutalist', description: 'Gaya tegas, garis tebal, kontras', columns: 1 },
+  { id: 'neo-brutalist', name: 'Neo-Brutalist', description: 'Gaya tegas, garis tebal, kontras', columns: 2 },
   { id: 'aurora-gradient', name: 'Aurora Gradient', description: 'Latar gradasi warna halus', columns: 1 },
   { id: 'split-screen', name: 'Split Screen', description: 'Perbandingan kiri dan kanan', columns: 2 },
   { id: 'first-aid', name: 'First Aid Kit', description: 'Visual tas P3K', columns: 1 },

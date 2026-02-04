@@ -47,12 +47,12 @@ export const ComicPopLayout = ({ topic, palette, pharmacistName, headerLabel = '
         </div>
       </div>
 
-      {/* Tips list */}
-      <div className="flex-1 flex flex-col gap-2">
+      {/* Tips list - 2 columns */}
+      <div className="flex-1 grid grid-cols-2 gap-2">
         {topic.tips.map((tip, index) => (
           <div 
             key={index}
-            className="flex-1 p-3 border-2 flex items-start gap-2"
+            className="p-2 border-2 flex flex-col gap-1"
             style={{ 
               backgroundColor: index % 2 === 0 ? palette.accent : palette.background,
               borderColor: palette.text,
@@ -61,12 +61,12 @@ export const ComicPopLayout = ({ topic, palette, pharmacistName, headerLabel = '
             }}
           >
             <div 
-              className="font-black flex-shrink-0"
-              style={{ color: palette.primary, fontSize: styles.title.fontSize }}
+              className="font-black"
+              style={{ color: palette.primary, ...styles.badgeLg }}
             >
               #{index + 1}
             </div>
-            <p className="font-semibold leading-snug" style={styles.tip}>{tip}</p>
+            <p className="font-semibold leading-snug" style={styles.tipSm}>{tip}</p>
           </div>
         ))}
       </div>
