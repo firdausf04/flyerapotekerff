@@ -17,6 +17,7 @@ const getContrastColor = (hexColor: string): string => {
 export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed', secondColumnTitle = 'Perhatikan', secondColumnSubtitle = 'Hal penting' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
+  const headerIconScale = styleSettings.headerShapeScale / 100;
   
   // Split tips for two cards
   const halfIndex = Math.ceil(topic.tips.length / 2);
@@ -42,7 +43,10 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
         >
           <div 
             className="inline-block px-3 py-1 rounded-full mb-2"
-            style={{ backgroundColor: palette.secondary }}
+            style={{ 
+              backgroundColor: palette.secondary,
+              transform: `scale(${headerIconScale})`
+            }}
           >
             <p 
               className="text-[10px] font-bold uppercase tracking-widest"
