@@ -1,6 +1,7 @@
-import { layouts, LayoutType } from '@/data/flyerData';
+import { useState } from 'react';
+import { layouts, LayoutType, LayoutColumns } from '@/data/flyerData';
 import { cn } from '@/lib/utils';
-import { Grid3X3, CreditCard, Waves, FileText, Sparkles, Minus, MessageCircle, Square, Palette, Columns, Cross, Layers, Contrast, Box, Newspaper, MessagesSquare, LayoutGrid, FileCode, SplitSquareVertical, Lightbulb, LayoutDashboard, Clock, HelpCircle, Table, Building2, Blend, Users } from 'lucide-react';
+import { Grid3X3, CreditCard, Waves, FileText, Sparkles, Minus, MessageCircle, Square, Palette, Columns, Cross, Layers, Contrast, Box, Newspaper, MessagesSquare, LayoutGrid, FileCode, SplitSquareVertical, Lightbulb, LayoutDashboard, Clock, HelpCircle, Table, Building2, Blend, Users, Columns2, Columns3 } from 'lucide-react';
 
 const layoutIcons: Record<LayoutType, React.ReactNode> = {
   'modern-grid': <Grid3X3 className="w-5 h-5" />,
@@ -32,17 +33,52 @@ const layoutIcons: Record<LayoutType, React.ReactNode> = {
   'consultation-split': <Users className="w-5 h-5" />,
 };
 
+type ColumnFilter = 'all' | 1 | 2;
+
 interface LayoutSelectorProps {
   selected: LayoutType;
   onSelect: (layout: LayoutType) => void;
 }
 
 export const LayoutSelector = ({ selected, onSelect }: LayoutSelectorProps) => {
+  const [columnFilter, setColumnFilter] = useState<ColumnFilter>('all');
+
+  const filteredLayouts = columnFilter === 'all' 
+    ? layouts 
+    : layouts.filter(layout => layout.columns === columnFilter);
+
+  const filterOptions: { value: ColumnFilter; label: string; icon: React.ReactNode }[] = [
+    { value: 'all', label: 'Semua', icon: <LayoutGrid className="w-4 h-4" /> },
+    { value: 1, label: '1 Kolom', icon: <Columns2 className="w-4 h-4" /> },
+    { value: 2, label: '2 Kolom', icon: <Columns3 className="w-4 h-4" /> },
+  ];
+
   return (
     <div className="space-y-3">
       <h3 className="text-sm font-semibold text-foreground">Layout Flyer</h3>
-      <div className="grid grid-cols-2 gap-2 max-h-[280px] overflow-y-auto pr-1">
-        {layouts.map((layout) => (
+      
+      {/* Column Filter */}
+      <div className="flex gap-1 p-1 bg-muted rounded-lg">
+        {filterOptions.map((option) => (
+          <button
+            key={String(option.value)}
+            onClick={() => setColumnFilter(option.value)}
+            className={cn(
+              "flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-medium transition-all",
+              columnFilter === option.value
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {option.icon}
+            <span>{option.label}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Layout Grid */}
+      <div className="grid grid-cols-2 gap-2 max-h-[240px] overflow-y-auto pr-1">
+        {filteredLayouts.map((layout) => (
           <button
             key={layout.id}
             onClick={() => onSelect(layout.id)}
@@ -54,11 +90,21 @@ export const LayoutSelector = ({ selected, onSelect }: LayoutSelectorProps) => {
                 : "border-border bg-card"
             )}
           >
-            <div className={cn(
-              "p-2 rounded-md",
-              selected === layout.id ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
-            )}>
-              {layoutIcons[layout.id]}
+            <div className="flex items-center justify-between w-full">
+              <div className={cn(
+                "p-2 rounded-md",
+                selected === layout.id ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+              )}>
+                {layoutIcons[layout.id]}
+              </div>
+              <span className={cn(
+                "text-[10px] px-1.5 py-0.5 rounded-full",
+                layout.columns === 1 
+                  ? "bg-secondary text-secondary-foreground" 
+                  : "bg-accent text-accent-foreground"
+              )}>
+                {layout.columns} Kolom
+              </span>
             </div>
             <div>
               <p className="text-xs font-medium text-foreground">{layout.name}</p>
@@ -67,6 +113,12 @@ export const LayoutSelector = ({ selected, onSelect }: LayoutSelectorProps) => {
           </button>
         ))}
       </div>
+
+      {filteredLayouts.length === 0 && (
+        <p className="text-xs text-muted-foreground text-center py-4">
+          Tidak ada layout dengan filter ini
+        </p>
+      )}
     </div>
   );
 };
