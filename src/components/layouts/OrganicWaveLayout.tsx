@@ -266,7 +266,8 @@ export const OrganicWaveLayout = ({
         className="relative mt-auto"
         style={{ 
           backgroundColor: palette.primary,
-          transform: `translate(${footerOffsetX}px, ${footerOffsetY}px)`
+          transform: `translate(${footerOffsetX}px, ${footerOffsetY - 6}px)`,
+          marginTop: '-6%'
         }}
       >
         {/* Wave SVG top - scales with footer */}
@@ -287,7 +288,6 @@ export const OrganicWaveLayout = ({
         
         <div 
           className="p-3 text-center relative z-10"
-          style={{ marginTop: '-4%' }}
         >
           <p 
             className="text-xs font-bold italic"
