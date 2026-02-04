@@ -227,7 +227,7 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
           <Slider
             value={[settings.contentShapeOffsetY]}
             onValueChange={(v) => handleChange('contentShapeOffsetY', v)}
-            min={-60}
+            min={-70}
             max={50}
             step={5}
             className="w-full"
