@@ -17,21 +17,24 @@ const getContrastColor = (hexColor: string): string => {
 export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed', secondColumnTitle = 'Perhatikan', secondColumnSubtitle = 'Hal penting' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
-  const waveScale = styleSettings.headerShapeScale / 100;
-  
-  // Base wave height and header height calculations
-  const baseWaveHeight = 48;
-  const waveHeight = Math.round(baseWaveHeight * waveScale);
+  // NOTE:
+  // Sebelumnya wave cuma berubah kecil (24px–72px) + dikompensasi oleh tinggi header/margin,
+  // sehingga secara visual terlihat “tidak berubah”. Di sini scaling dibuat lebih terasa.
+  const rawWaveScale = (styleSettings.headerShapeScale ?? 100) / 100; // 0.5 .. 1.5
+  const waveIntensity = 0.6 + rawWaveScale * 0.9; // 1.05 .. 1.95 (lebih terasa)
+
   const baseHeaderHeight = isPortrait ? 22 : 28;
-  const headerHeightPercent = baseHeaderHeight + (waveScale - 1) * 5; // Adjust header slightly based on wave
-  
-  // Content margin adjusts based on wave scale
+  const headerHeightPercent = baseHeaderHeight;
+
+  const baseWaveHeight = 56;
+  const waveHeight = Math.round(baseWaveHeight * waveIntensity);
+
   const baseContentMargin = isPortrait ? 26 : 30;
-  const contentMarginPercent = baseContentMargin + (waveScale - 1) * 3;
-  
-  // Footer wave calculations
-  const footerWaveHeight = Math.round(24 * waveScale);
-  const footerWaveTop = Math.round(-20 * waveScale);
+  // Tambah margin sedikit saja (jangan kompensasi penuh), supaya perbedaan wave tetap terlihat.
+  const contentMarginPercent = baseContentMargin + (waveIntensity - 1) * 4;
+
+  const footerWaveHeight = Math.round(32 * waveIntensity);
+  const footerWaveTop = Math.round(-26 * waveIntensity);
   
   // Split tips for two cards
   const halfIndex = Math.ceil(topic.tips.length / 2);
@@ -92,7 +95,9 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
           style={{ 
             color: palette.background,
             height: `${waveHeight}px`,
-            transform: `translateY(${Math.round((waveScale - 1) * 10)}px)`
+            transformOrigin: 'bottom',
+            // Scale Y yang lebih terlihat daripada hanya mengubah height beberapa px
+            transform: `scaleY(${waveIntensity})`
           }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
