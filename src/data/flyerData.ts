@@ -67,7 +67,8 @@ export type LayoutType =
   | 'consultation-split'
   | 'organic-wave'
   | 'classic-split'
-  | 'geometric';
+  | 'geometric'
+  | 'comparison-bold';
 
 export type TopicType = 
   | 'random' 
@@ -197,6 +198,7 @@ export const layouts: Layout[] = [
   { id: 'organic-wave', name: 'Organic Wave', description: 'Elemen gelombang organik natural', columns: 1 },
   { id: 'classic-split', name: 'Classic Split', description: 'Dua kolom klasik elegan', columns: 2 },
   { id: 'geometric', name: 'Geometric', description: 'Bentuk geometris modern dan bold', columns: 1 },
+  { id: 'comparison-bold', name: 'Comparison Bold', description: 'Do vs Don\'t dengan style bold dan overlay', columns: 2 },
 ];
 
 export const topics: Topic[] = [

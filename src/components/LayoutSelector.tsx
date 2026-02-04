@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { layouts, LayoutType, LayoutColumns } from '@/data/flyerData';
 import { cn } from '@/lib/utils';
-import { Grid3X3, CreditCard, Waves, FileText, Sparkles, Minus, MessageCircle, Square, Palette, Columns, Cross, Layers, Contrast, Box, Newspaper, MessagesSquare, LayoutGrid, FileCode, SplitSquareVertical, Lightbulb, LayoutDashboard, Clock, HelpCircle, Table, Building2, Blend, Users, Columns2, Columns3 } from 'lucide-react';
+import { Grid3X3, CreditCard, Waves, FileText, Sparkles, Minus, MessageCircle, Square, Palette, Columns, Cross, Layers, Contrast, Box, Newspaper, MessagesSquare, LayoutGrid, FileCode, SplitSquareVertical, Lightbulb, LayoutDashboard, Clock, HelpCircle, Table, Building2, Blend, Users, Columns2, Columns3, RefreshCw } from 'lucide-react';
 
 const layoutIcons: Record<LayoutType, React.ReactNode> = {
   'modern-grid': <Grid3X3 className="w-5 h-5" />,
@@ -34,6 +34,7 @@ const layoutIcons: Record<LayoutType, React.ReactNode> = {
   'organic-wave': <Waves className="w-5 h-5" />,
   'classic-split': <Columns className="w-5 h-5" />,
   'geometric': <Box className="w-5 h-5" />,
+  'comparison-bold': <RefreshCw className="w-5 h-5" />,
 };
 
 type ColumnFilter = 'all' | 1 | 2;

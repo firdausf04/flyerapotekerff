@@ -30,6 +30,7 @@ import { ConsultationSplitLayout } from './layouts/ConsultationSplitLayout';
 import { OrganicWaveLayout } from './layouts/OrganicWaveLayout';
 import { ClassicSplitLayout } from './layouts/ClassicSplitLayout';
 import { GeometricLayout } from './layouts/GeometricLayout';
+import { ComparisonBoldLayout } from './layouts/ComparisonBoldLayout';
 
 interface FlyerPreviewProps {
   layout: LayoutType;
@@ -95,6 +96,7 @@ export const FlyerPreview = ({
     'organic-wave': <OrganicWaveLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
     'classic-split': <ClassicSplitLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
     'geometric': <GeometricLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'comparison-bold': <ComparisonBoldLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
   };
   return (
     <div 
