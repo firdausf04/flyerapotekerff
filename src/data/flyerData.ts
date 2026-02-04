@@ -135,10 +135,13 @@ export type PaletteType =
   | 'royal-purple'
   | 'sky-cream';
 
+export type LayoutColumns = 1 | 2;
+
 export interface Layout {
   id: LayoutType;
   name: string;
   description: string;
+  columns: LayoutColumns;
 }
 
 export interface Topic {
@@ -161,33 +164,33 @@ export interface Palette {
 }
 
 export const layouts: Layout[] = [
-  { id: 'modern-grid', name: 'Modern Grid', description: 'Gabungan gaya klasik & bento grid' },
-  { id: 'modern-card', name: 'Modern Card', description: 'Gaya kartu yang bersih' },
-  { id: 'abstract-shape', name: 'Abstract Shape', description: 'Elemen gelombang dan geometris' },
-  { id: 'paper-note', name: 'Paper Note', description: 'Gaya catatan kertas medis' },
-  { id: 'neon-glow', name: 'Neon Glow', description: 'Latar gelap dengan aksen neon' },
-  { id: 'minimalist', name: 'Minimalist', description: 'Bersih, font besar, ilustrasi tengah' },
-  { id: 'comic-pop', name: 'Comic Pop', description: 'Gaya komik dengan panel & bubble' },
-  { id: 'neo-brutalist', name: 'Neo-Brutalist', description: 'Gaya tegas, garis tebal, kontras' },
-  { id: 'aurora-gradient', name: 'Aurora Gradient', description: 'Latar gradasi warna halus' },
-  { id: 'split-screen', name: 'Split Screen', description: 'Perbandingan kiri dan kanan' },
-  { id: 'first-aid', name: 'First Aid Kit', description: 'Visual tas P3K' },
-  { id: 'glassmorphism', name: 'Glassmorphism', description: 'Efek kaca transparan modern' },
-  { id: 'duotone', name: 'Duotone', description: 'Kombinasi dua warna kontras' },
-  { id: 'claymorphism', name: 'Claymorphism', description: 'Efek 3D soft clay modern' },
-  { id: 'editorial', name: 'Editorial', description: 'Gaya majalah profesional' },
-  { id: 'chat-bubble', name: 'Chat Bubble', description: 'Gaya percakapan WhatsApp' },
-  { id: 'bento-grid', name: 'Bento Grid', description: 'Grid asimetris ala Jepang' },
-  { id: 'medical-blueprint', name: 'Medical Blueprint', description: 'Gaya cetak biru teknis medis' },
-  { id: 'do-dont', name: 'Do & Don\'t Split', description: 'Dua kolom kontras untuk koreksi miskonsepsi' },
-  { id: 'problem-solution', name: 'Problem – Solution', description: 'Masalah di atas, solusi di bawah' },
-  { id: 'icon-matrix', name: 'Icon Matrix', description: 'Grid ikon dengan teks pendek' },
-  { id: 'timeline', name: 'Timeline / Journey', description: 'Alur waktu kronologis' },
-  { id: 'qa-card', name: 'Q&A Card', description: 'Format tanya-jawab konsultasi' },
-  { id: 'comparison-card', name: 'Comparison Card', description: 'Tabel perbandingan literasi obat' },
-  { id: 'corporate-clean', name: 'Corporate Clean', description: 'Warna biru/abu formal institusional' },
-  { id: 'gradient-mesh', name: 'Gradient Mesh', description: 'Gradasi kompleks modern premium' },
-  { id: 'consultation-split', name: 'Consultation Split', description: 'Dua kolom konsultasi apoteker profesional' },
+  { id: 'modern-grid', name: 'Modern Grid', description: 'Gabungan gaya klasik & bento grid', columns: 1 },
+  { id: 'modern-card', name: 'Modern Card', description: 'Gaya kartu yang bersih', columns: 1 },
+  { id: 'abstract-shape', name: 'Abstract Shape', description: 'Elemen gelombang dan geometris', columns: 1 },
+  { id: 'paper-note', name: 'Paper Note', description: 'Gaya catatan kertas medis', columns: 1 },
+  { id: 'neon-glow', name: 'Neon Glow', description: 'Latar gelap dengan aksen neon', columns: 1 },
+  { id: 'minimalist', name: 'Minimalist', description: 'Bersih, font besar, ilustrasi tengah', columns: 1 },
+  { id: 'comic-pop', name: 'Comic Pop', description: 'Gaya komik dengan panel & bubble', columns: 2 },
+  { id: 'neo-brutalist', name: 'Neo-Brutalist', description: 'Gaya tegas, garis tebal, kontras', columns: 1 },
+  { id: 'aurora-gradient', name: 'Aurora Gradient', description: 'Latar gradasi warna halus', columns: 1 },
+  { id: 'split-screen', name: 'Split Screen', description: 'Perbandingan kiri dan kanan', columns: 2 },
+  { id: 'first-aid', name: 'First Aid Kit', description: 'Visual tas P3K', columns: 1 },
+  { id: 'glassmorphism', name: 'Glassmorphism', description: 'Efek kaca transparan modern', columns: 1 },
+  { id: 'duotone', name: 'Duotone', description: 'Kombinasi dua warna kontras', columns: 1 },
+  { id: 'claymorphism', name: 'Claymorphism', description: 'Efek 3D soft clay modern', columns: 1 },
+  { id: 'editorial', name: 'Editorial', description: 'Gaya majalah profesional', columns: 2 },
+  { id: 'chat-bubble', name: 'Chat Bubble', description: 'Gaya percakapan WhatsApp', columns: 1 },
+  { id: 'bento-grid', name: 'Bento Grid', description: 'Grid asimetris ala Jepang', columns: 2 },
+  { id: 'medical-blueprint', name: 'Medical Blueprint', description: 'Gaya cetak biru teknis medis', columns: 1 },
+  { id: 'do-dont', name: 'Do & Don\'t Split', description: 'Dua kolom kontras untuk koreksi miskonsepsi', columns: 2 },
+  { id: 'problem-solution', name: 'Problem – Solution', description: 'Masalah di atas, solusi di bawah', columns: 1 },
+  { id: 'icon-matrix', name: 'Icon Matrix', description: 'Grid ikon dengan teks pendek', columns: 2 },
+  { id: 'timeline', name: 'Timeline / Journey', description: 'Alur waktu kronologis', columns: 1 },
+  { id: 'qa-card', name: 'Q&A Card', description: 'Format tanya-jawab konsultasi', columns: 1 },
+  { id: 'comparison-card', name: 'Comparison Card', description: 'Tabel perbandingan literasi obat', columns: 2 },
+  { id: 'corporate-clean', name: 'Corporate Clean', description: 'Warna biru/abu formal institusional', columns: 1 },
+  { id: 'gradient-mesh', name: 'Gradient Mesh', description: 'Gradasi kompleks modern premium', columns: 1 },
+  { id: 'consultation-split', name: 'Consultation Split', description: 'Dua kolom konsultasi apoteker profesional', columns: 2 },
 ];
 
 export const topics: Topic[] = [
