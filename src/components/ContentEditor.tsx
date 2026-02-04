@@ -73,7 +73,7 @@ export const ContentEditor = ({
   };
 
   const handleAddTip = () => {
-    if (customTips.length < 5) {
+    if (customTips.length < 6) {
       onTipsChange([...customTips, 'Tips baru']);
     }
   };
@@ -145,12 +145,12 @@ export const ContentEditor = ({
 
         <div>
           <div className="flex items-center justify-between mb-1">
-            <Label className="text-xs text-muted-foreground">Tips ({customTips.length}/5)</Label>
+            <Label className="text-xs text-muted-foreground">Tips ({customTips.length}/6)</Label>
             <Button
               variant="ghost"
               size="sm"
               onClick={handleAddTip}
-              disabled={customTips.length >= 5}
+              disabled={customTips.length >= 6}
               className="h-6 px-2 text-xs gap-1"
             >
               <Plus className="w-3 h-3" />
