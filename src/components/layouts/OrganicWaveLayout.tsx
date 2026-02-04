@@ -95,9 +95,8 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
           style={{ 
             color: palette.background,
             height: `${waveHeight}px`,
-            transformOrigin: 'bottom',
-            // Scale Y yang lebih terlihat daripada hanya mengubah height beberapa px
-            transform: `scaleY(${waveIntensity})`
+            transformOrigin: 'bottom center',
+            transform: `scaleY(${waveIntensity}) translateX(${styleSettings.headerShapeOffsetX ?? 0}px) translateY(${styleSettings.headerShapeOffsetY ?? 0}px)`
           }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
@@ -175,7 +174,10 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
           {/* Decorative circle */}
           <div 
             className="absolute -right-8 -bottom-8 w-24 h-24 rounded-full opacity-50"
-            style={{ backgroundColor: palette.background }}
+            style={{ 
+              backgroundColor: palette.background,
+              transform: `translate(${styleSettings.contentShapeOffsetX ?? 0}px, ${styleSettings.contentShapeOffsetY ?? 0}px)`
+            }}
           />
         </div>
 
@@ -233,7 +235,10 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
           </div>
           
           {/* Decorative circle */}
-          <div className="absolute -left-8 -top-8 w-24 h-24 bg-white rounded-full opacity-10" />
+          <div 
+            className="absolute -left-8 -top-8 w-24 h-24 bg-white rounded-full opacity-10" 
+            style={{ transform: `translate(${styleSettings.contentShapeOffsetX ?? 0}px, ${styleSettings.contentShapeOffsetY ?? 0}px)` }}
+          />
         </div>
       </div>
 
@@ -248,7 +253,8 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
           style={{ 
             color: palette.primary,
             height: `${footerWaveHeight}px`,
-            top: `${footerWaveTop}px`
+            top: `${footerWaveTop}px`,
+            transform: `translateX(${styleSettings.footerShapeOffsetX ?? 0}px) translateY(${styleSettings.footerShapeOffsetY ?? 0}px)`
           }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"

@@ -11,8 +11,14 @@ export interface StyleSettings {
   shapeScale: number;
   headerFontSize: number;
   headerShapeScale: number;
+  headerShapeOffsetX: number;
+  headerShapeOffsetY: number;
+  contentShapeOffsetX: number;
+  contentShapeOffsetY: number;
   footerFontSize: number;
   footerShapeScale: number;
+  footerShapeOffsetX: number;
+  footerShapeOffsetY: number;
 }
 
 export const defaultStyleSettings: StyleSettings = {
@@ -23,8 +29,14 @@ export const defaultStyleSettings: StyleSettings = {
   shapeScale: 100,
   headerFontSize: 100,
   headerShapeScale: 100,
+  headerShapeOffsetX: 0,
+  headerShapeOffsetY: 0,
+  contentShapeOffsetX: 0,
+  contentShapeOffsetY: 0,
   footerFontSize: 100,
   footerShapeScale: 100,
+  footerShapeOffsetX: 0,
+  footerShapeOffsetY: 0,
 };
 
 interface StyleEditorProps {
@@ -80,6 +92,34 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
             onValueChange={(v) => handleChange('headerShapeScale', v)}
             min={50}
             max={150}
+            step={5}
+            className="w-full"
+          />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Geser Shape X</Label>
+            <span className="text-xs font-medium">{settings.headerShapeOffsetX}px</span>
+          </div>
+          <Slider
+            value={[settings.headerShapeOffsetX]}
+            onValueChange={(v) => handleChange('headerShapeOffsetX', v)}
+            min={-50}
+            max={50}
+            step={5}
+            className="w-full"
+          />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Geser Shape Y</Label>
+            <span className="text-xs font-medium">{settings.headerShapeOffsetY}px</span>
+          </div>
+          <Slider
+            value={[settings.headerShapeOffsetY]}
+            onValueChange={(v) => handleChange('headerShapeOffsetY', v)}
+            min={-50}
+            max={50}
             step={5}
             className="w-full"
           />
@@ -165,6 +205,34 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
             className="w-full"
           />
         </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Geser Shape X</Label>
+            <span className="text-xs font-medium">{settings.contentShapeOffsetX}px</span>
+          </div>
+          <Slider
+            value={[settings.contentShapeOffsetX]}
+            onValueChange={(v) => handleChange('contentShapeOffsetX', v)}
+            min={-50}
+            max={50}
+            step={5}
+            className="w-full"
+          />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Geser Shape Y</Label>
+            <span className="text-xs font-medium">{settings.contentShapeOffsetY}px</span>
+          </div>
+          <Slider
+            value={[settings.contentShapeOffsetY]}
+            onValueChange={(v) => handleChange('contentShapeOffsetY', v)}
+            min={-50}
+            max={50}
+            step={5}
+            className="w-full"
+          />
+        </div>
       </div>
 
       <Separator className="my-2" />
@@ -196,6 +264,34 @@ export const StyleEditor = ({ settings, onChange, onReset }: StyleEditorProps) =
             onValueChange={(v) => handleChange('footerShapeScale', v)}
             min={50}
             max={150}
+            step={5}
+            className="w-full"
+          />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Geser Shape X</Label>
+            <span className="text-xs font-medium">{settings.footerShapeOffsetX}px</span>
+          </div>
+          <Slider
+            value={[settings.footerShapeOffsetX]}
+            onValueChange={(v) => handleChange('footerShapeOffsetX', v)}
+            min={-50}
+            max={50}
+            step={5}
+            className="w-full"
+          />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <Label className="text-xs text-muted-foreground">Geser Shape Y</Label>
+            <span className="text-xs font-medium">{settings.footerShapeOffsetY}px</span>
+          </div>
+          <Slider
+            value={[settings.footerShapeOffsetY]}
+            onValueChange={(v) => handleChange('footerShapeOffsetY', v)}
+            min={-50}
+            max={50}
             step={5}
             className="w-full"
           />
