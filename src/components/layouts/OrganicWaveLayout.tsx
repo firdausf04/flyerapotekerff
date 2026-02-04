@@ -4,24 +4,34 @@ import { CheckCircle2 } from 'lucide-react';
 
 // Helper function to get contrast color
 const getContrastColor = (hexColor: string): string => {
-  // Remove # if present
   const hex = hexColor.replace('#', '');
   const r = parseInt(hex.substr(0, 2), 16);
   const g = parseInt(hex.substr(2, 2), 16);
   const b = parseInt(hex.substr(4, 2), 16);
-  // Calculate luminance
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   return luminance > 0.5 ? '#1a1a2e' : '#ffffff';
 };
 
-export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed', secondColumnTitle = 'Perhatikan', secondColumnSubtitle = 'Hal penting' }: LayoutProps) => {
+export const OrganicWaveLayout = ({ 
+  topic, 
+  palette, 
+  pharmacistName, 
+  headerLabel = 'Info Kesehatan', 
+  pharmacyLogo, 
+  showPharmacyLogo = true, 
+  professionTitle = 'Apoteker', 
+  showProfession = true, 
+  styleSettings = defaultStyleSettings, 
+  format = 'instagram-feed', 
+  secondColumnTitle = 'Perhatikan', 
+  secondColumnSubtitle = 'Hal penting' 
+}: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
-  // NOTE:
-  // Sebelumnya wave cuma berubah kecil (24px–72px) + dikompensasi oleh tinggi header/margin,
-  // sehingga secara visual terlihat “tidak berubah”. Di sini scaling dibuat lebih terasa.
-  const rawWaveScale = (styleSettings.headerShapeScale ?? 100) / 100; // 0.5 .. 1.5
-  const waveIntensity = 0.6 + rawWaveScale * 0.9; // 1.05 .. 1.95 (lebih terasa)
+  
+  // Wave scaling - more noticeable effect
+  const rawWaveScale = (styleSettings.headerShapeScale ?? 100) / 100;
+  const waveIntensity = 0.6 + rawWaveScale * 0.9; // 1.05 .. 1.95
 
   const baseHeaderHeight = isPortrait ? 22 : 28;
   const headerHeightPercent = baseHeaderHeight;
@@ -30,11 +40,21 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
   const waveHeight = Math.round(baseWaveHeight * waveIntensity);
 
   const baseContentMargin = isPortrait ? 26 : 30;
-  // Tambah margin sedikit saja (jangan kompensasi penuh), supaya perbedaan wave tetap terlihat.
   const contentMarginPercent = baseContentMargin + (waveIntensity - 1) * 4;
 
-  const footerWaveHeight = Math.round(32 * waveIntensity);
-  const footerWaveTop = Math.round(-26 * waveIntensity);
+  // Footer wave scaling
+  const footerScale = (styleSettings.footerShapeScale ?? 100) / 100;
+  const footerWaveIntensity = 0.6 + footerScale * 0.9;
+  const footerWaveHeight = Math.round(32 * footerWaveIntensity);
+  const footerWaveTop = Math.round(-26 * footerWaveIntensity);
+  
+  // Offset values for each section
+  const headerOffsetX = styleSettings.headerShapeOffsetX ?? 0;
+  const headerOffsetY = styleSettings.headerShapeOffsetY ?? 0;
+  const contentOffsetX = styleSettings.contentShapeOffsetX ?? 0;
+  const contentOffsetY = styleSettings.contentShapeOffsetY ?? 0;
+  const footerOffsetX = styleSettings.footerShapeOffsetX ?? 0;
+  const footerOffsetY = styleSettings.footerShapeOffsetY ?? 0;
   
   // Split tips for two cards
   const halfIndex = Math.ceil(topic.tips.length / 2);
@@ -46,12 +66,13 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
       className="w-full h-full flex flex-col relative overflow-hidden"
       style={{ backgroundColor: palette.background }}
     >
-      {/* Wave Header */}
+      {/* Wave Header - ENTIRE SECTION moves with offset */}
       <div 
         className="absolute top-0 left-0 w-full z-10"
         style={{ 
           backgroundColor: palette.primary,
-          height: `${headerHeightPercent}%`
+          height: `${headerHeightPercent}%`,
+          transform: `translate(${headerOffsetX}px, ${headerOffsetY}px)`,
         }}
       >
         <div 
@@ -89,14 +110,14 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
           </p>
         </div>
         
-        {/* Wave SVG bottom */}
+        {/* Wave SVG bottom - scales with header */}
         <svg 
           className="absolute bottom-0 left-0 w-full fill-current" 
           style={{ 
             color: palette.background,
             height: `${waveHeight}px`,
             transformOrigin: 'bottom center',
-            transform: `scaleY(${waveIntensity}) translateX(${styleSettings.headerShapeOffsetX ?? 0}px) translateY(${styleSettings.headerShapeOffsetY ?? 0}px)`
+            transform: `scaleY(${waveIntensity})`
           }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
@@ -105,7 +126,7 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
         </svg>
       </div>
 
-      {/* Content Cards */}
+      {/* Content Cards - CARD CONTAINERS move with offset */}
       <div 
         className="flex-1 relative z-0 flex flex-col gap-3 px-4"
         style={{ 
@@ -113,10 +134,13 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
           paddingBottom: isPortrait ? '18%' : '16%'
         }}
       >
-        {/* Left Card - White */}
+        {/* Left Card - White - MOVES WITH CONTENT OFFSET */}
         <div 
           className="bg-white rounded-[1.5rem] p-4 shadow-sm border-2 relative overflow-hidden flex-1"
-          style={{ borderColor: palette.background }}
+          style={{ 
+            borderColor: palette.background,
+            transform: `translate(${contentOffsetX}px, ${contentOffsetY}px)`
+          }}
         >
           <div className="flex items-start gap-3 relative z-10">
             <div 
@@ -171,22 +195,20 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
             </ul>
           </div>
           
-          {/* Decorative circle */}
+          {/* Decorative circle - static, doesn't move */}
           <div 
             className="absolute -right-8 -bottom-8 w-24 h-24 rounded-full opacity-50"
-            style={{ 
-              backgroundColor: palette.background,
-              transform: `translate(${styleSettings.contentShapeOffsetX ?? 0}px, ${styleSettings.contentShapeOffsetY ?? 0}px)`
-            }}
+            style={{ backgroundColor: palette.background }}
           />
         </div>
 
-        {/* Right Card - Secondary color */}
+        {/* Right Card - Secondary color - MOVES WITH CONTENT OFFSET */}
         <div 
           className="rounded-[1.5rem] p-4 shadow-lg relative overflow-hidden flex-1"
           style={{ 
             backgroundColor: palette.secondary, 
-            color: getContrastColor(palette.secondary) 
+            color: getContrastColor(palette.secondary),
+            transform: `translate(${contentOffsetX}px, ${contentOffsetY}px)`
           }}
         >
           <div className="flex items-start gap-3 relative z-10 flex-row-reverse text-right">
@@ -234,27 +256,28 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
             </ul>
           </div>
           
-          {/* Decorative circle */}
-          <div 
-            className="absolute -left-8 -top-8 w-24 h-24 bg-white rounded-full opacity-10" 
-            style={{ transform: `translate(${styleSettings.contentShapeOffsetX ?? 0}px, ${styleSettings.contentShapeOffsetY ?? 0}px)` }}
-          />
+          {/* Decorative circle - static */}
+          <div className="absolute -left-8 -top-8 w-24 h-24 bg-white rounded-full opacity-10" />
         </div>
       </div>
 
-      {/* Wave Footer */}
+      {/* Wave Footer - ENTIRE SECTION moves with offset */}
       <div 
         className="relative mt-auto"
-        style={{ backgroundColor: palette.primary }}
+        style={{ 
+          backgroundColor: palette.primary,
+          transform: `translate(${footerOffsetX}px, ${footerOffsetY}px)`
+        }}
       >
-        {/* Wave SVG top */}
+        {/* Wave SVG top - scales with footer */}
         <svg 
           className="absolute left-0 w-full fill-current" 
           style={{ 
             color: palette.primary,
             height: `${footerWaveHeight}px`,
             top: `${footerWaveTop}px`,
-            transform: `translateX(${styleSettings.footerShapeOffsetX ?? 0}px) translateY(${styleSettings.footerShapeOffsetY ?? 0}px)`
+            transformOrigin: 'top center',
+            transform: `scaleY(${footerWaveIntensity})`
           }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
