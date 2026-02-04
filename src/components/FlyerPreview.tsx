@@ -27,6 +27,9 @@ import { ComparisonCardLayout } from './layouts/ComparisonCardLayout';
 import { CorporateCleanLayout } from './layouts/CorporateCleanLayout';
 import { GradientMeshLayout } from './layouts/GradientMeshLayout';
 import { ConsultationSplitLayout } from './layouts/ConsultationSplitLayout';
+import { OrganicWaveLayout } from './layouts/OrganicWaveLayout';
+import { ClassicSplitLayout } from './layouts/ClassicSplitLayout';
+import { GeometricLayout } from './layouts/GeometricLayout';
 
 interface FlyerPreviewProps {
   layout: LayoutType;
@@ -89,6 +92,9 @@ export const FlyerPreview = ({
     'corporate-clean': <CorporateCleanLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
     'gradient-mesh': <GradientMeshLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
     'consultation-split': <ConsultationSplitLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'organic-wave': <OrganicWaveLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'classic-split': <ClassicSplitLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
+    'geometric': <GeometricLayout topic={topic} palette={palette} pharmacistName={pharmacistName} headerLabel={headerLabel} pharmacyLogo={pharmacyLogo} showPharmacyLogo={showPharmacyLogo} professionTitle={professionTitle} showProfession={showProfession} styleSettings={styleSettings} format={format} />,
   };
   return (
     <div 
