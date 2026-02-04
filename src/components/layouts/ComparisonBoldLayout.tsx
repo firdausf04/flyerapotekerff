@@ -2,7 +2,7 @@ import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 import { CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 
-export const ComparisonBoldLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const ComparisonBoldLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed', secondColumnTitle = 'Hindari Ini', secondColumnSubtitle = 'Kesalahan umum yang harus dihindari' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -84,14 +84,14 @@ export const ComparisonBoldLayout = ({ topic, palette, pharmacistName, headerLab
           className="font-black uppercase leading-none mb-4"
           style={{ fontSize: `${2 * (styleSettings.titleSize / 100)}rem` }}
         >
-          Hindari Ini
+          {secondColumnTitle}
         </h2>
         
         <p 
           className="font-medium mb-4 opacity-80"
           style={{ fontSize: `${1 * (styleSettings.tipSize / 100)}rem` }}
         >
-          Kesalahan umum yang harus dihindari
+          {secondColumnSubtitle}
         </p>
         
         <ul className="space-y-2">

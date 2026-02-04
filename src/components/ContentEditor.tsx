@@ -17,6 +17,11 @@ interface ContentEditorProps {
   onSubtitleChange: (value: string) => void;
   onTipsChange: (tips: string[]) => void;
   onReset: () => void;
+  // Second column customization
+  secondColumnTitle?: string;
+  secondColumnSubtitle?: string;
+  onSecondColumnTitleChange?: (value: string) => void;
+  onSecondColumnSubtitleChange?: (value: string) => void;
 }
 
 export const ContentEditor = ({
@@ -28,6 +33,10 @@ export const ContentEditor = ({
   onSubtitleChange,
   onTipsChange,
   onReset,
+  secondColumnTitle = 'Perhatikan',
+  secondColumnSubtitle = 'Hal penting',
+  onSecondColumnTitleChange,
+  onSecondColumnSubtitleChange,
 }: ContentEditorProps) => {
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -142,6 +151,41 @@ export const ContentEditor = ({
             className="bg-background text-sm"
           />
         </div>
+
+        {/* Second Column Customization */}
+        {onSecondColumnTitleChange && onSecondColumnSubtitleChange && (
+          <div className="pt-3 border-t border-border mt-3">
+            <Label className="text-xs font-semibold text-muted-foreground mb-2 block">
+              Kolom Kedua (untuk layout 2 kolom)
+            </Label>
+            <div className="space-y-2">
+              <div>
+                <Label htmlFor="second-column-title" className="text-xs text-muted-foreground mb-1 block">
+                  Judul Kolom 2
+                </Label>
+                <Input
+                  id="second-column-title"
+                  value={secondColumnTitle}
+                  onChange={(e) => onSecondColumnTitleChange(e.target.value)}
+                  placeholder="Perhatikan"
+                  className="bg-background text-sm"
+                />
+              </div>
+              <div>
+                <Label htmlFor="second-column-subtitle" className="text-xs text-muted-foreground mb-1 block">
+                  Subjudul Kolom 2
+                </Label>
+                <Input
+                  id="second-column-subtitle"
+                  value={secondColumnSubtitle}
+                  onChange={(e) => onSecondColumnSubtitleChange(e.target.value)}
+                  placeholder="Hal penting"
+                  className="bg-background text-sm"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         <div>
           <div className="flex items-center justify-between mb-1">

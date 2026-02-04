@@ -29,6 +29,9 @@ export interface LayoutProps {
   showProfession?: boolean;
   styleSettings?: StyleSettings;
   format?: OutputFormatType;
+  // Second column customization for dual-column layouts
+  secondColumnTitle?: string;
+  secondColumnSubtitle?: string;
 }
 
 export const getLayoutStyles = (settings: StyleSettings = defaultStyleSettings, format: 'instagram-feed' | 'tiktok-story' = 'instagram-feed') => {
