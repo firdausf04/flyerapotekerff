@@ -11,7 +11,7 @@ const getContrastColor = (hexColor: string): string => {
   return luminance > 0.5 ? '#1a1a2e' : '#ffffff';
 };
 
-export const ClassicSplitLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const ClassicSplitLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed', secondColumnTitle = 'Perlu Diperhatikan', secondColumnSubtitle = 'Hal Penting' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -29,9 +29,9 @@ export const ClassicSplitLayout = ({ topic, palette, pharmacistName, headerLabel
       isLeft: true
     },
     { 
-      title: 'Perlu Diperhatikan', 
+      title: secondColumnTitle, 
       guidelineTitle: '!',
-      guidelineText: 'Hal Penting',
+      guidelineText: secondColumnSubtitle,
       tips: rightTips,
       isLeft: false
     }

@@ -11,7 +11,7 @@ const getContrastColor = (hexColor: string): string => {
   return luminance > 0.5 ? '#1a1a2e' : '#ffffff';
 };
 
-export const GeometricLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const GeometricLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed', secondColumnTitle = 'Perhatikan', secondColumnSubtitle = 'Hal Penting' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -165,7 +165,7 @@ export const GeometricLayout = ({ topic, palette, pharmacistName, headerLabel = 
               fontSize: `${1.25 * (styleSettings.tipSize / 100)}rem` 
             }}
           >
-            Perhatikan
+            {secondColumnTitle}
           </h3>
           <p 
             className="font-black mb-2 border-b border-white/20 pb-2 text-right leading-tight"
@@ -174,7 +174,7 @@ export const GeometricLayout = ({ topic, palette, pharmacistName, headerLabel = 
               fontSize: `${1 * (styleSettings.tipSize / 100)}rem` 
             }}
           >
-            Hal Penting
+            {secondColumnSubtitle}
           </p>
           <ul 
             className="font-semibold space-y-1 text-right"

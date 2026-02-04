@@ -73,6 +73,10 @@ const Index = () => {
   const [customTitle, setCustomTitle] = useState(originalTopic.title);
   const [customSubtitle, setCustomSubtitle] = useState(originalTopic.subtitle);
   const [customTips, setCustomTips] = useState<string[]>(originalTopic.tips);
+  
+  // Second column customization state
+  const [secondColumnTitle, setSecondColumnTitle] = useState('Perhatikan');
+  const [secondColumnSubtitle, setSecondColumnSubtitle] = useState('Hal penting');
 
   // Update custom content when topic changes
   useEffect(() => {
@@ -447,6 +451,10 @@ const Index = () => {
                 onSubtitleChange={setCustomSubtitle}
                 onTipsChange={setCustomTips}
                 onReset={handleResetContent}
+                secondColumnTitle={secondColumnTitle}
+                secondColumnSubtitle={secondColumnSubtitle}
+                onSecondColumnTitleChange={setSecondColumnTitle}
+                onSecondColumnSubtitleChange={setSecondColumnSubtitle}
               />
             </div>
 
@@ -500,6 +508,8 @@ const Index = () => {
                   showProfession={showProfession}
                   styleSettings={styleSettings}
                   format={selectedFormat}
+                  secondColumnTitle={secondColumnTitle}
+                  secondColumnSubtitle={secondColumnSubtitle}
                 />
               </div>
               <p className="mt-4 text-xs text-center text-muted-foreground">

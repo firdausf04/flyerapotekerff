@@ -1,7 +1,7 @@
 import { LayoutProps, getLayoutStyles } from './types';
 import { defaultStyleSettings } from '@/components/StyleEditor';
 
-export const DoDontLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const DoDontLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed', secondColumnTitle = 'HINDARI', secondColumnSubtitle }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -74,7 +74,7 @@ export const DoDontLayout = ({ topic, palette, pharmacistName, headerLabel = 'In
         >
           <div className="flex items-center gap-2 mb-3">
             <span className="text-2xl">❌</span>
-            <h3 className="font-bold text-lg" style={{ color: '#ef4444' }}>HINDARI</h3>
+            <h3 className="font-bold text-lg" style={{ color: '#ef4444' }}>{secondColumnTitle}</h3>
           </div>
           <div className={`flex flex-col ${isPortrait ? 'gap-2' : 'gap-2'}`}>
             {dontTips.map((tip, index) => (

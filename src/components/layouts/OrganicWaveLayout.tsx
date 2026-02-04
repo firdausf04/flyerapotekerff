@@ -14,7 +14,7 @@ const getContrastColor = (hexColor: string): string => {
   return luminance > 0.5 ? '#1a1a2e' : '#ffffff';
 };
 
-export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed' }: LayoutProps) => {
+export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed', secondColumnTitle = 'Perhatikan', secondColumnSubtitle = 'Hal penting' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
   
@@ -174,7 +174,7 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
                 className="font-black uppercase"
                 style={{ fontSize: `${1.25 * (styleSettings.tipSize / 100)}rem` }}
               >
-                Perhatikan
+                {secondColumnTitle}
               </h3>
               <p 
                 className="font-bold inline-block px-2 py-0.5 rounded mt-1"
@@ -184,7 +184,7 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
                   fontSize: `${0.75 * (styleSettings.tipSize / 100)}rem` 
                 }}
               >
-                Hal penting
+                {secondColumnSubtitle}
               </p>
             </div>
           </div>
