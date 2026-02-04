@@ -31,6 +31,9 @@ const layoutIcons: Record<LayoutType, React.ReactNode> = {
   'corporate-clean': <Building2 className="w-5 h-5" />,
   'gradient-mesh': <Blend className="w-5 h-5" />,
   'consultation-split': <Users className="w-5 h-5" />,
+  'organic-wave': <Waves className="w-5 h-5" />,
+  'classic-split': <Columns className="w-5 h-5" />,
+  'geometric': <Box className="w-5 h-5" />,
 };
 
 type ColumnFilter = 'all' | 1 | 2;

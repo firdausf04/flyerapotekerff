@@ -64,7 +64,10 @@ export type LayoutType =
   | 'comparison-card'
   | 'corporate-clean'
   | 'gradient-mesh'
-  | 'consultation-split';
+  | 'consultation-split'
+  | 'organic-wave'
+  | 'classic-split'
+  | 'geometric';
 
 export type TopicType = 
   | 'random' 
@@ -191,6 +194,9 @@ export const layouts: Layout[] = [
   { id: 'corporate-clean', name: 'Corporate Clean', description: 'Warna biru/abu formal institusional', columns: 1 },
   { id: 'gradient-mesh', name: 'Gradient Mesh', description: 'Gradasi kompleks modern premium', columns: 1 },
   { id: 'consultation-split', name: 'Consultation Split', description: 'Dua kolom konsultasi apoteker profesional', columns: 2 },
+  { id: 'organic-wave', name: 'Organic Wave', description: 'Elemen gelombang organik natural', columns: 1 },
+  { id: 'classic-split', name: 'Classic Split', description: 'Dua kolom klasik elegan', columns: 2 },
+  { id: 'geometric', name: 'Geometric', description: 'Bentuk geometris modern dan bold', columns: 1 },
 ];
 
 export const topics: Topic[] = [
