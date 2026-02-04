@@ -17,7 +17,21 @@ const getContrastColor = (hexColor: string): string => {
 export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel = 'Info Kesehatan', pharmacyLogo, showPharmacyLogo = true, professionTitle = 'Apoteker', showProfession = true, styleSettings = defaultStyleSettings, format = 'instagram-feed', secondColumnTitle = 'Perhatikan', secondColumnSubtitle = 'Hal penting' }: LayoutProps) => {
   const styles = getLayoutStyles(styleSettings, format);
   const isPortrait = format === 'tiktok-story';
-  const headerIconScale = styleSettings.headerShapeScale / 100;
+  const waveScale = styleSettings.headerShapeScale / 100;
+  
+  // Base wave height and header height calculations
+  const baseWaveHeight = 48;
+  const waveHeight = Math.round(baseWaveHeight * waveScale);
+  const baseHeaderHeight = isPortrait ? 22 : 28;
+  const headerHeightPercent = baseHeaderHeight + (waveScale - 1) * 5; // Adjust header slightly based on wave
+  
+  // Content margin adjusts based on wave scale
+  const baseContentMargin = isPortrait ? 26 : 30;
+  const contentMarginPercent = baseContentMargin + (waveScale - 1) * 3;
+  
+  // Footer wave calculations
+  const footerWaveHeight = Math.round(24 * waveScale);
+  const footerWaveTop = Math.round(-20 * waveScale);
   
   // Split tips for two cards
   const halfIndex = Math.ceil(topic.tips.length / 2);
@@ -34,7 +48,7 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
         className="absolute top-0 left-0 w-full z-10"
         style={{ 
           backgroundColor: palette.primary,
-          height: isPortrait ? '22%' : '28%'
+          height: `${headerHeightPercent}%`
         }}
       >
         <div 
@@ -77,7 +91,8 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
           className="absolute bottom-0 left-0 w-full fill-current" 
           style={{ 
             color: palette.background,
-            height: `${48 * headerIconScale}px`
+            height: `${waveHeight}px`,
+            transform: `translateY(${Math.round((waveScale - 1) * 10)}px)`
           }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
@@ -90,7 +105,7 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
       <div 
         className="flex-1 relative z-0 flex flex-col gap-3 px-4"
         style={{ 
-          marginTop: isPortrait ? '26%' : '30%',
+          marginTop: `${contentMarginPercent}%`,
           paddingBottom: isPortrait ? '18%' : '16%'
         }}
       >
@@ -227,8 +242,8 @@ export const OrganicWaveLayout = ({ topic, palette, pharmacistName, headerLabel 
           className="absolute left-0 w-full fill-current" 
           style={{ 
             color: palette.primary,
-            height: `${24 * headerIconScale}px`,
-            top: `${-20 * headerIconScale}px`
+            height: `${footerWaveHeight}px`,
+            top: `${footerWaveTop}px`
           }} 
           viewBox="0 0 1440 320" 
           preserveAspectRatio="none"
